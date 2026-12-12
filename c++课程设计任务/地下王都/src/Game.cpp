@@ -34,7 +34,7 @@ constexpr const char* kStoryProgressFile = "story_progress.sav";
 constexpr int kStoryClueCount = 8;
 
 const std::vector<std::string>& hubLocationNames() {
-    static const std::vector<std::string> names = {"城门", "商店", "营地", "酒馆", "高塔"};
+    static const std::vector<std::string> names = {"井口登记处", "矿营商店", "工棚", "大灶", "风塔"};
     return names;
 }
 
@@ -46,6 +46,8 @@ const std::vector<int>& hubLocationPositions() {
 struct StoryProgress {
     int stage = 0;
     int ending = 0;
+    int day = 21;
+    int ore = 25;
     std::set<std::string> flags;
 };
 
@@ -72,6 +74,18 @@ StoryProgress loadStoryProgress(const std::string& playerName) {
             } catch (const std::exception&) {
                 // 旧存档或损坏字段：保留默认结局标记。
             }
+        } else if (line.rfind("day=", 0) == 0) {
+            try {
+                progress.day = std::max(21, std::min(36, std::stoi(line.substr(4))));
+            } catch (const std::exception&) {
+                progress.day = 21;
+            }
+        } else if (line.rfind("ore=", 0) == 0) {
+            try {
+                progress.ore = std::max(0, std::min(100, std::stoi(line.substr(4))));
+            } catch (const std::exception&) {
+                progress.ore = 25;
+            }
         } else if (line.rfind("flag=", 0) == 0 && line.size() > 5) {
             progress.flags.insert(line.substr(5));
         }
@@ -80,13 +94,15 @@ StoryProgress loadStoryProgress(const std::string& playerName) {
 }
 
 void saveStoryProgress(const std::string& playerName, int stage, int ending,
-                       const std::set<std::string>& flags) {
+                       const std::set<std::string>& flags, int day, int ore) {
     std::ofstream output(kStoryProgressFile, std::ios::out | std::ios::trunc);
     if (output) {
         output << "name=" << playerName << "\n" << stage << "\n";
         if (ending >= 1 && ending <= 4) {
             output << "ending=" << ending << "\n";
         }
+        output << "day=" << std::max(21, std::min(36, day)) << "\n";
+        output << "ore=" << std::max(0, std::min(100, ore)) << "\n";
         for (const std::string& flag : flags) {
             output << "flag=" << flag << "\n";
         }
@@ -104,46 +120,46 @@ struct AreaInfo {
 const std::vector<AreaInfo>& areas() {
     static const std::vector<AreaInfo> data = {
         {
-            "第一幕", "裂缝前厅",
+            "第一幕", "裂口",
             {
-                "石门在你身后合拢。前厅的墙面被一道新裂缝劈开。",
+                "矿道在第七十米处断开，露出旧王都的屋顶。",
                 "裂缝深处亮着微弱的红光，像有什么东西在下面呼吸。",
-                "你听见回声。它不再只是方向，而像在等一个回答。"
+                "工牌在胸口发烫。终端仍在记你的下井深度。"
             },
             {
-                "你举着火把沿石阶向下。\n胸口的刺痛和地底的脉动错开半拍。",
-                "旧王都的纹章被灰烬盖住一半。\n纹章上的炉形图案缺了一角。",
+                "你沿矿车轨道往下。\n头灯的光只够照亮前面三步。",
+                "旧王都的炉形纹章被煤灰盖住一半。\n缺角的地方，和你工牌背面的记号一样。",
                 "前厅尽头没有门，只有一道向下的裂缝。\n红光从裂缝深处透上来。"
             }
         },
         {
-            "第二幕", "冻结粮仓",
+            "第二幕", "冻仓",
             {
-                "西区的空气突然变冷。盛夏的霜从门缝里爬出来。",
+                "西区冷得像冬天。矿工说这里叫冻仓。",
                 "粮袋冻成石块，墙上的值班记录停在同一天。",
-                "这里的人曾试过预测雪灾。他们失败了。"
+                "有人试过按节气预警，失败了。"
             },
             {
                 "霜层下埋着来不及运走的粮袋。\n每一袋都冻得像石头。",
                 "墙上的日期停在盛夏。\n记录者反复写：又下雪了，没有预兆。",
-                "粮仓后门被冰封死。\n门缝里吹出的风却带着地下深处的热气。"
+                "后门被冰封死。\n门缝里吹出的风却带着地下深处的热气。"
             }
         },
         {
-            "第三幕", "观测站",
+            "第三幕", "铜盘站",
             {
                 "中区的观测站半塌进地里。铜盘断裂，指针却仍指着地下。",
-                "旧地图上，所有震中都连向同一个没有名字的深处。",
-                "地面每隔一会儿就轻轻跳一下。"
+                "旧地图上，所有震中都连向同一个没有名字的深层区域。",
+                "矿工叫它铜盘站。终端叫它观测站。"
             },
             {
-                "观测站的铜盘歪向一侧，指针却死死指着地下。\n它已经断了，仍在指。",
-                "地面出现细长的裂缝。\n裂缝每次张开，灰尘就向上跳一下。",
+                "铜盘歪向一侧，指针却死死指着地下。\n它已经断了，仍在指。",
+                "地面出现细长的裂缝。\n裂缝每次张开，煤灰就向上跳一下。",
                 "一张旧地图铺在桌上。\n所有震中都连向同一个没有名字的深处。"
             }
         },
         {
-            "第四幕", "熔毁工坊",
+            "第四幕", "热炉",
             {
                 "东区的工坊被高温烧穿。管道垂在半空，空气里有铁和硫的味道。",
                 "阀门卡在开启位置，墙上的警告只剩两个字：停炉。",
@@ -156,24 +172,24 @@ const std::vector<AreaInfo>& areas() {
             }
         },
         {
-            "第五幕", "王室档案馆",
+            "第五幕", "纸库",
             {
-                "内城的档案馆被水泡过。书架倒成一片，封蜡还认得旧王朝的印。",
-                "你从水里捞出一卷还没烂透的王室日志。",
-                "那个在梦里背对你的老人，也许在这里留下过名字。"
+                "内城的档案馆被水泡过。矿工叫它纸库。",
+                "书架倒成一片，封蜡还认得旧王朝的印。",
+                "你从水里捞出一卷还没烂透的王室日志。"
             },
             {
-                "档案馆的书架倒成一片。\n纸页被水泡过，字迹却比石头更固执。",
+                "书架倒成一片。\n纸页被水泡过，字迹却比石头更固执。",
                 "一卷王室日志摊在桌上。\n最后几页被人匆忙撕走。",
-                "封蜡上压着旧王朝的炉形印。\n你指尖碰到它时，火光在记忆里闪了一下。"
+                "封蜡上压着旧王朝的炉形印。\n你碰到它时，工牌在胸口震了一下。"
             }
         },
         {
-            "第六幕", "沉没街区",
+            "第六幕", "倒街",
             {
                 "下层没有路，只有半座陷进地底的街区。",
                 "你踩着屋顶往下走，像在走过一座倒置的城市。",
-                "新王国的公文只记录救灾和失踪，没有一份提到炉心。"
+                "新国的公文只记录救灾和失踪，没有一份提到炉心。"
             },
             {
                 "你踩着倾斜的屋顶往下走。\n脚下的街道原本在几十尺之上。",
@@ -182,7 +198,7 @@ const std::vector<AreaInfo>& areas() {
             }
         },
         {
-            "第七幕", "骑士回廊",
+            "第七幕", "铁人廊",
             {
                 "回廊两侧立着四尊骑士形态的守护机械。前三尊已经停摆。",
                 "最后一尊还在巡行。甲胄摩擦的声音从黑暗里传来。",
@@ -195,15 +211,15 @@ const std::vector<AreaInfo>& areas() {
             }
         },
         {
-            "终幕", "核心门厅",
+            "终幕", "红门",
             {
-                "门厅里没有风。火把的火焰却一直朝门内倾斜。",
-                "门上的识别装置亮起微光，又熄灭。它在等一个不属于这个时代的签名。",
-                "脉动越来越近。你听见一个苍老的声音，像从几百年前传来。"
+                "门厅里没有风。头灯的光却一直朝门内倾斜。",
+                "门上的识别装置亮起微光，又熄灭。它在等一个签名。",
+                "你的工牌在胸口发烫。终端第一次没有记录你的位置。"
             },
             {
-                "门厅里没有风。\n火把的火焰却一直朝门内倾斜。",
-                "门上的识别装置亮起微光，又熄灭。\n它在等一个不属于这个时代的签名。",
+                "门厅里没有风。\n头灯的光却一直朝门内倾斜。",
+                "门上的识别装置亮起微光，又熄灭。\n它在等一个签名。",
                 "脉动越来越近。\n你听见一个苍老的声音，像从几百年前传来。"
             }
         }
@@ -221,53 +237,55 @@ struct StoryClue {
 const std::vector<StoryClue>& storyClues() {
     static const std::vector<StoryClue> data = {
         {
-            "裂缝前厅",
+            "裂口",
             {
                 "你停在裂缝前。红光随着地底脉动一明一暗。",
-                "你伸手触碰石壁，指尖发麻，脑海里闪过一座倒悬的城市。"
+                "你伸手触碰石壁，工牌在胸口震了一下。"
             },
             {
                 "石壁上没有文字，只有一道反复刻下的记号：一个缺角的炉形。",
-                "刻痕很新，边缘却没有留下任何人的指纹。"
+                "刻痕很新，边缘却没有留下任何人的指纹。",
+                "旁边有一道粉笔箭头，指向更深处。箭头是矿工的画法。"
             },
             {
-                "你不知道这记号代表什么。胸口的疼痛却在你离开石壁后慢慢平息。",
+                "这不是你第一次看见这个记号。工牌背面也有一个。",
                 "那阵回声第一次有了方向：向下。"
             }
         },
         {
-            "冻结粮仓",
+            "冻仓",
             {
                 "粮仓的门被冰封住。你砸开冰层，里面扑面而来的却是盛夏的霉味。",
                 "墙上的值班记录停在同一天，纸页边缘结着霜。"
             },
             {
-                "记录写着：午后降雪，粮袋冻结，城门封闭。",
+                "记录写着：午后降雪，粮袋冻结，井口封闭。",
                 "往后翻，雪灾的日期没有规律。有人试过按节气预警，失败了。",
                 "末尾有一句被划掉的话：‘地下的热源沉寂了。’"
             },
             {
                 "雪不是从天上来的。至少，不只是。",
-                "你第一次觉得，三场灾难也许共用同一个源头。"
+                "你第一次觉得，官修的三灾也许共用同一个源头。"
             }
         },
         {
-            "观测站",
+            "铜盘站",
             {
-                "观测站的铜盘已经断裂，指针却仍固执地指向城市正下方。",
+                "观测站的铜盘已经断裂，指针却仍固执地指向矿场正下方。",
                 "桌上摊着一张旧地图，所有震中都连向同一个没有名字的深层区域。"
             },
             {
                 "旁注写着：‘支撑结构正在失效，不是单一断层。’",
-                "旧王朝曾在这里监测地脉。记录提到一个被封住的核心设施。"
+                "旧王朝曾在这里监测地脉。记录提到一个被封住的核心设施。",
+                "地图角落有一行矿工的字：‘门在下面。别信穿灰袍的人。’"
             },
             {
                 "如果震动来自同一个地方，那三灾也许不是三场灾难。",
-                "你想起梦里那座倒悬的城市。它也是一层一层往下沉的。"
+                "你想起队长每天广播的‘再等一天’。"
             }
         },
         {
-            "熔毁工坊",
+            "热炉",
             {
                 "工坊的管道烧得变形，阀门却卡在开启位置。",
                 "墙上的警告牌只剩两个字：停炉。"
@@ -276,15 +294,16 @@ const std::vector<StoryClue>& storyClues() {
                 "残存铭文第一次写出完整的名字：地心炉。",
                 "它由旧王朝国王主持建造，引导地脉能源。",
                 "记录警告：热量与压力无法稳定控制。",
-                "火灾不是从外部烧进来的。是炉心自己失控了。"
+                "火灾不是从外部烧进来的。是炉心自己失控了。",
+                "矿工的粉笔字：‘班组试过切管道取电池。别学。’"
             },
             {
                 "雪、地震、火。三条线在这里合成一条。",
-                "你胸口的刺痛突然加剧，像有什么东西在炉心深处回应。"
+                "你咳了一声，胸口像有铁屑在刮。"
             }
         },
         {
-            "王室档案馆",
+            "纸库",
             {
                 "档案馆的书架倒成一片。你从水里捞出一卷还没烂透的王室日志。",
                 "封蜡上压着旧王朝的炉形印，边缘已经发黑。"
@@ -292,23 +311,25 @@ const std::vector<StoryClue>& storyClues() {
             {
                 "日志记载：国王下令停止扩建，并亲自进入核心区域。",
                 "最后一页只有一句话：‘炉火已熄。不要让后来者重新点燃它。’",
-                "国王随后离开王都，带走了关键图纸。"
+                "国王随后离开王都，带走了关键图纸。",
+                "最后几页被撕走。断口很新。"
             },
             {
                 "他造了它，也关了它。可他为什么把门留给后人？",
-                "你摸到封蜡，记忆里闪过一个老人的背影。他一直没有回头。"
+                "你摸到封蜡，工牌里那道旧签名又热了一下。"
             }
         },
         {
-            "沉没街区",
+            "倒街",
             {
                 "半座街区陷进地底。你踩着屋顶往下走，像在走过一座倒置的城市。",
                 "一扇窗里还亮着灯。靠近才发现，那是地底裂缝透出的火光。"
             },
             {
                 "三处灾区的记录拼在一起：寒冷、震动、火焰，都从地下设施异常后出现。",
-                "新王国的公文只有救灾、迁移和失踪人数。没有一份提到地心炉。",
-                "他们不知道自己在什么上面建城。"
+                "新国公文只有救灾、迁移和失踪人数。没有一份提到地心炉。",
+                "公文把三灾写成天灾。矿工的账本上却记着第四灾：矿害、封井、抛弃。",
+                "第四灾没有官方名字。它只出现在死者的工牌背面。"
             },
             {
                 "这不是阴谋，也不是天罚。只是一台没人记得的旧机器，在慢慢坏掉。",
@@ -316,7 +337,7 @@ const std::vector<StoryClue>& storyClues() {
             }
         },
         {
-            "骑士回廊",
+            "铁人廊",
             {
                 "回廊两侧立着四尊骑士形态的守护机械。前三尊已经停摆。",
                 "最后一尊还在巡行。它的甲胄上刻着：封存。"
@@ -324,15 +345,16 @@ const std::vector<StoryClue>& storyClues() {
             {
                 "旧刻文记录四种职责：控制、防卫、配给、封存。",
                 "幸存者的壁画把它们画成征服、战争、饥荒、死亡。传说与记录互相矛盾，却指向同一批身影。",
-                "它们不是灾难的制造者。它们只是还在执行几百年前的命令。"
+                "矿工的粉笔字：‘铁人只挡路。别跟它讲理。’",
+                "地上有一截断绳，绳结是矿卫队的手法。"
             },
             {
-                "最后一尊骑士挡在核心门前。它不追逐地表的人，只阻挡未经授权者。",
-                "你听见甲胄摩擦的声音。它已经发现你了。"
+                "它们不是灾难的制造者。它们只是还在执行几百年前的命令。",
+                "最后一尊骑士挡在红门前。它已经发现你了。"
             }
         },
         {
-            "核心门厅",
+            "红门",
             {
                 "门上的识别装置亮起。它没有看你的脸，也没有看你自报的物种。",
                 "它读出一道旧王朝留下的签名。",
@@ -341,10 +363,11 @@ const std::vector<StoryClue>& storyClues() {
             {
                 "记录显示：旧国王没有子嗣，在停炉前把紧急访问权限留给了同源者。",
                 "地心炉没有意志。它只是在封存失效时，一遍遍发出求援信号。",
-                "所谓‘修复者’，只是后人对这种权限的称呼。"
+                "所谓‘修复者’，只是后人对这种权限的称呼。",
+                "新国把旧王朝的钥匙碎片写进每张工牌。终端只认签名，不认人。"
             },
             {
-                "身份牌上的物种是你自己报的；旧装置只认这道签名。",
+                "工牌上的物种是你自己报的；旧装置只认这道签名。",
                 "你继承的是进入核心的资格，不是必须服从的命令。",
                 "门开了。里面没有王座，只有一台仍在发热的旧机器。"
             }
@@ -377,67 +400,91 @@ const std::vector<JournalEntry>& journalEntries() {
         }
 
         entries.push_back({
-            "talk.disaster", "传闻", "灰袍人的灾难传闻",
+            "talk.disaster", "传闻", "队长的封井广播",
             {
-                "灰袍人说，夏天落雪、地动和火光经常在同一天出现。",
-                "官府把它们当成三场互不相关的天灾，但他见过它们同时来。",
-                "老辈人相信地下有一台炉子：雪是它冷了，火是它烧过头。"
+                "队长说：封井第 21 天，救援今天到。",
+                "终端没有更新救援状态。配给只剩 16 天。",
+                "他每天同一时间广播，像在替新国继续上班。"
             }
         });
         entries.push_back({
-            "talk.ruins", "传闻", "遗迹与旧王朝",
+            "talk.ruins", "暗线", "队长办公室的家书",
             {
-                "灰袍人说，粮仓、观测站和工坊越往里，记录越旧。",
-                "王室档案馆的门认旧王朝的印，不认现在的身份牌。",
-                "他提醒你：别只看墙，也看看墙缝里的东西。"
+                "队长的工牌夹层里有女儿的画：一座风塔，一个从塔上下来的爸爸。",
+                "妻子的最后一封信只有一句：别回来，上面不安全。",
+                "他把药托上升降索。铃没有响。"
             }
         });
         entries.push_back({
-            "talk.knights", "传闻", "四骑士的传说",
+            "talk.knights", "传闻", "铁人廊的传说",
             {
-                "幸存者把地下的守护身影称为征服、战争、饥荒、死亡。",
-                "灰袍人只见过最后一个，甲胄上写着‘封存’。",
-                "它不杀地表的人，只挡核心的门。"
+                "矿工把四尊守护机械叫成征服、战争、饥荒、死亡。",
+                "队长说，最后一尊甲胄上写着‘封存’，它只守红门。",
+                "失踪班组在铁人廊留下断绳。有人没回来。"
             }
         });
         entries.push_back({
-            "ancestor.room", "暗线", "地下五层的绞索",
+            "ancestor.room", "暗线", "第五层的绞索",
             {
                 "塌陷矿道尽头有一间被封死的休息室。",
                 "梁上垂着半截绳索，遗骸下面的矿灯早已熄灭。",
-                "墙上有一个缺角的炉形记号，和主角梦里的记号相似。"
+                "墙上有一个缺角的炉形记号，和工牌背面的记号相似。"
             }
         });
         entries.push_back({
-            "ancestor.truth", "暗线", "遗骸与家族记号",
+            "ancestor.truth", "暗线", "半张工牌",
             {
-                "遗骸的衣料不属于这个时代，随身有矿灯、镐和半张身份牌。",
-                "官方档案说他是叛徒；商人说他是替身；考古者说可能是更早的矿工。",
-                "没有一种说法能完全对上，但这条路已经有人走过。"
+                "遗骸穿着旧式矿工服，随身有矿灯、镐和半张工牌。",
+                "工牌断口和主角的工牌正好对上；班组编号相同。",
+                "终端给他的最后记录是‘缺勤’，但他和主角同一班下井。"
             }
         });
         entries.push_back({
             "relic.slate", "古物", "刻纹石板",
             {
-                "地面商店老板认出这是一块古国刻纹石板。",
-                "上面记着地下五层的一条旧矿井路线，以及一间被钉死的休息室。",
-                "老板年轻时挖过几年遗址，收下石板并给了你九折优惠。"
+                "配给员认出这是一块古国刻纹石板。",
+                "上面记着第五层的一条旧矿道，以及一间被钉死的休息室。",
+                "配给员下井前读过几年旧文字，收下石板并给了你九折优惠。"
             }
         });
         entries.push_back({
-            "tavern.ash", "传闻", "酒馆里的火山灰",
+            "tavern.ash", "传闻", "大灶的灰肺传闻",
             {
-                "酒馆老板说，地震撕开山体后，火山灰就再没真正散过。",
-                "居民外出必须戴面具，身份牌只负责登记，不再代替脸。",
-                "他还说，地下五层有一扇被钉死的门，只有少数人知道。"
+                "大灶管事说，灰肺不传染，但没人敢跟病人共用勺子。",
+                "矿医只能缓解，不能治。每一口尘都是账。",
+                "官修三灾，矿工说四灾。第四灾是矿害，是上面的人。"
             }
         });
         entries.push_back({
-            "tower.gate", "地点", "高塔的锁链",
+            "tower.gate", "地点", "风塔的升降索",
             {
-                "高塔入口被灰烬和锁链封住。",
-                "塔顶偶尔有金属反光，但暂时上不去。",
-                "这里以后会通向征服骑士。"
+                "风塔是矿场唯一还能通地面的竖井。",
+                "升降索停在半空，铃绳上积了灰。",
+                "队长每天同一时间站在塔下，等一声不会响的铃。"
+            }
+        });
+        entries.push_back({
+            "event.ration", "事件", "大灶抢粮",
+            {
+                "配给降到最后一袋，有人掀了大灶的锅。",
+                "矿卫队举枪，老锤站在中间，队长没有下令。",
+                "你选了一边。矿镇记得这件事。"
+            }
+        });
+        entries.push_back({
+            "event.merchant", "事件", "老鸦带来的亡国消息",
+            {
+                "老鸦说：上面没了。新国没了。",
+                "王都中心被四骑士清洗过，掌权者死光，没人签收文件。",
+                "他看着你的工牌：‘不过，旧王都的门还认这个。’"
+            }
+        });
+        entries.push_back({
+            "ore.lung", "状态", "灰肺",
+            {
+                "矿工把矿石病叫灰肺。没有特效药，不能治愈。",
+                "咳嗽、胸闷、咳灰。越往深处走，账越重。",
+                "有人用矿石换药，有人用命换灯。"
             }
         });
         return entries;
@@ -456,16 +503,39 @@ const AreaInfo& areaForStage(int stage) {
     return data[static_cast<std::size_t>(stage)];
 }
 
+int rationDays(int day) {
+    if (day >= 36) {
+        return 0;
+    }
+    return 36 - day + 1;
+}
+
+std::string oreStageName(int ore) {
+    if (ore >= 100) {
+        return "危重";
+    }
+    if (ore >= 80) {
+        return "晚期";
+    }
+    if (ore >= 60) {
+        return "中期";
+    }
+    if (ore >= 30) {
+        return "咳嗽";
+    }
+    return "轻微";
+}
+
 std::string endingObjective(int ending) {
     switch (ending) {
         case 1:
-            return "炉心已熄灭";
+            return "红门已封";
         case 2:
-            return "炉心仍待维护";
+            return "真相已带回";
         case 3:
-            return "核心已摧毁";
+            return "碎片已取走";
         case 4:
-            return "你拒绝了召唤";
+            return "你已离开";
         default:
             return "终幕已完成";
     }
@@ -474,30 +544,30 @@ std::string endingObjective(int ending) {
 std::string endingCampLine(int ending) {
     switch (ending) {
         case 1:
-            return "炉心不再回应。营地的人开始收拾行装。";
+            return "红门封着。终端还在报工日。";
         case 2:
-            return "炉心仍在深处缓慢跳动。你知道那意味着什么。";
+            return "矿镇还没安静下来。";
         case 3:
-            return "王都深处已经坍塌。风从裂缝里吹上来。";
+            return "灯亮着，咳嗽声也多。";
         case 4:
-            return "核心的门关着。回声还在，只是你不再听。";
+            return "风塔下少了一个人。";
         default:
-            return "核心的门已经关闭。";
+            return "红门关着。";
     }
 }
 
 std::string endingCoreLine(int ending) {
     switch (ending) {
         case 1:
-            return "炉心已经熄灭。门后没有脉动。";
+            return "红门封死。门后仍有脉动。";
         case 2:
-            return "炉心被压低了声音。门后仍有缓慢的震动。";
+            return "红门开着。真相已经带出去了。";
         case 3:
-            return "核心已经坍塌。门后只有碎石和风。";
+            return "核心缺了一块，仍在发热。";
         case 4:
-            return "门关着。门后仍有脉动，只是你不再回应。";
+            return "红门关着。你不再回头。";
         default:
-            return "核心的门不再打开。";
+            return "红门不再打开。";
     }
 }
 
@@ -609,11 +679,21 @@ std::vector<std::string> stretchArtToCanvas(const std::vector<std::string>& art,
     return result;
 }
 
-std::string shopItemLine(int index, const Item& item, bool discounted) {
-    int price = item.getPrice();
+int priceForDay(int basePrice, int day, bool discounted) {
+    int price = std::max(1, basePrice);
+    if (day >= 28) {
+        price = price * 125 / 100;
+    } else if (day >= 24) {
+        price = price * 110 / 100;
+    }
     if (discounted) {
         price = std::max(1, price * 9 / 10);
     }
+    return price;
+}
+
+std::string shopItemLine(int index, const Item& item, bool discounted, int day) {
+    const int price = priceForDay(item.getPrice(), day, discounted);
     return UI::paint("[" + std::to_string(index) + "]", UI::Color::BrightYellow) + " " +
            UI::padRight(item.getName(), 8) + "  " +
            UI::padRight(std::to_string(price) + " 金币", 8) + "  " +
@@ -662,17 +742,17 @@ std::string corpseHint(int stage) {
         case 1:
             return "雪灾没有周期。看到日期不对，就往下走。";
         case 2:
-            return "震中不在断层。所有线都指向城市正下方。";
+            return "震中不在断层。所有线都指向矿场正下方。";
         case 3:
             return "炉心不是神。它只是一台坏掉的机器。";
         case 4:
             return "国王关过它一次。门是留给后人的，不是给信徒的。";
         case 5:
-            return "新王国不知道炉心。公文里没有的东西，不一定不存在。";
+            return "新国不知道炉心。公文里没有的东西，不一定不存在。";
         case 6:
             return "四骑士里，只有封存还醒着。";
         case 7:
-            return "门认签名，不认身份牌上的物种。";
+            return "门认签名，不认工牌上的物种。";
         default:
             return "往下走，别回头。";
     }
@@ -706,11 +786,12 @@ std::string cardLine(const std::string& text) {
 }  // namespace
 
 Game::Game()
-    : player_("旅人"), storyStage_(0), storyEnding_(0),
-      shopAvailable_(Random::chance(0.5)), resumedFromSave_(false),
-      survivorTalked_(false), askedSurvivorDisaster_(false),
-      askedSurvivorRuins_(false), askedSurvivorKnights_(false) {
-    // 真正的初始物品在城门登记新身份时发放。
+    : player_("旅人"), storyStage_(0), storyEnding_(0), day_(21),
+      gameOver_(false), shopAvailable_(Random::chance(0.5)),
+      resumedFromSave_(false), survivorTalked_(false),
+      askedSurvivorDisaster_(false), askedSurvivorRuins_(false),
+      askedSurvivorKnights_(false) {
+    // 真正的初始物品在井口登记工牌时发放。
 }
 
 void Game::run() {
@@ -726,6 +807,8 @@ void Game::run() {
     const StoryProgress progress = loadStoryProgress(player_.getName());
     storyStage_ = progress.stage;
     storyEnding_ = progress.ending;
+    day_ = progress.day;
+    player_.setOreDisease(progress.ore);
     storyFlags_ = progress.flags;
     survivorTalked_ = hasStoryFlag("talk.survivor");
     askedSurvivorDisaster_ = hasStoryFlag("talk.disaster");
@@ -982,35 +1065,35 @@ void Game::showHealthReminder() const {
 
 void Game::showPrologueScreen() const {
     showStoryPage(
-        "序章 · 不合时令的灾难",
+        "序章 · 封井第 21 天",
         {
-            "先是雪。盛夏的雪压在屋脊上，像一层没有温度的灰。",
-            "然后是震动。山体裂开，火山灰混着火星落下来。",
-            "人们说这是三场灾难。可它们偏偏在同一天到来。",
-            "你被埋在塌下的屋檐下，听见地底传来一声很慢的脉动。"
+            "新国最后的命令是：封井 21 天，等待救援。",
+            "今天是第 21 天。井口没有救援，只有终端在重复广播。",
+            "你是七号矿场的矿工。工牌还在打卡，肺里已经积了灰。",
+            "头顶的矿灯晃了一下。地下传来一声很慢的脉动。"
         },
         UI::Color::BrightCyan,
         "  按回车继续 > ");
 
     showStoryPage(
-        "昏迷 · 倒悬的王都",
+        "蒙太奇 · 第 0—20 天",
         {
-            "梦里，一座城市倒悬在地下。",
-            "街道在上，屋顶在下。所有人都低着头，脸藏在灰布里。",
-            "城市中央有一台熄灭的炉子。一个老人背对着你，站在炉前。",
-            "他说：‘如果你听得见……不要让它再烧起来。’",
-            "你伸出手，炉心却先一步暗了下去。"
+            "第 3 天，配给减半。有人开始藏粮。",
+            "第 7 天，第一批灰肺咳出血。矿医棚住满了。",
+            "第 12 天，队长反复读最后一封家书。女儿确诊了。",
+            "第 18 天，风塔的灯变暗。地面没有消息。",
+            "第 20 天，终端显示：明日救援。所有人换了干净衣服。"
         },
         UI::Color::BrightMagenta,
         "  按回车继续 > ");
 
     showStoryPage(
-        "醒来 · 遗失的证明",
+        "第 21 天 · 没有救援",
         {
-            "你在废墟里醒来。雪停了，地面还在轻轻震动。",
-            "旧身份证明在灾害中遗失。你只记得自己的名字，和一个方向。",
-            "那阵回声从地底传来，像有人在很远的地方敲一面铁鼓。",
-            "你沿着回声，走向一座不该还有人居住的城。"
+            "天亮时，井口没有队伍，没有铃，没有新国的旗。",
+            "终端把‘救援倒计时’切成‘封存到期’。",
+            "矿工们站在中庭，谁也没说话。",
+            "第一次剧烈震动从脚下传来。你摸了摸工牌，决定下井。"
         },
         UI::Color::BrightYellow,
         "  按回车继续 > ");
@@ -1040,10 +1123,10 @@ void Game::showRoadLeaveScreen() const {
 
     Frame frame;
     frame.addBlank();
-    frame.addCentered(UI::paint("不过，你离开了。", UI::Color::Gray));
+    frame.addCentered(UI::paint("不过，你没有下井。", UI::Color::Gray));
     frame.addBlank();
-    frame.addCentered("你与一些神奇的故事也分开了。");
-    frame.addCentered("这似乎是命中注定的。");
+    frame.addCentered("矿灯在身后慢慢熄灭。");
+    frame.addCentered("七号矿场继续等下一班。");
     frame.addBlank();
     frame.renderTypewriter();
 
@@ -1055,8 +1138,8 @@ void Game::renderRoad() const {
 
     Frame frame;
     frame.addColumns(
-        UI::paint("城门外 · 荒路", UI::Color::BrightCyan),
-        UI::paint("身份牌：待检验", UI::Color::Gray),
+        UI::paint("下井道 · 井口", UI::Color::BrightCyan),
+        UI::paint("工牌：待检验", UI::Color::Gray),
         65);
     frame.addDivider();
     frame.addBlank();
@@ -1067,21 +1150,21 @@ void Game::renderRoad() const {
         const std::string gateLine =
             index < 3
                 ? UI::paint(gateArt[static_cast<std::size_t>(index)], UI::Color::Yellow)
-                : UI::paint("（我是城门）", UI::Color::Gray);
+                : UI::paint("（我是井口）", UI::Color::Gray);
         frame.addLine(sceneRow(playerArt[static_cast<std::size_t>(index)], 10, gateLine, 84));
     }
     frame.addLine(UI::paint(floorLine(92), UI::Color::Gray));
     frame.addLine(sceneRow(
-        UI::paint("旅人", UI::Color::BrightCyan), 10,
-        UI::paint("城门", UI::Color::Yellow), 84));
+        UI::paint("矿工", UI::Color::BrightCyan), 10,
+        UI::paint("井口", UI::Color::Yellow), 84));
 
     frame.addBlank();
-    frame.addWrapped("风卷着灰烬吹过荒路。这里刚经历过一场无法解释的灾变。", "  ");
-    frame.addWrapped("城门半塌，门后没有灯。一个残破的机械仍守着入口。", "  ");
+    frame.addWrapped("冷风从下井道往上灌。井口外堆着没运走的矿石。", "  ");
+    frame.addWrapped("井口半塌，门后没有灯。一个残破的工牌机仍守着入口。", "  ");
     frame.addBlank();
     frame.addDivider();
     frame.addLine(
-        UI::paint("[1]", UI::Color::BrightYellow) + " 进城   " +
+        UI::paint("[1]", UI::Color::BrightYellow) + " 下井   " +
         UI::paint("[0]", UI::Color::BrightYellow) + " 离开游戏");
     frame.render();
 }
@@ -1115,7 +1198,7 @@ bool Game::showGatekeeper() {
                     resumedFromSave_ = true;
                     return true;
                 }
-                message = "身份牌读取失败：" + error;
+                message = "工牌读取失败：" + error;
                 continue;
             }
 
@@ -1147,8 +1230,8 @@ void Game::renderGate(const SaveSummary& summary, const std::string& message,
 
     Frame frame;
     frame.addColumns(
-        UI::paint("城门 · 登记处", UI::Color::BrightCyan),
-        UI::paint("身份牌检测", UI::Color::Gray),
+        UI::paint("井口登记处 · 工牌机", UI::Color::BrightCyan),
+        UI::paint("工牌检测", UI::Color::Gray),
         65);
     frame.addDivider();
     frame.addBlank();
@@ -1186,10 +1269,11 @@ void Game::renderGate(const SaveSummary& summary, const std::string& message,
     std::vector<std::string> rightRows;
     rightRows.push_back(std::string());
     rightRows.push_back(UI::center(cardBorder(true), 54));
-    rightRows.push_back(UI::center(cardLine("身份牌  " + cardStatus), 54));
+    rightRows.push_back(UI::center(cardLine("工牌  " + cardStatus), 54));
+    rightRows.push_back(UI::center(cardLine("工日  021"), 54));
     rightRows.push_back(UI::center(cardLine("姓名  " + cardName), 54));
     rightRows.push_back(UI::center(cardLine("性别  " + cardGender), 54));
-    rightRows.push_back(UI::center(cardLine("物种  " + cardSpecies), 54));
+    rightRows.push_back(UI::center(cardLine("自报物种  " + cardSpecies), 54));
     rightRows.push_back(UI::center(cardLine("等级  " + cardLevel), 54));
     rightRows.push_back(UI::center(cardLine("金币  " + cardGold), 54));
     rightRows.push_back(UI::center(cardBorder(false), 54));
@@ -1204,7 +1288,7 @@ void Game::renderGate(const SaveSummary& summary, const std::string& message,
             left = UI::center(UI::paint(robot[static_cast<std::size_t>(row)],
                                         UI::Color::Gray), 45);
         } else if (row == static_cast<int>(robot.size())) {
-            left = UI::center(UI::paint("机械门卫", UI::Color::Yellow), 45);
+            left = UI::center(UI::paint("工牌机", UI::Color::Yellow), 45);
         }
 
         const std::string right =
@@ -1236,17 +1320,17 @@ void Game::renderGate(const SaveSummary& summary, const std::string& message,
     if (showMenu) {
         if (summary.valid) {
             frame.addLine(
-                UI::paint("[1]", UI::Color::BrightYellow) + " 这是我的身份牌   " +
-                UI::paint("[2]", UI::Color::BrightYellow) + " 不，我忘记了自己是谁   " +
-                UI::paint("[0]", UI::Color::BrightYellow) + " 返回荒路");
+                UI::paint("[1]", UI::Color::BrightYellow) + " 出示工牌   " +
+                UI::paint("[2]", UI::Color::BrightYellow) + " 重新登记工牌   " +
+                UI::paint("[0]", UI::Color::BrightYellow) + " 返回下井道");
         } else if (summary.fileExists) {
             frame.addLine(
-                UI::paint("[1]", UI::Color::BrightYellow) + " 重新登记   " +
-                UI::paint("[0]", UI::Color::BrightYellow) + " 返回荒路");
+                UI::paint("[1]", UI::Color::BrightYellow) + " 重新登记工牌   " +
+                UI::paint("[0]", UI::Color::BrightYellow) + " 返回下井道");
         } else {
             frame.addLine(
-                UI::paint("[1]", UI::Color::BrightYellow) + " 登记身份   " +
-                UI::paint("[0]", UI::Color::BrightYellow) + " 返回荒路");
+                UI::paint("[1]", UI::Color::BrightYellow) + " 登记工牌   " +
+                UI::paint("[0]", UI::Color::BrightYellow) + " 返回下井道");
         }
     }
 
@@ -1260,42 +1344,42 @@ void Game::renderGate(const SaveSummary& summary, const std::string& message,
 std::vector<std::string> Game::gateDialogue(const SaveSummary& summary) const {
     if (summary.valid) {
         return {
-            "机械门卫：>「出示临时身份牌」<",
-            "「你的旧身份证明缺失，这张牌子只能保证你进城。」",
-            "「地下最近又震了。进去的人，十个回来三个。」",
-            "「出示它，我就放你进去。」"
+            "工牌机：>「工牌登录」<",
+            "「新国矿业总局第七矿场，工日 021。」",
+            "「封井第 21 天。救援状态：未更新。」",
+            "「工牌里有一段旧王朝签名。来源不明。请下井。」"
         };
     }
     if (summary.fileExists) {
         return {
-            "机械门卫：>「临时身份牌损坏」<",
-            "「你只能重新登记一个临时身份。」",
+            "工牌机：>「工牌损坏」<",
+            "「劳动账户无法读取。请重新登记。」",
             "「这次别再弄丢了。」"
         };
     }
     return {
-        "机械门卫：>「没有身份牌」<",
-        "「旧身份证明缺失。登记一个临时身份。」",
-        "「名字、性别、物种由你自报。」"
+        "工牌机：>「没有工牌」<",
+        "「新国矿业总局第七矿场。登记劳动账户。」",
+        "「姓名、性别、自报物种。工号由系统分配。」"
     };
 }
 
 bool Game::registerNewIdentity(std::string& message) {
-    const std::string name = readIdentityText("  登记名字（直接回车取消） > ", 10);
+    const std::string name = readIdentityText("  登记工牌姓名（直接回车取消） > ", 10);
     if (name.empty()) {
-        message = "登记取消。";
+        message = "工牌登记取消。";
         return false;
     }
 
     std::string gender;
     if (!chooseIdentityGender(gender)) {
-        message = "登记取消。";
+        message = "工牌登记取消。";
         return false;
     }
 
     std::string species;
     if (!chooseIdentitySpecies(species)) {
-        message = "登记取消。";
+        message = "工牌登记取消。";
         return false;
     }
 
@@ -1308,11 +1392,13 @@ bool Game::registerNewIdentity(std::string& message) {
 
     std::string error;
     if (!SaveGame::save(newPlayer, error)) {
-        message = "登记失败：" + error;
+        message = "工牌登记失败：" + error;
         return false;
     }
 
-    saveStoryProgress(newPlayer.getName(), 0, 0, {});
+    day_ = 21;
+    gameOver_ = false;
+    saveStoryProgress(newPlayer.getName(), 0, 0, {}, day_, newPlayer.getOreDisease());
     storyFlags_.clear();
 
     player_ = std::move(newPlayer);
@@ -1426,16 +1512,16 @@ void Game::showCityEntryNarration() const {
 
     Frame frame;
     frame.addBlank();
-    frame.addCentered(UI::paint("城门在你身后合拢。", UI::Color::BrightCyan));
+    frame.addCentered(UI::paint("井口在你身后合拢。", UI::Color::BrightCyan));
     frame.addBlank();
-    frame.addCentered("街上留着低头行走的人影。他们戴着面具，脸藏在灰烬和护目镜后面。");
-    frame.addCentered("这里的人用身份牌登记身份。假身份、抢劫和失踪，都没人过问。");
-    frame.addCentered("一个披灰布的人从巷口看了你一眼，又低下头。");
-    frame.addCentered("门卫的识别声已停，胸前的临时身份牌却仍透着凉意。");
+    frame.addCentered("矿灯在头顶摇晃，照出一排低头走路的矿工。");
+    frame.addCentered("这里的人用名字互相称呼，用焊在胸前的工牌领配给。");
+    frame.addCentered("终端还在报工日。新国已经没了，考勤机不知道。");
+    frame.addCentered("一个戴防尘布的人从大灶门口看了你一眼，又低下头。");
     frame.addBlank();
-    frame.addCentered(UI::paint(player_.getName() + "，欢迎来到沉没的王都。",
+    frame.addCentered(UI::paint(player_.getName() + "，欢迎上工。",
                                 UI::Color::BrightYellow));
-    frame.addCentered(UI::paint("身份牌：" + player_.getName() + " · " +
+    frame.addCentered(UI::paint("工牌：" + player_.getName() + " · " +
                                 player_.getGender() + " · " + player_.getSpecies(),
                                 UI::Color::Gray));
     frame.addBlank();
@@ -1446,46 +1532,46 @@ void Game::showCityEntryNarration() const {
 
 void Game::showReawakening() const {
     showStoryPage(
-        "梦 · 沉没的王都",
+        "梦 · 井下的红灯",
         {
-            "你又梦见那座城。街道倒悬在头顶，窗户里没有灯。",
-            "无脸的人从你身边走过，胸前的身份牌轻轻相撞。",
-            "城市中央，一台熄灭的炉子还在发热。一个老人背对着你。",
-            "你想问他为什么。他先开口：‘你终于回来了。’",
-            "你想说自己不是回来，只是被带到了这里。可梦里没有声音。"
+            "你又梦见那条矿道。头灯照着前面三步，第四步是黑的。",
+            "旧王都的门在深处亮着。门上的识别装置读出一道签名。",
+            "一个苍老的声音说：‘你终于回来了。’",
+            "你想说自己不是回来，只是下井。可梦里没有声音。"
         },
         UI::Color::BrightMagenta,
         "  按回车继续 > ");
 
     showStoryPage(
-        "醒来 · 营地的火",
+        "醒来 · 工棚",
         {
-            "你在一间半塌的屋子里醒来。火堆快灭了，身份牌压在胸口。",
-            "梦里的话还留在耳边。你分不清那是记忆，还是别人塞给你的。",
-            "你记得自己来过这里，却想不起来最初为什么出发。",
-            "像是有人在你胸口系了一根很细的线，另一端在地底。"
+            "你在工棚的铺位上醒来。矿灯快灭了，工牌压在胸口。",
+            "梦里的话还留在耳边。你分不清那是记忆，还是工牌里的旧签名。",
+            "今天是第 " + std::to_string(day_) + " 天。救援没来，配给只剩 " +
+                std::to_string(rationDays(day_)) + " 天。",
+            "你咳了一声，掌心有灰。"
         },
         UI::Color::BrightCyan,
         "  按回车继续 > ");
 
     std::vector<std::string> memory = {
-        "你想起荒路、城门和那个机械门卫。",
+        "你想起下井道、工牌机和那个还在报工日的终端。",
         "你记得自己迈出每一步，也记得自己可以停下。",
-        "可你偏偏没有停。仿佛来这里并不是你的意愿，",
+        "可你偏偏没有停。仿佛下井并不是你的意愿，",
         "而是某个更古老的东西，先替你做了决定。"
     };
 
     if (storyStage_ >= kStoryClueCount + 1) {
         memory.push_back("你记得自己已经站在炉心前，做过一个不能撤回的选择。");
     } else if (storyStage_ == kStoryClueCount) {
-        memory.push_back("你记得核心的门已经打开，门后有什么在等你。");
+        memory.push_back("你记得红门已经打开，门后有什么在等你。");
     } else if (storyStage_ > 0) {
         memory.push_back("你记得自己已经往下走过 " + std::to_string(storyStage_) +
-                         " 段路。");
+                         " 层矿道。");
     } else {
-        memory.push_back("你记得自己还没有真正走进遗迹。");
+        memory.push_back("你记得自己还没有真正走进旧王都矿层。");
     }
-    memory.push_back("火堆噼啪响了一声。你站起来，决定先弄清楚那根线通向哪里。");
+    memory.push_back("矿灯噼啪响了一声。你站起来，决定先弄清楚那根线通向哪里。");
 
     showStoryPage("回忆 · 来时的路", memory, UI::Color::BrightYellow,
                   "  按回车继续 > ");
@@ -1497,7 +1583,7 @@ void Game::showEnterRuinsCutscene() const {
     Frame frame(105);
     frame.addBlank();
     frame.addBlank();
-    frame.addCentered(UI::paint(storyStage_ == 0 ? "你推开沉重的石门。" : "你再次推开石门。",
+    frame.addCentered(UI::paint(storyStage_ == 0 ? "你推开工棚后的矿道门。" : "你再次推开矿道门。",
                                 UI::Color::BrightCyan));
     frame.addBlank();
 
@@ -1514,8 +1600,8 @@ void Game::showEnterRuinsCutscene() const {
     }
 
     frame.addBlank();
-    frame.addCentered("潮湿的冷风从地底吹来，火把猛地朝深处倾斜。");
-    frame.addCentered("那阵熟悉的回声再次响起。你沿石阶走进沉没的王都。");
+    frame.addCentered("潮湿的冷风从地底吹来，头灯猛地朝深处倾斜。");
+    frame.addCentered("矿车轨道在脚下震了一下。你沿巷道走进旧王都矿层。");
     frame.addBlank();
     frame.addBlank();
     frame.render();
@@ -1542,7 +1628,12 @@ bool Game::showStoryBeat() {
                   "  按回车继续 > ");
 
     ++storyStage_;
-    saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_);
+    player_.addOre(2);
+    if (player_.getOreDisease() >= 30) {
+        unlockJournal("ore.lung");
+    }
+    saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_,
+                      day_, player_.getOreDisease());
     unlockJournal("clue." + std::to_string(storyStage_));
     return true;
 }
@@ -1553,7 +1644,8 @@ bool Game::hasStoryFlag(const std::string& flag) const {
 
 void Game::setStoryFlag(const std::string& flag) {
     if (storyFlags_.insert(flag).second) {
-        saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_);
+        saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_,
+                          day_, player_.getOreDisease());
     }
 }
 
@@ -1589,27 +1681,57 @@ void Game::showAreaIntro(int stage) const {
 void Game::showCoreSealedScene() const {
     std::vector<std::string> lines;
     lines.push_back(endingCoreLine(storyEnding_));
-    lines.push_back("你站在核心门前。门上的识别装置已经熄灭。");
+    lines.push_back("你站在红门前。门上的识别装置已经熄灭。");
 
     if (storyEnding_ == 4) {
-        lines.push_back("王都的回声仍在地底徘徊。");
+        lines.push_back("红门后面仍有脉动。你没有再听。");
     } else if (storyEnding_ == 2) {
         lines.push_back("你知道有一天还得回来。");
     } else {
-        lines.push_back("王都的回声渐渐远去。");
+        lines.push_back("矿镇的灯还亮着。");
     }
 
     showStoryPage("核心 · 终幕之后", lines, UI::Color::Gray,
-                  "  按回车返回营地 > ");
+                  "  按回车返回工棚 > ");
+}
+
+void Game::advanceDay(int amount) {
+    if (amount <= 0) {
+        return;
+    }
+    day_ = std::min(36, day_ + amount);
+    saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_,
+                      day_, player_.getOreDisease());
+}
+
+bool Game::checkDayLimit() {
+    if (day_ >= 36 && storyStage_ < kStoryClueCount) {
+        showLightsOutEnding();
+        return true;
+    }
+    return false;
+}
+
+void Game::showLightsOutEnding() {
+    showStoryPage(
+        "终端 · 熄灯",
+        {
+            "工日 036。配给归零。",
+            "风塔的灯灭了。终端最后一条广播是：请保持工牌登录。",
+            "矿镇没有等到救援，也没有等到下一班。"
+        },
+        UI::Color::Gray,
+        "  按回车结束 > ");
+    gameOver_ = true;
 }
 
 bool Game::enterCore() {
     showStoryPage(
-        "终幕 · 炉心大厅",
+        "终幕 · 红门",
         {
-            "核心的门在身后合拢。热浪让空气变得扭曲。",
+            "红门在你面前打开。热浪让空气变得扭曲。",
             "大厅中央悬着一台巨大的旧机器，像一颗被铁链锁住的心脏。",
-            "每一次脉动，墙上的裂缝就亮一下。三灾不是过去，是仍在发生的事。"
+            "每一次脉动，墙上的裂缝就亮一下。官修三灾不是全部。"
         },
         UI::Color::BrightRed,
         "  按回车继续 > ");
@@ -1619,27 +1741,27 @@ bool Game::enterCore() {
         {
             "一个苍老的声音从炉心深处传来，像反复播放了几百年。",
             "‘如果你听见这段话，说明封存已经失效。’",
-            "‘我造了它，也关过它。但我不能替后来的人决定它该不该存在。’",
             "‘你可以熄灭它，稳定它，毁掉它，或者转身离开。’",
-            "‘无论选哪个，都不要说是同源替你选的。’"
+            "‘无论选哪个，都不要说是同源替你选的。’",
+            "录音停了一拍。另一个声音补上一句：‘签名是真的。权限不是你的。’"
         },
         UI::Color::BrightYellow,
-        "  按回车走到炉心前 > ");
+        "  按回车走到红门前 > ");
 
     while (true) {
         UI::clearScreen();
 
         Frame frame;
         frame.addBlank();
-        frame.addCentered(UI::paint("终幕 · 最后的选择", UI::Color::BrightYellow, true));
+        frame.addCentered(UI::paint("终幕 · 你能带走什么", UI::Color::BrightYellow, true));
         frame.addBlank();
-        frame.addWrapped("炉心仍在紊乱。旧王选择过停炉封存，但炉心从未真正熄灭。", "  ");
-        frame.addWrapped("现在，选择权在你手中。", "  ");
+        frame.addWrapped("旧王的录音在等一个同源者。封存骑士挡在控制台前。", "  ");
+        frame.addWrapped("你手里的工牌只有签名，没有权限。你只能决定带什么回矿镇。", "  ");
         frame.addBlank();
-        frame.addLine("[1] 再次熄灭炉心：止住灾害，封存王都");
-        frame.addLine("[2] 尝试稳定炉心：保留遗迹，但需要持续维护");
-        frame.addLine("[3] 摧毁炉心：彻底断绝风险，承受最后一次地震");
-        frame.addLine("[4] 拒绝介入：离开核心，未来仍可能再次失控");
+        frame.addLine("[1] 封井：封死红门，继续瞒着矿工");
+        frame.addLine("[2] 公开：把亡国、矿害和第四灾带回去");
+        frame.addLine("[3] 带药/带矿：拆核心散热片，换药和粮");
+        frame.addLine("[4] 独自离开：跟老鸦从风塔走");
         frame.addLine("[0] 暂时离开");
         frame.addBlank();
         frame.render();
@@ -1650,91 +1772,109 @@ bool Game::enterCore() {
             return false;
         }
 
+        if (choice == 3) {
+            player_.addOre(10);
+        }
         showEnding(choice);
         storyEnding_ = choice;
         storyStage_ = kStoryClueCount + 1;
-        saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_);
+        saveStoryProgress(player_.getName(), storyStage_, storyEnding_, storyFlags_,
+                          day_, player_.getOreDisease());
         return true;
     }
 }
 
-void Game::showEnding(int choice) const {
+void Game::showEnding(int choice) {
     std::string title;
     std::string epilogueTitle;
+    std::string terminalState;
     UI::Color color = UI::Color::BrightYellow;
     std::vector<std::string> first;
     std::vector<std::string> second;
 
     switch (choice) {
         case 1:
-            title = "结局 · 熄灭炉心";
-            epilogueTitle = "尾声 · 熄灭炉心";
+            title = "结局 · 封井";
+            epilogueTitle = "尾声 · 封井";
+            terminalState = "状态：封井 / 备注：未发现救援";
             color = UI::Color::BrightYellow;
             first = {
-                "你按先祖留下的步骤切断热流。炉心的脉动越来越慢。",
-                "最后一声响动很轻，像一块烧红的铁落进水里。",
-                "四尊守护机械同时垂下头。封存骑士的甲胄裂开，里面空无一物。"
+                "你把红门重新封死，用矿卫队的封条压住终端。",
+                "回到矿镇，你说下面只有塌方。",
+                "队长看了你很久，没有再问。"
             };
             second = {
-                "三灾停了。王都仍埋在地下，旧王朝的技术也随炉心一起封存。",
-                "你从核心走出来。营地的人问你下面有什么。",
-                "你想了很久，只说：‘一台已经熄了的炉子。’"
+                "配给继续减少。夜里有人咳嗽，没人再提救援。",
+                "终端还在报工日，像什么也没发生。",
+                "红门后面仍有脉动，只是没人再下去听。"
             };
             break;
 
         case 2:
-            title = "结局 · 稳定炉心";
-            epilogueTitle = "尾声 · 稳定炉心";
+            title = "结局 · 公开";
+            epilogueTitle = "尾声 · 公开";
+            terminalState = "状态：公开 / 备注：矿区失控";
             color = UI::Color::BrightCyan;
             first = {
-                "你降低炉心输出，重新接上残存的封存结构。",
-                "震动一点点平息，热浪退回管道。",
-                "封存骑士单膝跪下，像在确认一条迟到了几百年的命令。"
+                "你把档案、死者名单和第四灾的删页摊在大灶桌上。",
+                "矿工们先是不信，然后开始互相追问。",
+                "队长拔枪又放下。风塔的铃第一次响了。"
             };
             second = {
-                "灾害风险没有归零。炉心仍需要有人看护。",
-                "你回到营地，把旧王朝的记录摊在火堆旁。",
-                "幸存者们第一次知道，自己脚下埋着什么。",
-                "有人问：接下来怎么办？你说：先学会看着它。"
+                "矿镇分裂成要走的人和要留下的人。",
+                "有人骂你，有人谢你。终端还在报工日。",
+                "真相没有让矿灯更亮，但至少不再是官修的那一份。"
             };
             break;
 
         case 3:
-            title = "结局 · 摧毁炉心";
-            epilogueTitle = "尾声 · 摧毁炉心";
+            title = "结局 · 带药/带矿";
+            epilogueTitle = "尾声 · 带药/带矿";
+            terminalState = "状态：取药 / 备注：灰肺" +
+                            oreStageName(player_.getOreDisease());
             color = UI::Color::BrightRed;
             first = {
-                "你砸断核心的支撑。最后一次地震从脚下炸开。",
-                "整座王都开始坍塌，碎石和火光从穹顶落下。",
-                "封存骑士没有追你。它留在门后，直到穹顶把它一起埋住。"
+                "你拆下核心外围的散热片。它烫得像一块刚出炉的铁。",
+                "老鸦用一半的粮和药换走了它。",
+                "矿镇的灯又亮了一阵。你的咳嗽更重了。"
             };
             second = {
-                "炉心永远不会再启动。三灾的源头消失了。",
-                "旧王朝的秘密也一起埋进黑暗。",
-                "你活着回到地面。远处的天空很安静，安静得让人不习惯。"
+                "队长把药托上升降索。铃没有回音。",
+                "阿萤的名字被写在药包上，又被人擦掉。",
+                "核心缺了一块，仍在发热。矿镇欠它一笔还不清的账。"
             };
             break;
 
         default:
-            title = "结局 · 拒绝介入";
-            epilogueTitle = "尾声 · 拒绝介入";
+            title = "结局 · 独自离开";
+            epilogueTitle = "尾声 · 独自离开";
+            terminalState = "状态：注销 / 备注：无";
             color = UI::Color::Gray;
             first = {
-                "你后退一步，关上了核心的门。",
-                "识别装置的光在你身后慢慢熄灭。",
-                "你没有替先祖做决定，也没有替这座城市做决定。"
+                "你跟着老鸦钻进风塔的检修道。",
+                "身后传来队长喊你名字的声音，很快被风声盖住。",
+                "你没有带走真相，也没有带走药。"
             };
             second = {
-                "召唤声没有消失，只是变远了。",
-                "你知道炉心还在下面，还在坏。",
-                "你回到营地，收拾行囊。有人问你还会不会回来。",
-                "你说：不知道。"
+                "矿镇的灯还亮着，只是离你越来越远。",
+                "终端把你的工牌标成‘注销’。",
+                "风塔下少了一个人，矿镇继续等下一班。"
             };
             break;
     }
 
     showStoryPage(title, first, color, "  按回车继续 > ");
-    showStoryPage(epilogueTitle, second, color, "  按回车返回营地 > ");
+    showStoryPage(epilogueTitle, second, color, "  按回车查看终端 > ");
+    showStoryPage(
+        "终端记录",
+        {
+            "工日 " + std::to_string(day_) + "。",
+            terminalState + "。",
+            "灰肺 " + std::to_string(player_.getOreDisease()) + "/100（" +
+                oreStageName(player_.getOreDisease()) + "）。"
+        },
+        UI::Color::Gray,
+        "  按回车返回工棚 > ");
 }
 
 void Game::renderCamp(const std::string& message) const {
@@ -1742,7 +1882,7 @@ void Game::renderCamp(const std::string& message) const {
 
     Frame frame;
     frame.addColumns(
-        UI::paint("地面枢纽 · 废墟营地", UI::Color::BrightCyan),
+        UI::paint("矿镇 · 工棚", UI::Color::BrightCyan),
         UI::paint("金币 " + std::to_string(player_.getGold()) +
                   "    背包 " + std::to_string(player_.getInventory().size()) + "/" +
                   std::to_string(player_.getInventory().capacity()),
@@ -1762,7 +1902,7 @@ void Game::renderCamp(const std::string& message) const {
     }
     frame.addColumns(
         UI::center(UI::paint(player_.getName(), UI::Color::BrightCyan), 49),
-        UI::center(UI::paint("火堆", UI::Color::Yellow), 49),
+        UI::center(UI::paint("矿灯", UI::Color::Yellow), 49),
         49);
 
     frame.addBlank();
@@ -1781,33 +1921,38 @@ void Game::renderCamp(const std::string& message) const {
                          UI::Color::BrightMagenta) +
         "  " + std::to_string(player_.getExperience()) + "/" +
         std::to_string(player_.getExperienceToNextLevel()));
+    frame.addLine("工日 " + std::to_string(day_) + " / 36    配给 " +
+                  std::to_string(rationDays(day_)) + " 天    灰肺 " +
+                  std::to_string(player_.getOreDisease()) + "/100");
 
     std::string objective;
     if (storyStage_ >= kStoryClueCount + 1) {
         objective = endingObjective(storyEnding_);
     } else if (storyStage_ == kStoryClueCount) {
-        objective = "核心已开启";
+        objective = "红门已开启";
     } else {
-        objective = "下一段：" + areaForStage(storyStage_).name;
+        objective = "下一层：" + areaForStage(storyStage_).name;
     }
-    frame.addLine("剧情线索 " + std::to_string(std::min(storyStage_, kStoryClueCount)) +
+    frame.addLine("矿层线索 " + std::to_string(std::min(storyStage_, kStoryClueCount)) +
                   "/" + std::to_string(kStoryClueCount) + "    " + objective);
-    frame.addLine(UI::paint(shopAvailable_ ? "今日：游商在营地，货物齐全。"
-                                           : "今日：游商没来，只有拾荒者。",
+    frame.addLine(UI::paint(shopAvailable_ ? "今日：老鸦从风塔进来，带了货。"
+                                           : "今日：老鸦没来，只有配给站。",
                             UI::Color::Gray));
 
     frame.addDivider();
-    frame.addLine(UI::paint("营地记事", UI::Color::Gray));
+    frame.addLine(UI::paint("工棚记事", UI::Color::Gray));
     std::vector<int> typedRows;
     if (message.empty()) {
         if (storyStage_ >= kStoryClueCount + 1) {
             frame.addLine(endingCampLine(storyEnding_));
         } else if (storyStage_ == kStoryClueCount) {
-            frame.addLine("核心的门已经打开。你可以进去做出选择。");
+            frame.addLine("红门已经打开。你可以进去做出选择。");
         } else if (storyStage_ == kStoryClueCount - 1) {
-            frame.addLine("封存骑士守在核心门前。它还在等。");
+            frame.addLine("封存骑士守在红门前。它还在等。");
+        } else if (player_.getOreDisease() >= 60) {
+            frame.addLine("陆医官说：只能缓解，不能治。");
         } else {
-            frame.addLine("火堆噼啪作响，遗迹入口就在不远处。");
+            frame.addLine("矿灯噼啪作响，井口就在不远处。");
         }
     } else {
         const int start = frame.rowCount();
@@ -1818,7 +1963,7 @@ void Game::renderCamp(const std::string& message) const {
     }
 
     frame.addDivider();
-    const std::string shopLabel = shopAvailable_ ? "商店" : "与人交易";
+    const std::string shopLabel = shopAvailable_ ? "配给站" : "黑市交易";
     const UI::Color talkColor =
         survivorTalked_ ? UI::Color::Gray : UI::Color::BrightYellow;
     frame.addLine(
@@ -1827,17 +1972,17 @@ void Game::renderCamp(const std::string& message) const {
         UI::paint("[3]", UI::Color::BrightYellow) + " " + shopLabel + "   " +
         UI::paint("[4]", talkColor) + " " + UI::paint("交谈", talkColor));
 
-    std::string exploreLabel = "进入遗迹";
+    std::string exploreLabel = "下井";
     if (storyStage_ >= kStoryClueCount + 1) {
-        exploreLabel = "回望核心";
+        exploreLabel = "回望红门";
     } else if (storyStage_ == kStoryClueCount) {
         exploreLabel = "进入核心";
     }
     frame.addLine(
         UI::paint("[5]", UI::Color::BrightYellow) + " 见闻   " +
         UI::paint("[6]", UI::Color::BrightYellow) + " " + exploreLabel + "   " +
-        UI::paint("[7]", UI::Color::BrightYellow) + " 休息   " +
-        UI::paint("[0]", UI::Color::BrightYellow) + " 返回枢纽（自动存档）");
+        UI::paint("[7]", UI::Color::BrightYellow) + " 歇一班   " +
+        UI::paint("[0]", UI::Color::BrightYellow) + " 返回中庭（自动存档）");
 
     if (typedRows.empty()) {
         frame.render();
@@ -1929,14 +2074,14 @@ void Game::renderCorridor(int floor, int depth, int areaStage,
         UI::paint("通道", UI::Color::Yellow), 84));
 
     frame.addBlank();
-    frame.addWrapped("火把照亮一截湿冷的石廊。前面没有固定的门，只有更深处的黑暗。", "  ");
+    frame.addWrapped("头灯照亮一截湿冷的矿道。前面没有固定的门，只有更深处的黑暗。", "  ");
     frame.addBlank();
     frame.addDivider();
     frame.addLine(
         UI::paint("[1]", UI::Color::BrightYellow) + " 继续前进   " +
         UI::paint("[2]", UI::Color::BrightYellow) + " 查看状态   " +
         UI::paint("[3]", UI::Color::BrightYellow) + " 背包   " +
-        UI::paint("[4]", UI::Color::BrightYellow) + " 返回营地");
+        UI::paint("[4]", UI::Color::BrightYellow) + " 返回工棚");
 
     frame.render();
 }
@@ -2104,6 +2249,7 @@ void Game::showHangedCorpseCG() const {
 }
 
 void Game::handleCorridorCorpse() {
+    const bool storyCorpse = !hasStoryFlag("corpse.story");
     showHangedCorpseCG();
     UI::clearScreen();
 
@@ -2121,8 +2267,8 @@ void Game::handleCorridorCorpse() {
 
     frame.addBlank();
     const int textStart = frame.rowCount();
-    frame.addWrapped("尸体靠在墙边，身上的破布已经和灰尘粘在一起。", "  ");
-    frame.addWrapped("他手里像攥着什么，也可能只是临死前的姿势。", "  ");
+    frame.addWrapped("尸体靠在纸库的墙边，身上的矿工服已经和灰尘粘在一起。", "  ");
+    frame.addWrapped("你认得这张脸：同一班组的工友。他手里攥着半张工牌。", "  ");
     std::vector<int> typedRows;
     for (int index = textStart; index < frame.rowCount(); ++index) {
         typedRows.push_back(index);
@@ -2182,6 +2328,24 @@ void Game::handleCorridorCorpse() {
     }
 
     showResult("尸体 · 搜索", lines, UI::Color::Gray);
+
+    if (storyCorpse) {
+        showStoryPage(
+            "第五层 · 半张工牌",
+            {
+                "你翻开他胸前的工牌。背面刻着和你一样的班组编号。",
+                "工牌断成两半，另一半的裂口和你手里这块正好对上。",
+                "终端给他的最后记录是：‘工日 018，缺勤。’",
+                "可你记得，他和你同一班下井。"
+            },
+            UI::Color::Gray,
+            "  按回车继续 > ");
+        setStoryFlag("corpse.story");
+        player_.addOre(5);
+        if (player_.getOreDisease() >= 30) {
+            unlockJournal("ore.lung");
+        }
+    }
 }
 
 void Game::showAncestorRoom() {
@@ -2228,9 +2392,9 @@ void Game::showAncestorRoom() {
         "调查 · 绞索与遗骸",
         {
             "绳索已经干硬。遗骸的衣料不是这个时代的样式。",
-            "矿灯、镐、半张身份牌。牌上的名字被磨掉了。",
-            "墙上有古国文字和一个家族记号。你梦里缺角的炉形，和它几乎一样。",
-            "他不是第一个顺着同一个梦来到这里的人。"
+            "矿灯、镐、半张工牌。牌上的名字被磨掉了。",
+            "墙上有古国文字和一个缺角的炉形。你工牌背面也有一个。",
+            "他不是第一个顺着同一道签名来到这里的人。"
         },
         UI::Color::Gray,
         "  按回车继续 > ");
@@ -2239,8 +2403,8 @@ void Game::showAncestorRoom() {
         "遗物 · 互相矛盾的说法",
         {
             "官方档案说他是煽动矿工、破坏开采的叛徒。",
-            "商人说遗骸只是替身，家族记号是后来刻上去的。",
-            "考古者说这可能是更早的矿工；四骑士认得记号，却未必愿意说。",
+            "老鸦说遗骸只是替身，家族记号是后来刻上去的。",
+            "配给员说这可能是更早的矿工；四骑士认得记号，却未必愿意说。",
             "没有一种说法能完全对上。但有一件事很清楚：这条路，已经有人走过。"
         },
         UI::Color::BrightYellow,
@@ -2263,7 +2427,7 @@ void Game::showAncestorRoom() {
             "获得 · 刻纹石板",
             {
                 "你在遗骸下面摸到一块石板，表面刻满细密的古国文字。",
-                "普通拾荒者大概不敢收这种东西。地面商店的老板也许能看懂。"
+                "普通矿工大概不敢收这种东西。矿营商店的配给员也许能看懂。"
             },
             UI::Color::BrightCyan,
             "  按回车继续 > ");
@@ -2290,8 +2454,8 @@ bool Game::handleCorridorDoor(int& floor, std::string& message) {
 
     frame.addBlank();
     const int textStart = frame.rowCount();
-    frame.addWrapped("通道尽头多了一扇门。门缝里没有光，也没有风。", "  ");
-    frame.addWrapped("门后可能是房间、废弃营地，或者向下的石阶。", "  ");
+    frame.addWrapped("矿道尽头多了一扇门。门缝里没有光，也没有风。", "  ");
+    frame.addWrapped("门后可能是旧矿点、废弃工棚，或者向下的石阶。", "  ");
     std::vector<int> typedRows;
     for (int index = textStart; index < frame.rowCount(); ++index) {
         typedRows.push_back(index);
@@ -2320,10 +2484,10 @@ bool Game::handleCorridorDoor(int& floor, std::string& message) {
         const int hpHeal = player_.heal(player_.getMaxHp() / 2);
         const int mpHeal = player_.restoreMp(player_.getMaxMp() / 2);
         showStoryPage(
-            "房间 · 废弃营地",
+            "房间 · 废弃工棚",
             {
-                "门后是一间被遗弃的营地。火堆早灭了，但墙角还有干柴。",
-                "你重新点燃火堆，休息了一会儿。",
+                "门后是一间被遗弃的工棚。矿灯早灭了，但墙角还有干柴。",
+                "你重新点亮矿灯，歇了一会儿。",
                 "恢复了 " + std::to_string(hpHeal) + " 点 HP、" +
                     std::to_string(mpHeal) + " 点 MP。"
             },
@@ -2365,7 +2529,7 @@ std::string Game::handleDefeat(const std::string& enemyName) {
 
     std::vector<std::string> lines;
     lines.push_back("你被" + enemyName + "击倒。");
-    lines.push_back("醒来时，你回到了地面，城中的营地。");
+    lines.push_back("醒来时，你回到了工棚。");
     if (lostGold > 0) {
         lines.push_back("丢失了 " + std::to_string(lostGold) + " 枚金币。");
     }
@@ -2376,7 +2540,7 @@ std::string Game::handleDefeat(const std::string& enemyName) {
     }
     showResult("战  败", lines, UI::Color::BrightRed);
 
-    return "你在城中的营地醒来。检查损失后，准备再次出发。";
+    return "你在工棚里醒来。检查损失后，准备再次下井。";
 }
 
 void Game::triggerTravelDisaster() {
@@ -2431,7 +2595,7 @@ void Game::showStatusScreen() const {
         frame.addCentered(line);
     }
     frame.addCentered(UI::paint(player_.getName(), UI::Color::BrightCyan));
-    frame.addCentered(UI::paint("身份牌上的名字，是这里唯一承认的你。", UI::Color::Gray));
+    frame.addCentered(UI::paint("工牌上的名字，是这里唯一承认的你。", UI::Color::Gray));
     frame.addDivider();
 
     frame.addLine("姓名 " + player_.getName() +
@@ -2450,16 +2614,20 @@ void Game::showStatusScreen() const {
                           UI::Color::BrightMagenta) +
         "  " + std::to_string(player_.getExperience()) + "/" +
         std::to_string(player_.getExperienceToNextLevel()));
+    frame.addLine("工日 " + std::to_string(day_) + " / 36    配给 " +
+                  std::to_string(rationDays(day_)) + " 天    灰肺 " +
+                  std::to_string(player_.getOreDisease()) + "/100（" +
+                  oreStageName(player_.getOreDisease()) + "）");
 
-    std::string storyLine = "剧情线索 " +
+    std::string storyLine = "矿层线索 " +
                             std::to_string(std::min(storyStage_, kStoryClueCount)) +
                             "/" + std::to_string(kStoryClueCount);
     if (storyStage_ >= kStoryClueCount + 1) {
         storyLine += "    已抵达终幕";
     } else if (storyStage_ == kStoryClueCount) {
-        storyLine += "    核心已开启";
+        storyLine += "    红门已开启";
     } else {
-        storyLine += "    下一段：" + areaForStage(storyStage_).name;
+        storyLine += "    下一层：" + areaForStage(storyStage_).name;
     }
     frame.addLine(storyLine);
 
@@ -2502,15 +2670,15 @@ void Game::showStatusScreen() const {
 }
 
 void Game::showCampTalk() {
-    std::string message = "灰袍人往火堆里添了一根柴。‘你想问什么？’";
+    std::string message = "矿卫队长把工牌放在桌上。‘你想问什么？’";
 
     while (true) {
         UI::clearScreen();
 
         Frame frame(105);
         frame.addColumns(
-            UI::paint("营地 · 篝火旁", UI::Color::BrightCyan),
-            UI::paint("线索 " + std::to_string(std::min(storyStage_, kStoryClueCount)) +
+            UI::paint("工棚 · 矿灯旁", UI::Color::BrightCyan),
+            UI::paint("矿层 " + std::to_string(std::min(storyStage_, kStoryClueCount)) +
                       "/" + std::to_string(kStoryClueCount),
                       UI::Color::Gray),
             85);
@@ -2520,12 +2688,12 @@ void Game::showCampTalk() {
         for (const std::string& line : Sprites::survivor()) {
             frame.addCentered(UI::paint(line, UI::Color::Gray));
         }
-        frame.addCentered(UI::paint("灰袍幸存者", UI::Color::Yellow));
+        frame.addCentered(UI::paint("矿卫队长", UI::Color::Yellow));
         frame.addBlank();
 
         std::vector<int> typedRows;
         int start = frame.rowCount();
-        frame.addWrapped("他没有脸。胸前那块身份牌磨得发白，只剩一个看不清的姓。", "  ");
+        frame.addWrapped("他穿着矿卫队的旧制服，工牌夹层里露出一角画纸。", "  ");
         for (int index = start; index < frame.rowCount(); ++index) {
             typedRows.push_back(index);
         }
@@ -2545,11 +2713,11 @@ void Game::showCampTalk() {
             askedSurvivorKnights_ ? UI::Color::Gray : UI::Color::BrightYellow;
         frame.addLine(
             UI::paint("[1]", disasterColor) + " " +
-            UI::paint("问灾难", disasterColor) + "   " +
+            UI::paint("问救援", disasterColor) + "   " +
             UI::paint("[2]", ruinsColor) + " " +
-            UI::paint("问遗迹", ruinsColor) + "   " +
+            UI::paint("问家书", ruinsColor) + "   " +
             UI::paint("[3]", knightsColor) + " " +
-            UI::paint("问四骑士", knightsColor) + "   " +
+            UI::paint("问铁人廊", knightsColor) + "   " +
             UI::paint("[0]", UI::Color::BrightYellow) + " 离开");
         frame.renderTypewriter(typedRows);
 
@@ -2568,20 +2736,20 @@ void Game::showCampTalk() {
                 unlockJournal("talk.disaster");
                 if (storyStage_ >= kStoryClueCount + 1) {
                     if (storyEnding_ == 1) {
-                        message = "炉子停了。雪还在下，但至少不像有人在下面喘气了。";
+                        message = "封井了。救援不会来了。大家都知道，只是不说。";
                     } else if (storyEnding_ == 2) {
-                        message = "炉子还在烧，只是没以前那么凶。";
+                        message = "你把该说的都说了。现在没人知道明天听谁的。";
                     } else if (storyEnding_ == 3) {
-                        message = "核心塌了。地底安静了，至少现在是。";
+                        message = "灯还亮着。药快没了。你的咳嗽比昨天重。";
                     } else {
-                        message = "炉子没停。只是没人再下去看了。";
+                        message = "你走了以后，队长还在风塔下面等。";
                     }
                 } else if (storyStage_ >= 6) {
-                    message = "现在我知道那不是天罚。可知道又怎样？我们连它的名字都不敢说。";
+                    message = "新国没了。可矿工还在等救援。";
                 } else if (storyStage_ >= 3) {
-                    message = "老辈人说，地下有台炉子。雪是它冷了，火是它烧过头。地震？那是它翻身。";
+                    message = "终端说救援今天到。配给只剩几天。";
                 } else {
-                    message = "夏天落雪，地动，火光。官府说是三场天灾，可我见过它们同一天来。";
+                    message = "封井第 21 天。救援没来。终端把倒计时切成了封存到期。";
                 }
                 break;
 
@@ -2593,20 +2761,20 @@ void Game::showCampTalk() {
                 unlockJournal("talk.ruins");
                 if (storyStage_ >= kStoryClueCount + 1) {
                     if (storyEnding_ == 1) {
-                        message = "核心已经封了。你出来的时候，脸上像老了好几岁。";
+                        message = "队长把最后一封信烧了。";
                     } else if (storyEnding_ == 2) {
-                        message = "核心还开着一条缝。总得有人下去看看。";
+                        message = "队长去了风塔，没再回来。";
                     } else if (storyEnding_ == 3) {
-                        message = "核心没了。下面只剩碎石。";
+                        message = "阿萤的药送到了。队长没说是谁给的。";
                     } else {
-                        message = "核心门关着。你回来以后，地底的震动还没停过。";
+                        message = "队长的桌上还留着女儿的画。";
                     }
                 } else if (storyStage_ >= 6) {
-                    message = "核心门开了。能进去的人，大概不是来发财的。";
+                    message = "红门开了。能进去的人，大概不是来领配给的。";
                 } else if (storyStage_ >= 3) {
-                    message = "王室档案馆在最里面。那地方的门认旧王朝的印，不认身份牌。";
+                    message = "队长办公室在风塔下面。他每天站在升降索旁。";
                 } else {
-                    message = "粮仓、观测站、工坊。越往里，记录越旧。别只看墙，也看看墙缝。";
+                    message = "我女儿在地面。最后一封信说，别回来。";
                 }
                 break;
 
@@ -2618,18 +2786,18 @@ void Game::showCampTalk() {
                 unlockJournal("talk.knights");
                 if (storyStage_ >= kStoryClueCount + 1) {
                     if (storyEnding_ == 1) {
-                        message = "骑士都停了。至少，没人再听见甲胄的声音。";
+                        message = "铁人廊安静了。红门后面没有声音。";
                     } else if (storyEnding_ == 2) {
-                        message = "封存骑士还跪在门前。它好像认了新主人。";
+                        message = "有人下去看红门，没回来。";
                     } else if (storyEnding_ == 3) {
-                        message = "骑士和核心一起埋了。";
+                        message = "核心缺了一块，铁人廊的灯灭了。";
                     } else {
-                        message = "骑士还在下面。夜里还能听见甲胄的声音。";
+                        message = "封存骑士还在红门后面。";
                     }
                 } else if (storyStage_ >= 6) {
-                    message = "我见过最后一个。甲胄上写着‘封存’。它不杀地表的人，只守门。";
+                    message = "铁人廊最后一尊还在走。甲胄上写着封存。";
                 } else {
-                    message = "征服、战争、饥荒、死亡。幸存者都这么叫。可我觉得他们看错了。";
+                    message = "矿工叫它们征服、战争、饥荒、死亡。可它们只是旧机器。";
                 }
                 break;
 
@@ -2666,7 +2834,7 @@ void Game::showJournal() {
         frame.addBlank();
 
         if (unlocked.empty()) {
-            frame.addLine("还没有见闻。去和营地里的人聊聊，或者深入遗迹。");
+            frame.addLine("还没有见闻。去和工棚里的人聊聊，或者下井。");
         } else {
             for (int index = 0; index < static_cast<int>(unlocked.size()); ++index) {
                 const JournalEntry& entry = *unlocked[static_cast<std::size_t>(index)];
@@ -2710,11 +2878,12 @@ void Game::renderHub(int locationIndex, int playerScreen,
     UI::clearScreen();
     Frame frame;
     frame.addColumns(
-        UI::paint("地面枢纽 · 灰烬街道", UI::Color::BrightCyan),
-        UI::paint("位置：" + names[static_cast<std::size_t>(locationIndex)] +
-                      "    金币 " + std::to_string(player_.getGold()),
+        UI::paint("矿镇中庭 · 七号矿场", UI::Color::BrightCyan),
+        UI::paint("工日 " + std::to_string(day_) +
+                      " · 配给 " + std::to_string(rationDays(day_)) +
+                      " · 灰肺 " + std::to_string(player_.getOreDisease()),
                   UI::Color::Yellow),
-        55);
+        50);
     frame.addDivider();
 
     constexpr int kSceneRows = 20;
@@ -2800,7 +2969,7 @@ void Game::renderHub(int locationIndex, int playerScreen,
 
     frame.addBlank();
     frame.addWrapped(message.empty()
-                         ? "灰烬落在路灯下。四处的门都半掩着，街道尽头是封闭的高塔。"
+                         ? "矿灯在头顶摇晃。井口、工棚、大灶和风塔都开着门。"
                          : message,
                      "  ");
     frame.addDivider();
@@ -2816,8 +2985,12 @@ void Game::renderHub(int locationIndex, int playerScreen,
 void Game::showGroundHub() {
     const std::vector<int>& positions = hubLocationPositions();
     int location = 0;
-    std::string message = "灰烬落在路灯下。你回到地面枢纽。";
+    std::string message = "矿灯在头顶摇晃。你回到矿镇中庭。";
     bool running = true;
+
+    if (checkDayLimit()) {
+        return;
+    }
 
     const auto saveAfterAction = [&]() {
         std::string error;
@@ -2850,20 +3023,20 @@ void Game::showGroundHub() {
         switch (choice) {
             case 1:
                 if (location == 0) {
-                    message = "已经到街道最左边了。";
+                    message = "已经到矿镇最左边了。";
                 } else {
                     animateMove(location, location - 1);
                     --location;
-                    message = "你沿着街道向左走。";
+                    message = "你沿着矿镇中庭向左走。";
                 }
                 break;
             case 2:
                 if (location + 1 >= static_cast<int>(positions.size())) {
-                    message = "已经到街道最右边了。";
+                    message = "已经到矿镇最右边了。";
                 } else {
                     animateMove(location, location + 1);
                     ++location;
-                    message = "你沿着街道向右走。";
+                    message = "你沿着矿镇中庭向右走。";
                 }
                 break;
             case 3:
@@ -2871,20 +3044,20 @@ void Game::showGroundHub() {
                     if (showCityGateDialogue()) {
                         running = false;
                     } else {
-                        message = "你从城门回到灰烬街道。";
+                        message = "你从井口登记处回到矿镇中庭。";
                     }
                 } else if (location == 1) {
                     showShop(true);
-                    message = "你从商店回到灰烬街道。";
+                    message = "你从矿营商店回到矿镇中庭。";
                 } else if (location == 2) {
                     showCampMenu();
-                    message = "你从废墟营地回到灰烬街道。";
+                    message = "你从工棚回到矿镇中庭。";
                 } else if (location == 3) {
                     showTavern();
-                    message = "你从酒馆回到灰烬街道。";
+                    message = "你从大灶回到矿镇中庭。";
                 } else {
                     showTowerGate();
-                    message = "你回到灰烬街道。";
+                    message = "你从风塔回到矿镇中庭。";
                 }
                 break;
             case 4:
@@ -2899,9 +3072,16 @@ void Game::showGroundHub() {
                 break;
         }
 
+        if (gameOver_) {
+            running = false;
+        }
         if (running) {
             saveAfterAction();
         }
+    }
+
+    if (gameOver_) {
+        return;
     }
 
     std::string saveError;
@@ -2912,15 +3092,110 @@ void Game::showGroundHub() {
     renderFarewell(warning);
 }
 
+void Game::showRationRiot() {
+    setStoryFlag("event.ration");
+    showStoryPage(
+        "大灶 · 抢粮",
+        {
+            "配给降到最后一袋。有人掀了大灶的锅。",
+            "矿卫队举枪。老锤站在中间，背后是饿着的矿工。",
+            "队长没有下令开枪。他在等有人给他一个台阶。"
+        },
+        UI::Color::BrightRed,
+        "  按回车继续 > ");
+
+    while (true) {
+        UI::clearScreen();
+        Frame frame;
+        frame.addBlank();
+        frame.addCentered(UI::paint("大灶 · 你要站在哪一边", UI::Color::BrightYellow, true));
+        frame.addBlank();
+        frame.addWrapped("锅里的粥洒了一地。矿工、矿卫队和老锤都在看你。", "  ");
+        frame.addBlank();
+        frame.addLine("[1] 帮矿工分粮");
+        frame.addLine("[2] 帮队长维持秩序");
+        frame.addLine("[3] 站在中间劝架");
+        frame.addLine("[0] 退出");
+        frame.addBlank();
+        frame.render();
+
+        const int choice = UI::readChoice(
+            UI::paint("  选择 > ", UI::Color::BrightGreen), 0, 3);
+        if (choice == 0 || choice == -1) {
+            return;
+        }
+        if (choice == 1) {
+            setStoryFlag("riot.workers");
+            player_.restoreAll();
+            showStoryPage(
+                "大灶 · 分粮",
+                {
+                    "你把锅扶正，先给病人和家属盛粥。",
+                    "老锤看了你一眼，没说话，但把矿卫队的枪口按低了。",
+                    "你喝了一碗稀粥。HP 与 MP 已恢复。"
+                },
+                UI::Color::BrightYellow,
+                "  按回车继续 > ");
+            return;
+        }
+        if (choice == 2) {
+            setStoryFlag("riot.captain");
+            player_.gainGold(10);
+            showStoryPage(
+                "大灶 · 秩序",
+                {
+                    "你站到队长身边，帮他把人群分开。",
+                    "枪没有响。矿工退回工棚，粥也没了。",
+                    "队长塞给你一小袋金币：‘今天算我欠你的。’"
+                },
+                UI::Color::BrightCyan,
+                "  按回车继续 > ");
+            return;
+        }
+        setStoryFlag("riot.neutral");
+        showStoryPage(
+            "大灶 · 中间",
+            {
+                "你站在老锤和队长之间，谁也没有帮。",
+                "粥被分给了还站着的人。枪收了回去。",
+                "没有人谢你，也没有人恨你。"
+            },
+            UI::Color::Gray,
+            "  按回车继续 > ");
+        return;
+    }
+}
+
+void Game::showMerchantNews() {
+    setStoryFlag("event.merchant");
+    showStoryPage(
+        "工棚 · 老鸦的消息",
+        {
+            "老鸦把一袋粮放在柜台上：‘上面没了。新国没了。’",
+            "他说王都中心被四骑士清洗过，掌权者死光了，没人签收文件。",
+            "‘你们还在等救援？救援不会来了。’",
+            "他看了看你的工牌：‘不过，旧王都的门还认这个。’"
+        },
+        UI::Color::BrightCyan,
+        "  按回车继续 > ");
+}
+
 void Game::showTavern() {
-    std::string message = "酒馆老板擦着杯子。‘火山灰把路都埋了，进来坐坐？’";
+    std::string message = "大灶管事舀着一勺稀粥。‘今天配给又少了，坐吧。’";
+
+    if (!hasStoryFlag("event.ration") && day_ >= 24 && storyStage_ >= 3) {
+        showRationRiot();
+        message = "大灶里还留着没扫干净的粥。";
+    }
 
     while (true) {
         UI::clearScreen();
         Frame frame;
         frame.addColumns(
-            UI::paint("地面枢纽 · 酒馆", UI::Color::BrightCyan),
-            UI::paint("金币 " + std::to_string(player_.getGold()), UI::Color::Yellow),
+            UI::paint("矿镇 · 大灶", UI::Color::BrightCyan),
+            UI::paint("工日 " + std::to_string(day_) +
+                          "  · 金币 " + std::to_string(player_.getGold()),
+                      UI::Color::Yellow),
             55);
         frame.addDivider();
         frame.addBlank();
@@ -2929,16 +3204,16 @@ void Game::showTavern() {
         for (const std::string& line : keeper) {
             frame.addCentered(UI::paint(line, UI::Color::Yellow));
         }
-        frame.addCentered(UI::paint("酒馆老板", UI::Color::Yellow));
+        frame.addCentered(UI::paint("大灶管事", UI::Color::Yellow));
         frame.addBlank();
         frame.addWrapped(message, "  ");
         frame.addBlank();
         frame.addDivider();
         frame.addLine(
-            UI::paint("[1]", UI::Color::BrightYellow) + " 休息（5 金币）   " +
-            UI::paint("[2]", UI::Color::BrightYellow) + " 打听消息   " +
+            UI::paint("[1]", UI::Color::BrightYellow) + " 换一份热食（5 金币）   " +
+            UI::paint("[2]", UI::Color::BrightYellow) + " 听矿工说话   " +
             UI::paint("[3]", UI::Color::BrightYellow) + " 见闻   " +
-            UI::paint("[0]", UI::Color::BrightYellow) + " 返回街道");
+            UI::paint("[0]", UI::Color::BrightYellow) + " 返回中庭");
         frame.render();
 
         const int choice = UI::readChoice(
@@ -2948,23 +3223,24 @@ void Game::showTavern() {
         }
         if (choice == 1) {
             if (!player_.spendGold(5)) {
-                message = "金币不够。老板说：‘先去找点活干吧。’";
+                message = "金币不够。管事说：‘先下井挣一班吧。’";
             } else {
                 player_.restoreAll();
-                message = "你靠在墙角睡了一会儿。HP 与 MP 已完全恢复。";
+                message = "你喝了一碗热粥。HP 与 MP 已恢复，灰肺没有变化。";
             }
         } else if (choice == 2) {
             unlockJournal("tavern.ash");
             showStoryPage(
-                "酒馆 · 火山灰",
+                "大灶 · 灰肺与四灾",
                 {
-                    "老板说，地震撕开山体后，火山灰就再没真正散过。",
-                    "居民外出必须戴面具，身份牌只负责登记，不再代替脸。",
-                    "他还说，地下五层有一扇被钉死的门，只有少数人知道。"
+                    "管事说，灰肺不传染，但没人敢跟病人共用勺子。",
+                    "矿医只能缓解，不能治。每一口尘都是账。",
+                    "官修三灾，矿工说四灾。第四灾是矿害，是上面的人。",
+                    "他还说，风塔的升降索已经三天没回信号了。"
                 },
                 UI::Color::BrightYellow,
                 "  按回车继续 > ");
-            message = "老板压低了声音，又擦起了杯子。";
+            message = "管事压低了声音，又舀起一勺稀粥。";
         } else if (choice == 3) {
             showJournal();
             message = "你合上见闻记录。";
@@ -2975,19 +3251,19 @@ void Game::showTavern() {
 bool Game::showCityGateDialogue() {
     const std::vector<std::vector<std::string>> talks = {
         {
-            "机械门卫：>「临时身份牌。记录里没有你的旧档案。」<",
-            "「地下又震了。火山灰把外城的路埋了一半。」",
-            "「要出城？现在外面不比城里安全。」"
+            "工牌机：>「临时工牌。记录里没有你的旧档案。」<",
+            "「封井第 21 天。救援状态：未更新。」",
+            "「要升井？现在外面不比矿下安全。」"
         },
         {
-            "「高塔的锁链是旧王都的，不是我们挂的。」",
-            "「你那张临时身份牌，进城可以，出城不保证你还能回来。」",
-            "「火山灰落进地缝，地下的东西最近醒得很勤。」"
+            "「风塔的锁链是新国矿卫队挂的，不是我们。」",
+            "「你那张工牌，下井可以，升井不保证你还能回来。」",
+            "「地下的东西最近醒得很勤。」"
         },
         {
-            "「城门登记只认牌子，不认脸。」",
+            "「工牌登记只认签名，不认脸。」",
             "「外面的人越来越少，回来的人更少。」",
-            "「要出城就按 2。别在门口站太久。」"
+            "「要升井就按 2。别在井口站太久。」"
         }
     };
     std::size_t talkIndex = 0;
@@ -2996,8 +3272,8 @@ bool Game::showCityGateDialogue() {
         UI::clearScreen();
         Frame frame;
         frame.addColumns(
-            UI::paint("地面枢纽 · 城门", UI::Color::BrightCyan),
-            UI::paint("身份牌：临时", UI::Color::Gray),
+            UI::paint("矿镇 · 井口登记处", UI::Color::BrightCyan),
+            UI::paint("工牌：临时", UI::Color::Gray),
             55);
         frame.addDivider();
         frame.addBlank();
@@ -3005,7 +3281,7 @@ bool Game::showCityGateDialogue() {
         for (const std::string& line : Sprites::gatekeeper()) {
             frame.addCentered(UI::paint(line, UI::Color::Gray));
         }
-        frame.addCentered(UI::paint("机械门卫", UI::Color::Yellow));
+        frame.addCentered(UI::paint("工牌机", UI::Color::Yellow));
         frame.addBlank();
 
         const int textStart = frame.rowCount();
@@ -3021,13 +3297,13 @@ bool Game::showCityGateDialogue() {
         frame.addDivider();
         frame.addLine(
             UI::paint("[1]", UI::Color::BrightYellow) + " 交谈   " +
-            UI::paint("[2]", UI::Color::BrightYellow) + " 出城   " +
-            UI::paint("[0]", UI::Color::BrightYellow) + " 返回街道");
+            UI::paint("[2]", UI::Color::BrightYellow) + " 离开矿镇   " +
+            UI::paint("[0]", UI::Color::BrightYellow) + " 返回中庭");
         frame.renderTypewriter(typedRows);
 
         // 选项同时写进输入提示：终端较矮、画框底部被顶出屏幕时也能看见。
         const int choice = UI::readChoice(
-            UI::paint("  选择（1 交谈 / 2 出城 / 0 返回街道） > ",
+            UI::paint("  选择（1 交谈 / 2 离开矿镇 / 0 返回中庭） > ",
                       UI::Color::BrightGreen),
             0, 2);
         if (choice == 0 || choice == -1) {
@@ -3122,14 +3398,16 @@ void Game::showTowerGate() {
 
     // 纯 CG 之后单独播放说明页，CG 本身不再塞说明文字。
     showStoryPage(
-        "高塔 · 入口",
+        "风塔 · 升降索",
         {
-            "你站在塔底抬头望去，塔身消失在灰烬里。",
-            "入口被灰烬和锁链封住，暂时上不去。",
-            "塔顶偶尔有金属反光。这里以后会通向征服骑士。"
+            "风塔是矿场唯一还能通地面的竖井。",
+            "升降索停在半空，铃绳上积了灰。",
+            "队长每天同一时间站在这里，等一声不会响的铃。",
+            "行商老鸦从检修道钻进来，带来粮、药和地面消息。",
+            "塔顶偶尔有金属反光。新国的旗已经不见了。"
         },
         UI::Color::Gray,
-        "  按回车返回街道 > ");
+        "  按回车返回中庭 > ");
 }
 
 void Game::showCampMenu() {
@@ -3137,9 +3415,16 @@ void Game::showCampMenu() {
     if (storyStage_ >= kStoryClueCount + 1) {
         message = endingCampLine(storyEnding_);
     } else if (storyStage_ == kStoryClueCount) {
-        message = "核心的门已经打开。最深处传来缓慢的脉动。";
+        message = "红门已经打开。最深处传来缓慢的脉动。";
     } else {
-        message = "你在废墟营地的火堆旁坐下。";
+        message = "你在工棚的矿灯旁坐下。";
+    }
+
+    if (player_.getOreDisease() >= 30) {
+        unlockJournal("ore.lung");
+    }
+    if (checkDayLimit()) {
+        return;
     }
 
     bool running = true;
@@ -3175,8 +3460,12 @@ void Game::showCampMenu() {
                 break;
             case 7:
                 player_.restoreAll();
-                message = "你在火堆旁休息，HP 与 MP 已完全恢复。";
+                advanceDay(1);
+                message = "你在工棚里歇了一班。HP 与 MP 已恢复，灰肺不会好。";
                 refreshCampShop();
+                if (checkDayLimit()) {
+                    return;
+                }
                 break;
             case 0:
             case -1:
@@ -3211,6 +3500,11 @@ void Game::refreshCampShop() {
 }
 
 void Game::showShopScreen(bool full, bool owner) {
+    if (!owner && !hasStoryFlag("event.merchant") &&
+        day_ >= 23 && storyStage_ >= 3) {
+        showMerchantNews();
+    }
+
     std::unique_ptr<Shop> shop;
     if (full) {
         shop = std::make_unique<Shop>();
@@ -3219,9 +3513,9 @@ void Game::showShopScreen(bool full, bool owner) {
                                       Random::real(0.75, 1.4));
     }
 
-    std::string message = full ? (owner ? "看看货吧。我算半个考古爱好者，有古物也可以拿给我看看。"
-                                        : "看看货吧，都是遗迹里少见的好东西。")
-                               : "就这些了。价格嘛，看你顺不顺眼。";
+    std::string message = full ? (owner ? "粮、药、工具。价格按工日涨。"
+                                        : "粮、药、盐，还有地面的消息。消息另算钱。")
+                               : "就这些了。价格看你顺不顺眼。";
 
     while (true) {
         renderShop(*shop, message, full, owner);
@@ -3259,10 +3553,11 @@ void Game::renderShop(const Shop& shop, const std::string& message,
     Frame frame;
     frame.setBottomPadding(4);
     frame.addColumns(
-        UI::paint(owner ? "地面商店"
-                        : (full ? "营地 · 游商" : "营地 · 拾荒者"),
+        UI::paint(owner ? "矿营商店 · 配给站"
+                        : (full ? "工棚 · 行商老鸦" : "工棚 · 黑市"),
                   UI::Color::BrightCyan),
-        UI::paint("金币 " + std::to_string(player_.getGold()) +
+        UI::paint("工日 " + std::to_string(day_) +
+                  "   金币 " + std::to_string(player_.getGold()) +
                   "   背包 " + std::to_string(player_.getInventory().size()) + "/" +
                   std::to_string(player_.getInventory().capacity()),
                   UI::Color::Yellow),
@@ -3272,8 +3567,8 @@ void Game::renderShop(const Shop& shop, const std::string& message,
 
     const std::vector<std::string>& art =
         full ? Sprites::merchant() : Sprites::survivor();
-    const std::string traderLabel = owner ? "商店老板"
-                                         : (full ? "游商" : "拾荒者");
+    const std::string traderLabel = owner ? "配给员"
+                                         : (full ? "老鸦" : "黑市贩子");
     const bool discount = full && owner && hasStoryFlag("shop.discount");
     constexpr int kMerchantWidth = 33;
     const int artRows = static_cast<int>(art.size());
@@ -3293,7 +3588,7 @@ void Game::renderShop(const Shop& shop, const std::string& message,
 
         std::string right;
         if (row < shop.size()) {
-            right = shopItemLine(row + 1, shop[row], discount);
+            right = shopItemLine(row + 1, shop[row], discount, day_);
         }
         frame.addSplit(left, right, kMerchantWidth);
     }
@@ -3312,7 +3607,7 @@ void Game::renderShop(const Shop& shop, const std::string& message,
         UI::paint("[2]", UI::Color::BrightYellow) + " 出售   " +
         UI::paint("[3]", UI::Color::BrightYellow) + " 查看背包";
     if (full && owner) {
-        menu += "   " + UI::paint("[4]", UI::Color::BrightYellow) + " 古物";
+        menu += "   " + UI::paint("[4]", UI::Color::BrightYellow) + " 旧刻纹";
     }
     menu += "   " + UI::paint("[0]", UI::Color::BrightYellow) + " 离开";
     frame.addLine(menu);
@@ -3330,12 +3625,9 @@ std::string Game::buyFromShop(Shop& shop, bool discount) {
         return "你的背包满了，先整理一下吧。";
     }
 
-    int price = item.getPrice();
-    if (discount) {
-        price = std::max(1, price * 9 / 10);
-    }
+    const int price = priceForDay(item.getPrice(), day_, discount);
     if (!player_.getWallet().canAfford(price)) {
-        return "金币不够，先去遗迹里转转吧。";
+        return "金币不够，先下井挣一班吧。";
     }
 
     const std::string name = item.getName();
@@ -3366,9 +3658,9 @@ std::string Game::sellToShop(bool owner) {
 
     if (item->getKind() == ItemKind::Relic) {
         if (!owner) {
-            return "这个我不收。你拿去地面商店给老板看看，他懂古物。";
+            return "这个我不收。你拿去配给站给配给员看看，他懂旧刻纹。";
         }
-        return "这块石板不按普通货收。点 [4] 古物，让老板亲自看看。";
+        return "这块石板不按普通货收。点 [4] 旧刻纹，让配给员亲自看看。";
     }
 
     const std::string name = item->getName();
@@ -3382,15 +3674,15 @@ std::string Game::sellToShop(bool owner) {
 
 std::string Game::tradeRelicWithOwner() {
     if (hasStoryFlag("relic.interpreted")) {
-        return "老板已经把石板收进柜台下面的木匣里了。";
+        return "配给员已经把石板收进柜台下面的木匣里了。";
     }
     if (!hasRelic()) {
-        return "老板看了看你的背包：‘古物呢？没有就别逗我。’";
+        return "配给员看了看你的背包：‘旧刻纹呢？没有就别逗我。’";
     }
 
     std::string relicName;
     if (!takeRelic(relicName)) {
-        return "老板皱了皱眉：‘这块石板有点不对劲。’";
+        return "配给员皱了皱眉：‘这块石板有点不对劲。’";
     }
 
     player_.gainGold(40);
@@ -3399,18 +3691,18 @@ std::string Game::tradeRelicWithOwner() {
     unlockJournal("relic.slate");
 
     showStoryPage(
-        "地面商店 · 古文字解读",
+        "矿营商店 · 旧刻纹",
         {
-            "老板放下账本，把石板翻了过来。",
-            "‘这不是普通石头。上面是古国文字，讲的是地下五层的一条旧矿井路线。’",
+            "配给员放下账本，把石板翻了过来。",
+            "‘这不是普通石头。上面是古国文字，讲的是第五层的一条旧矿道。’",
             "‘还有一段被钉死的休息室。有人在那里藏过东西，也死过。’",
-            "他抬头看了你一眼：‘我年轻时挖过几年遗址。这块石板，我收了。’",
-            "老板给了你 40 金币。以后在他的店里买东西，算九折。"
+            "他抬头看了你一眼：‘我下井前读过几年旧文字。这块石板，我收了。’",
+            "配给员给了你 40 金币。以后在这里买东西，算九折。"
         },
         UI::Color::BrightCyan,
         "  按回车继续 > ");
 
-    return "老板收下了" + relicName + "，给了你 40 金币。以后在这里买东西打九折。";
+    return "配给员收下了" + relicName + "，给了你 40 金币。以后在这里买东西打九折。";
 }
 
 void Game::showInventoryScreen() {
@@ -3739,7 +4031,7 @@ void Game::showReturnCutscene() const {
 
     Frame frame;
     frame.addBlank();
-    frame.addCentered(UI::paint("你沿着原路返回营地。", UI::Color::BrightCyan));
+    frame.addCentered(UI::paint("你沿着原路返回工棚。", UI::Color::BrightCyan));
     frame.addBlank();
 
     for (const std::string& line : PlayerSprite::lines(player_)) {
@@ -3748,7 +4040,7 @@ void Game::showReturnCutscene() const {
     frame.addCentered(UI::paint(player_.getName(), UI::Color::BrightCyan));
 
     frame.addBlank();
-    frame.addCentered("火堆的光从营地那头照了过来。");
+    frame.addCentered("矿灯的光从工棚那头照了过来。");
     frame.addBlank();
     frame.render();
 
@@ -3770,22 +4062,24 @@ void Game::showResult(const std::string& title,
     frame.addBlank();
     frame.renderTypewriter();
 
-    UI::waitForEnter(UI::paint("  按回车返回营地 > ", UI::Color::BrightGreen));
+    UI::waitForEnter(UI::paint("  按回车返回工棚 > ", UI::Color::BrightGreen));
 }
 
 std::string Game::explore() {
     if (storyStage_ >= kStoryClueCount + 1) {
         showCoreSealedScene();
-        return "你回到营地。核心的门没有再打开。";
+        return "你回到工棚。红门没有再打开。";
     }
 
     if (storyStage_ == kStoryClueCount) {
         if (enterCore()) {
-            return "核心的门在身后合拢。你回到营地。";
+            return "红门在身后合拢。你回到工棚。";
         }
         return "你暂时离开核心。炉心仍在下面跳动。";
     }
 
+    advanceDay(1);
+    player_.addOre(2);
     showEnterRuinsCutscene();
     const int runStage = storyStage_;
     showAreaIntro(runStage);
@@ -3864,6 +4158,14 @@ std::string Game::explore() {
             pending = PendingEvent::Boss;
             previewArt = &Sprites::guardian();
             previewColor = UI::Color::BrightMagenta;
+            return;
+        }
+
+        // 第五层（纸库）固定触发失踪工友的尸体，承载半张工牌的身份揭示。
+        if (runStage == 4 && !hasStoryFlag("corpse.story")) {
+            pending = PendingEvent::Corpse;
+            previewArt = &Sprites::corpse();
+            previewColor = UI::Color::Gray;
             return;
         }
 
@@ -3961,7 +4263,7 @@ std::string Game::explore() {
         }
         if (choice == 4 || choice == -1) {
             showReturnCutscene();
-            return "你沿着通道退回营地。";
+            return "你沿着矿道退回工棚。";
         }
 
         ++depth;
@@ -3998,7 +4300,7 @@ std::string Game::explore() {
                 }
 
                 showReturnCutscene();
-                return "你退回通道，决定先回营地。";
+                return "你退回矿道，决定先回工棚。";
             }
 
             case PendingEvent::Boss: {
@@ -4102,10 +4404,10 @@ void Game::renderFarewell(const std::string& warning) const {
 
     Frame frame;
     frame.addBlank();
-    frame.addCentered(UI::paint("旅  程  暂  告  一  段  落", UI::Color::BrightYellow, true));
+    frame.addCentered(UI::paint("这  一  班  结  束  了", UI::Color::BrightYellow, true));
     frame.addBlank();
-    frame.addCentered("你离开了沉没王都。");
-    frame.addCentered("灰烬仍浮在风中，王都的回声渐渐远去。");
+    frame.addCentered("你离开了七号矿场。");
+    frame.addCentered("矿灯在身后熄灭，旧王都的回声渐渐远去。");
     frame.addBlank();
     frame.addCentered("最终等级 Lv." + std::to_string(player_.getLevel()) +
                       "    金币 " + std::to_string(player_.getGold()));

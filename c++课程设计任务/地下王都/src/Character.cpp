@@ -92,7 +92,7 @@ int Character::heal(int amount) {
         return 0;
     }
 
-    const int actualHeal = std::min(amount, maxHp_ - hp_);
+    const int actualHeal = std::min(amount, getMaxHp() - hp_);
     hp_ += actualHeal;
     return actualHeal;
 }
@@ -116,7 +116,7 @@ bool Character::spendMp(int amount) {
 }
 
 void Character::restoreAll() {
-    hp_ = maxHp_;
+    hp_ = getMaxHp();
     mp_ = maxMp_;
 }
 
@@ -128,7 +128,7 @@ void Character::growStats(int maxHpUp, int maxMpUp, int attackUp, int defenseUp)
 }
 
 void Character::setVitals(int hp, int mp) {
-    hp_ = std::max(0, std::min(hp, maxHp_));
+    hp_ = std::max(0, std::min(hp, getMaxHp()));
     mp_ = std::max(0, std::min(mp, maxMp_));
 }
 

@@ -302,7 +302,7 @@ BattleResult Battle::fight(Monster& monster) {
                 if (Random::chance(0.7)) {
                     addLog(monster.isBoss()
                                ? "你退回回廊。封存骑士没有追来，它只守住核心的门。"
-                               : "你趁乱退回了营地。");
+                               : "你趁乱退回了矿道。");
                     render(monster, true);
                     return BattleResult::Escaped;
                 }

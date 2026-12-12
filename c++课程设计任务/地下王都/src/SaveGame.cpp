@@ -223,11 +223,11 @@ std::unique_ptr<Equipment> parseEquipment(const std::string& data,
 
     Equipment* equipment = dynamic_cast<Equipment*>(item.get());
     if (equipment == nullptr) {
-        error = "身份牌中的装备记录不正确";
+        error = "工牌中的装备记录不正确";
         return nullptr;
     }
     if (equipment->getSlot() != expectedSlot) {
-        error = "身份牌中的装备部位不匹配";
+        error = "工牌中的装备部位不匹配";
         return nullptr;
     }
 
@@ -309,7 +309,7 @@ SaveSummary SaveGame::peek() {
 bool SaveGame::save(const Player& player, std::string& error) {
     std::ofstream output(kFileName, std::ios::out | std::ios::trunc);
     if (!output) {
-        error = "无法打开身份牌文件";
+        error = "无法打开工牌文件";
         return false;
     }
 
@@ -336,7 +336,7 @@ bool SaveGame::save(const Player& player, std::string& error) {
     }
 
     if (!output) {
-        error = "写入身份牌失败";
+        error = "写入工牌失败";
         return false;
     }
     return true;
@@ -345,13 +345,13 @@ bool SaveGame::save(const Player& player, std::string& error) {
 std::unique_ptr<Player> SaveGame::load(std::string& error) {
     std::ifstream input(kFileName);
     if (!input) {
-        error = "找不到身份牌";
+        error = "找不到工牌";
         return nullptr;
     }
 
     std::string line;
     if (!std::getline(input, line) || trim(line) != kFileHeader) {
-        error = "身份牌格式不正确";
+        error = "工牌格式不正确";
         return nullptr;
     }
 
@@ -423,17 +423,17 @@ std::unique_ptr<Player> SaveGame::load(std::string& error) {
     }
 
     if (!hasName || !hasLevel || !hasExperience || !hasHp || !hasMp || !hasGold) {
-        error = "身份牌缺少必要字段";
+        error = "工牌缺少必要字段";
         return nullptr;
     }
     if (level < 1 || level > 99 || experience < 0 || hp < 0 || mp < 0 || gold < 0 ||
         ultimateCharge < 0 || ultimateCharge > Player::kUltimateMax ||
         experience > 1000000 || hp > 100000 || mp > 100000 || gold > 1000000) {
-        error = "身份牌数值超出范围";
+        error = "工牌数值超出范围";
         return nullptr;
     }
     if (static_cast<int>(inventoryData.size()) > Inventory::kCapacity) {
-        error = "身份牌中的背包物品超过容量";
+        error = "工牌中的背包物品超过容量";
         return nullptr;
     }
 
@@ -447,7 +447,7 @@ std::unique_ptr<Player> SaveGame::load(std::string& error) {
             return nullptr;
         }
         if (!player->getInventory().add(std::move(item))) {
-            error = "身份牌中的背包物品无法放入背包";
+            error = "工牌中的背包物品无法放入背包";
             return nullptr;
         }
     }

@@ -15,7 +15,7 @@ struct SaveSummary {
     int gold = 0;
 };
 
-// 身份牌（存档）读写。
+// 工牌（存档）读写。
 // 文件为纯文本，保存姓名、等级、经验、HP/MP、金币、背包与装备。
 class SaveGame {
 public:

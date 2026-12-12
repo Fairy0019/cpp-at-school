@@ -20,6 +20,12 @@ public:
     int getAttack() const override;
     int getDefense() const override;
 
+    // 灰肺会按阶段压低最大 HP；0—100。
+    int getMaxHp() const override;
+    int getOreDisease() const;
+    void setOreDisease(int value);
+    void addOre(int amount);
+
     // 获得经验并根据阈值连续升级，返回提升的等级数。
     int gainExperience(int amount);
     void gainGold(int amount);
@@ -74,6 +80,7 @@ private:
     int experience_;
     int experienceToNextLevel_;
     int ultimateCharge_;
+    int oreDisease_;
     std::string gender_;
     std::string species_;
     Wallet wallet_;

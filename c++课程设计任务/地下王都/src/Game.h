@@ -12,7 +12,7 @@
 class Shop;
 class Monster;
 
-// 游戏主控制器：负责标题、城门登记、身份牌存档、营地、商店、背包与遗迹流程。
+// 游戏主控制器：负责标题、井口登记、工牌存档、矿镇、商店、背包与矿层流程。
 class Game {
 public:
     Game();
@@ -53,7 +53,10 @@ private:
     void showReturnCutscene() const;
     void showCoreSealedScene() const;
     bool enterCore();
-    void showEnding(int choice) const;
+    void showEnding(int choice);
+    void advanceDay(int amount = 1);
+    bool checkDayLimit();
+    void showLightsOutEnding();
     void renderCamp(const std::string& message) const;
     void showCampMenu();
     void showCampTalk();
@@ -61,6 +64,8 @@ private:
     void renderHub(int locationIndex, int playerScreen,
                    const std::string& message) const;
     void showTavern();
+    void showRationRiot();
+    void showMerchantNews();
     void showTowerGate();
     void showTowerLookingUp() const;
     void showHangedCorpseCG() const;
@@ -101,6 +106,8 @@ private:
     Player player_;
     int storyStage_;
     int storyEnding_;
+    int day_;
+    bool gameOver_;
     bool shopAvailable_;
     bool resumedFromSave_;
     bool survivorTalked_;

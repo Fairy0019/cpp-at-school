@@ -18,6 +18,7 @@ Player::Player(std::string name)
       experience_(0),
       experienceToNextLevel_(kBaseExperienceToLevel),
       ultimateCharge_(0),
+      oreDisease_(25),
       gender_("不明"),
       species_("人类"),
       wallet_(20) {
@@ -38,6 +39,33 @@ int Player::getDefense() const {
     int bonus = armor_ ? armor_->getDefenseBonus() : 0;
     bonus += accessory_ ? accessory_->getDefenseBonus() : 0;
     return Character::getDefense() + bonus;
+}
+
+int Player::getMaxHp() const {
+    int maxHp = Character::getMaxHp();
+    if (oreDisease_ >= 80) {
+        maxHp = maxHp * 80 / 100;
+    } else if (oreDisease_ >= 60) {
+        maxHp = maxHp * 90 / 100;
+    }
+    return std::max(1, maxHp);
+}
+
+int Player::getOreDisease() const {
+    return oreDisease_;
+}
+
+void Player::setOreDisease(int value) {
+    oreDisease_ = std::max(0, std::min(100, value));
+    if (getHp() > getMaxHp()) {
+        setVitals(getMaxHp(), getMp());
+    }
+}
+
+void Player::addOre(int amount) {
+    if (amount != 0) {
+        setOreDisease(oreDisease_ + amount);
+    }
 }
 
 int Player::gainExperience(int amount) {

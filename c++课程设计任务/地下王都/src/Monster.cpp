@@ -24,7 +24,7 @@ int Monster::getGoldReward() const {
 }
 
 std::string Monster::getBattleTitle() const {
-    return "地下遗迹 | 遭遇战";
+    return "旧王都矿层 | 遭遇战";
 }
 
 bool Monster::isBoss() const {

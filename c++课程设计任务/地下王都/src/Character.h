@@ -22,7 +22,7 @@ public:
 
     const std::string& getName() const;
     int getHp() const;
-    int getMaxHp() const;
+    virtual int getMaxHp() const;
     int getMp() const;
     int getMaxMp() const;
     virtual int getAttack() const;
