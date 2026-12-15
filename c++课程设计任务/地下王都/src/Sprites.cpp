@@ -62,7 +62,7 @@ const std::vector<std::string> kGatekeeper = {
     "       / \\"
 };
 
-// 营地里的灰袍幸存者：帽檐下没有脸，只有一块磨白的身份牌。
+// 工棚里交谈的矿卫队长：旧防尘罩和矿卫制服已经落满灰。
 const std::vector<std::string> kSurvivor = {
     "    ┌───┐",
     "    │   │",
@@ -110,13 +110,13 @@ const std::vector<std::string> kCorpse = {
     "     / \\"
 };
 
-// 隐藏房间里的先祖遗骸：梁上垂下的绳索和被绞死的身影。
+// 旧检修间里的路线石板：桌面、石板和地上的支撑脚。
 const std::vector<std::string> kAncestor = {
-    "      │",
-    "   ┌──┴──┐",
-    "   │ 遗骸 │",
-    "   └──┬──┘",
-    "     / \\"
+    "   ┌────────┐",
+    "   │ 检修石板 │",
+    "   └────┬───┘",
+    "      ┌─┴─┐",
+    "      /   \\"
 };
 
 }  // namespace

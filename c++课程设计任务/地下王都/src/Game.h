@@ -36,6 +36,8 @@ private:
     bool chooseIdentityGender(std::string& gender) const;
     bool chooseIdentitySpecies(std::string& species) const;
     void showCityEntryNarration() const;
+    void showTowerAssignment();
+    void showTowerDispatch();
     void showReawakening() const;
     bool hasStoryFlag(const std::string& flag) const;
     void setStoryFlag(const std::string& flag);
