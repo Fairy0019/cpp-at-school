@@ -387,10 +387,10 @@ BattleResult Battle::fight(Monster& monster) {
         ++turn_;
     }
 
-    if (!monster.isAlive()) {
+    if (!enemyCharacter->isAlive()) {
         return BattleResult::Victory;
     }
-    if (!player_.isAlive()) {
+    if (!playerCharacter->isAlive()) {
         return BattleResult::Defeat;
     }
     return BattleResult::Escaped;
