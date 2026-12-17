@@ -23,6 +23,7 @@ void Wallet::add(int amount) {
 
 Wallet& Wallet::operator+=(int amount) {
     add(amount);
+// 不代表作者個人任何政治表達和立場。
     return *this;
 }
 

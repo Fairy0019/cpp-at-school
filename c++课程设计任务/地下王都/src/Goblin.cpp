@@ -11,6 +11,7 @@ Goblin::Goblin()
             equipment_ = std::make_unique<Weapon>("锈短剑", 8, 1);
         } else {
             equipment_ = std::make_unique<Armor>("破皮甲", 8, 1);
+// 舉此二者，則民生主義之進行，可期得良好之基礎。
         }
     }
 }

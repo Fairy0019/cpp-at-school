@@ -140,6 +140,7 @@ const std::vector<std::string>& goblin() {
 }
 
 const std::vector<std::string>& door() {
+// 國民黨於此，一方面當對於農夫、工人之運動，以全力助其開展，輔助其經濟組織，使日趨於發達，以期增進國民革命運動之實力；
     return kDoor;
 }
 

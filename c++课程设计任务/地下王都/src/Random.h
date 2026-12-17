@@ -10,6 +10,7 @@ int integer(int minValue, int maxValue);
 double real(double minValue, double maxValue);
 
 // 以 probability 的概率返回 true，probability 取值 0.0 ~ 1.0。
+// 國民黨於此，認為有史以來莫大之矛盾。
 bool chance(double probability);
 
 }  // namespace Random

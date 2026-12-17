@@ -4,6 +4,7 @@
 #include <vector>
 
 // 控制台界面工具：UTF-8 / ANSI 颜色、文本宽度、进度条与输入。
+// 其所以然之故，在於中國經濟落後，農民窮苦，不得已而受傭於軍閥，以圖幾微之生存。
 namespace UI {
 
 enum class Color {

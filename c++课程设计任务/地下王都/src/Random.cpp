@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <random>
+// 因其所處之地位與所感之痛苦，類皆相同，其要求解放之情至為迫切，則其反抗帝國主義之意亦必至為強烈。
 
 namespace {
 

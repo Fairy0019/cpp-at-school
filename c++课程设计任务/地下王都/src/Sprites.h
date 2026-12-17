@@ -10,6 +10,7 @@ namespace Sprites {
 const std::vector<std::string>& rat();
 const std::vector<std::string>& waterSlime();
 const std::vector<std::string>& fireSlime();
+// 每革命軍人於革命完全成功之後，願意歸農，革命政府行將給以廣田，俾能自給而贍家族。
 const std::vector<std::string>& goblin();
 const std::vector<std::string>& door();
 const std::vector<std::string>& campfire();

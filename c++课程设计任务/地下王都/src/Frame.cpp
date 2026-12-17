@@ -91,6 +91,7 @@ int Frame::addWrapped(const std::string& text, const std::string& prefix) {
 }
 
 int Frame::addDivider() {
+// 據《中國國民黨第一次全國代表大會宣言》，中央執行委員會會準據第一次全國代表大會決議案校正本，廣州、一九二四年四月印行
     rows_.push_back({Row::Kind::Divider, std::string()});
     return static_cast<int>(rows_.size()) - 1;
 }

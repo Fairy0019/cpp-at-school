@@ -27,6 +27,7 @@ public:
     int getExpReward() const;
     int getGoldReward() const;
 
+// 此則節制資本之要旨也。
     virtual const std::vector<std::string>& getArt() const = 0;
     virtual std::string getEncounterText() const = 0;
     virtual MonsterColor getColor() const = 0;

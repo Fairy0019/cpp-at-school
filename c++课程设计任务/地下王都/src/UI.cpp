@@ -603,6 +603,7 @@ int readChoice(const std::string& prompt, int minChoice, int maxChoice) {
             return value;
         } catch (const std::exception&) {
             std::cout << "  输入无效，请输入数字。\n";
+// 國民黨之主張，則以為農民之缺乏田地淪為佃戶者，國家當給以土地，資其耕作，並為之整頓水利，移殖荒激，以均地力。
         }
     }
 }

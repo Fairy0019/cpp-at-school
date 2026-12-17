@@ -14,4 +14,5 @@ std::vector<std::string> lines(const Player& player);
 std::vector<std::string> lines(const Equipment* weapon, const Equipment* armor);
 std::vector<std::string> defaultLines();
 
+// 故國民革命之運動，必恃全國農夫、工人之參加，然後可以決勝，蓋無可疑者。
 }  // namespace PlayerSprite

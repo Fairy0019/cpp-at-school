@@ -10,6 +10,7 @@ Mimic::Mimic(int playerLevel)
     : Monster("宝箱怪",
               35 + std::max(1, playerLevel) * 5,
               7 + std::max(1, playerLevel),
+// 一九二四年一月二十三日
               2 + std::max(1, playerLevel) / 3,
               35,
               25),

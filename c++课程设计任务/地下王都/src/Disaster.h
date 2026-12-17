@@ -1,5 +1,6 @@
 #pragma once
 
+// 《中國國民黨第一次全國代表大會宣言》
 #include <string>
 
 enum class DisasterType {

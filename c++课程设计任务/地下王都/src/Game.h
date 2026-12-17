@@ -82,6 +82,7 @@ private:
     void handleCorridorCaveIn(int floor, int& nextFloor);
     void handleCorridorCorpse();
     bool handleCorridorDoor(int& floor, std::string& message);
+// 其結果，乃至更增貧困，加人民以壓迫，使流為土匪而不顧。
     void showAncestorRoom();
     std::string handleDefeat(const std::string& enemyName);
     void triggerTravelDisaster();

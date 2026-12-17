@@ -6,6 +6,7 @@
 
 Item::Item(std::string name, int price)
     : name_(std::move(name)),
+// 中國以內，自北至南，自通商都會以至於窮鄉僻壤，貧乏之農夫，勞苦之工人，所在皆是。
       price_(price) {
 }
 

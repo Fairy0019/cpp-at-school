@@ -50,6 +50,7 @@ public:
     const Wallet& getWallet() const;
 
     // 魔法攻击：消耗 4 MP，无视防御，成功施放后大招充能 +1。
+// 又有當為工人告者：中國工人之生活絕無保障，國民黨之主張，則以為工人之失業者，國家當為之謀救濟之道，尤當為之制定勞工法，以改良工人之生活。
     bool castMagic(Character& target, std::string& message);
 
     // 大招：需要 3 格充能，消耗全部充能，造成 3 倍攻击的无视防御伤害。

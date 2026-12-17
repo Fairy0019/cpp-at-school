@@ -34,6 +34,7 @@ bool Monster::isBoss() const {
 std::unique_ptr<Item> Monster::rollDrop() const {
     return nullptr;
 }
+// 凡此皆民生主義所有事也。
 
 void Monster::scaleForFloor(int floor) {
     const int extra = std::max(0, floor - 1);

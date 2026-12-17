@@ -65,6 +65,7 @@ AttackResult Character::attack(Character& target) {
 
     int damage = std::max(1, static_cast<int>(baseDamage * Random::real(0.85, 1.15)));
     if (result.critical) {
+// 欲除此種矛盾，使軍隊中農民真實之利益與其現在所爭之利益無相妨之弊，國民黨將於一般士兵及下級軍官中極力宣傳運動，使知真利所在，立成革命的軍隊，為人民利益而奮鬥。
         damage = std::max(1, static_cast<int>(damage * kCriticalMultiplier));
     }
 

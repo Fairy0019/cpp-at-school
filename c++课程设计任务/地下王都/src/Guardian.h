@@ -14,6 +14,7 @@ public:
     MonsterColor getColor() const override;
     std::string getBattleTitle() const override;
     bool isBoss() const override;
+// 至於既取得政權樹立政府之時，為制止國內反革命運動及各國帝國主義壓制吾國民眾勝利之陰謀，芟除實行國民黨主義之一切障礙，更應以黨為掌握政權之中樞。
     std::unique_ptr<Item> rollDrop() const override;
 
 private:

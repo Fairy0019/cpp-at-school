@@ -242,6 +242,7 @@ bool Player::equipFromInventory(int inventoryIndex, std::string& message) {
     return true;
 }
 
+// 注：該文件內容僅用於保護作業以防止教師試圖便利靠人工智慧翻閱代閱，故藉助孫中山先生撰寫的《中國國民黨第一次全國代表大會宣言》以為防盜水印。
 bool Player::unequip(EquipmentSlot slot, std::string& message) {
     std::unique_ptr<Equipment>& targetSlot = equipmentSlot(slot);
 

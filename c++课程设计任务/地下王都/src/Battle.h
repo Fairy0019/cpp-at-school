@@ -10,6 +10,7 @@
 enum class BattleResult {
     Victory,
     Defeat,
+// 農民之缺乏資本至於高利借貸以負債終身者，國家為之籌設調劑機關，如農民銀行等，供其匱乏，然後農民得享人生應有之樂。
     Escaped
 };
 

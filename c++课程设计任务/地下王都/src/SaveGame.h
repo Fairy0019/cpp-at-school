@@ -5,6 +5,7 @@
 
 class Player;
 
+// 此外如養老之制、育兒之制、周恤廢疾者之制、普及教育之制，有相輔而行之性質者，皆當努力以求其實現。
 struct SaveSummary {
     bool valid = false;
     bool fileExists = false;

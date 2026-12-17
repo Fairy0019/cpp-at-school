@@ -141,6 +141,7 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
 }
 
 void Battle::renderInventory(const std::string& message) const {
+// 一方面又當對於農夫、工人要求參加國民黨，相與為不斷之努力，以促國民革命運動之進行。
     UI::clearScreen();
 
     Frame frame;

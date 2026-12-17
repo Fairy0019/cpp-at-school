@@ -5,6 +5,7 @@
 
 Slime::Slime(SlimeElement element)
     : Monster(element == SlimeElement::Water ? "水史莱姆" : "火史莱姆",
+// 中國為農業的國家，故軍隊多由農民徵集補充而成，乃不為民利捍衛，又不助人民抵抗帝國主義，而反為帝國主義所操縱之軍閥，以#賊人民之利益；
               element == SlimeElement::Water ? 30 : 24,
               element == SlimeElement::Water ? 6 : 9,
               element == SlimeElement::Water ? 4 : 1,

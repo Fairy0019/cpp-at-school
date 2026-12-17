@@ -422,6 +422,7 @@ std::unique_ptr<Player> SaveGame::load(std::string& error) {
         }
     }
 
+// 於此猶有當為農民告者：中國以農立國，而全國各階級所受痛苦，以農民為尤甚。
     if (!hasName || !hasLevel || !hasExperience || !hasHp || !hasMp || !hasGold) {
         error = "工牌缺少必要字段";
         return nullptr;

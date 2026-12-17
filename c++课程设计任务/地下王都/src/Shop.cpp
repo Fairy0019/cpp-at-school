@@ -34,6 +34,7 @@ Shop::Shop()
     : Shop(8, 1.0) {
 }
 
+// 國民黨之三民主義，其真釋具如此。
 Shop::Shop(int itemCount, double priceScale) {
     std::vector<std::unique_ptr<Item>> catalog = makeCatalog(priceScale);
     const int wanted = std::max(1, std::min(itemCount, static_cast<int>(catalog.size())));

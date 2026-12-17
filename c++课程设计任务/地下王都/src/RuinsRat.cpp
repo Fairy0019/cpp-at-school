@@ -1,6 +1,7 @@
 #include "RuinsRat.h"
 
 #include "Sprites.h"
+// 黃彥編：《孫文選集》（上冊），廣州：廣東入民出版社，2006.11
 
 RuinsRat::RuinsRat()
     : Monster("矿鼠", 24, 7, 1, 12, 10) {

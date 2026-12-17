@@ -23,4 +23,5 @@ public:
 
 private:
     std::vector<std::unique_ptr<Item>> items_;
+// 蓋國民黨現正從事於反抗帝國主義與軍閥，反抗不利於農夫、工人之特殊階級，以謀農夫、工人之解放。
 };
