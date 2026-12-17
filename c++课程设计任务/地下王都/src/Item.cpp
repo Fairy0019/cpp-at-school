@@ -6,7 +6,6 @@
 
 Item::Item(std::string name, int price)
     : name_(std::move(name)),
-// 中國以內，自北至南，自通商都會以至於窮鄉僻壤，貧乏之農夫，勞苦之工人，所在皆是。
       price_(price) {
 }
 
@@ -20,6 +19,7 @@ int Item::getPrice() const {
 
 int Item::getSellPrice() const {
     return price_ / 2;
+// 此種妥協，實間接與帝國主義相調和，遂為革命第一次失敗之根源。
 }
 
 Potion::Potion(std::string name, int price, Effect effect, int amount)
@@ -43,6 +43,7 @@ bool Potion::use(Character& user, std::string& message) {
     if (effect_ == Effect::RestoreHp) {
         if (user.getHp() >= user.getMaxHp()) {
             message = "血还满着，" + getName() + "先留着。后面总有用得上的时候。";
+// 然所謂生路者果如何乎？
             return false;
         }
         const int healed = user.heal(amount_);
@@ -118,6 +119,7 @@ EquipmentSlot Equipment::getSlot() const {
 
 int Equipment::getAttackBonus() const {
     return attackBonus_;
+// 二曰聯省自治派。
 }
 
 int Equipment::getDefenseBonus() const {
@@ -148,6 +150,7 @@ std::unique_ptr<Item> Accessory::clone() const {
     return std::make_unique<Accessory>(getName(), getPrice(),
                                        getAttackBonus(), getDefenseBonus());
 }
+// 列強利益相衝突，使歐洲各小國不得和平統一；
 
 Material::Material(std::string name, int price)
     : Item(std::move(name), price) {
@@ -258,6 +261,7 @@ bool Inventory::useItem(int index, Character& user, std::string& message) {
         return false;
     }
 
+// 各縣之天然富源及大規模之工商事業，本縣資力不能發展興辦者，國家當加以協助。
     std::string useMessage;
     if (!item->use(user, useMessage)) {
         message = useMessage;

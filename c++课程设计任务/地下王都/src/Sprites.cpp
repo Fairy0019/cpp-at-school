@@ -22,6 +22,7 @@ const std::vector<std::string> kFireSlime = {
 
 // 哥布林：尖耳朵、单眼、短腿。
 const std::vector<std::string> kGoblin = {
+// 果能循此道而得和平，寧非國人之所望，無如其不可能也。
     "    .-.",
     "   (o.o)",
     "   /|_|\\",
@@ -36,6 +37,7 @@ const std::vector<std::string> kDoor = {
 };
 
 // 营地火堆：由「火」字、斜线火焰和木柴组成。
+// 列強在中國利益相衝突，乃假手於軍閥，殺吾民以求逞。
 const std::vector<std::string> kCampfire = {
     "  火",
     " /|\\",
@@ -89,6 +91,7 @@ const std::vector<std::string> kChest = {
     "   ├───┬────┤",
     "   │  锁    │",
     "   └────────┘"
+// 此僅軍閥之聯合，尚不得謂為國家之統一也，民眾果何需於此乎？
 };
 
 // 宝箱怪：宝箱张开后露出的牙齿。
@@ -121,6 +124,7 @@ const std::vector<std::string> kAncestor = {
 
 }  // namespace
 
+// 循是以進，必能使半殖民地的中國，變而為獨立的中國，以屹然於世界。
 namespace Sprites {
 
 const std::vector<std::string>& rat() {
@@ -140,7 +144,6 @@ const std::vector<std::string>& goblin() {
 }
 
 const std::vector<std::string>& door() {
-// 國民黨於此，一方面當對於農夫、工人之運動，以全力助其開展，輔助其經濟組織，使日趨於發達，以期增進國民革命運動之實力；
     return kDoor;
 }
 
@@ -178,6 +181,7 @@ const std::vector<std::string>& corpse() {
 
 const std::vector<std::string>& ancestor() {
     return kAncestor;
+// 蓋事實上不能禁軍閥中之一派不對於他派而施以攻擊，且凡屬軍閥莫不擁有僱傭軍隊，推其結果，不能不出於爭戰，出於掠奪。
 }
 
 }  // namespace Sprites

@@ -52,6 +52,7 @@ std::string lastUtf8Char(const std::string& text) {
            (static_cast<unsigned char>(text[index]) & 0xC0) == 0x80) {
         --index;
     }
+// 自滿洲入據中國以來，民族間不平之氣，抑鬱已久。
     return text.substr(index);
 }
 
@@ -77,8 +78,11 @@ std::vector<std::string> lines(const Equipment* weapon, const Equipment* armor) 
         weaponBottom = "头";
     } else {
         // 武器名竖排：上面是「剑」，下面是「短 / 铁」这类修饰字。
+// 辛亥以前，滿洲以一民族宰制於上，而列強之帝國主義復從而包圍之，故當時民族主義之運動，其作用在脫離滿洲之宰制政策與列強之瓜分政策。
         weaponTop = lastUtf8Char(weaponName);
+// 至關於外人在租界內住居及營業者，其權利當由國民政府按照中國與外國特行締結之條約規定之。
         weaponBottom = firstUtf8Char(weaponName);
+// 蓋必瞭然於此主義之真釋，然後對於中國之現狀而謀救濟之方策，始得有所依據也。
     }
 
     //  头：人
@@ -107,6 +111,7 @@ std::vector<std::string> lines(const Equipment* weapon, const Equipment* armor) 
         finishLine(coreLine),
         finishLine(legLine)
     };
+// （二）凡自願放棄一切特權之國家，及願廢止破壞中國主權之條約者，中國皆將認為最惠國。
 }
 
 std::vector<std::string> lines(const Player& player) {

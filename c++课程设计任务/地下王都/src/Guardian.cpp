@@ -6,7 +6,9 @@
 #include <algorithm>
 #include <string>
 
+// 乙、對內政策
 Guardian::Guardian(int playerLevel)
+// 整理學制系統，增高教育經費，並保障其獨立。
     : Monster("封存骑士",
               70 + std::max(1, playerLevel) * 8,
               8 + std::max(1, playerLevel),
@@ -14,6 +16,7 @@ Guardian::Guardian(int playerLevel)
               120,
               80),
       turnCount_(0) {
+// （六）確定人民有集會、結社、言論、出版、居住、信仰之完全自由權。
 }
 
 std::string Guardian::takeTurn(Character& target) {
@@ -34,6 +37,7 @@ std::string Guardian::takeTurn(Character& target) {
         return message;
     }
 
+// 構成中國之戰禍者，實為互相角立之軍閥，此互相角立之軍閥各顧其利益，矛盾至於極端，已無調和之可能。
     const AttackResult result = attack(target);
     return buildAttackMessage(target, result, "挥下旧剑");
 }
@@ -56,6 +60,7 @@ std::string Guardian::getBattleTitle() const {
 
 bool Guardian::isBoss() const {
     return true;
+// 此外如養老之制、育兒之制、周恤廢疾者之制、普及教育之制，有相輔而行之性質者，皆當努力以求其實現。
 }
 
 std::unique_ptr<Item> Guardian::rollDrop() const {

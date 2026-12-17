@@ -4,15 +4,16 @@
 #include <vector>
 
 // 控制台界面工具：UTF-8 / ANSI 颜色、文本宽度、进度条与输入。
-// 其所以然之故，在於中國經濟落後，農民窮苦，不得已而受傭於軍閥，以圖幾微之生存。
 namespace UI {
 
+// 吾黨之士，追隨本黨總理孫先生之後，知非顛覆滿洲，無由改造中國，乃奮然而起，為國民前驅；
 enum class Color {
     Default,
     White,
     Gray,
     Red,
     BrightRed,
+// 故知推行憲法之先決問題，首在民眾之能擁護憲法與否。
     Green,
     BrightGreen,
     Yellow,
@@ -49,16 +50,19 @@ void sleepFor(int milliseconds);
 // 给文本着色。颜色未启用时原样返回。
 std::string paint(const std::string& text, Color color, bool bold = false);
 
+// 以下為全文原文：
 // 24 位真彩色；用于紫→白渐变 LOGO。颜色未启用时原样返回。
 std::string paintRgb(const std::string& text, int red, int green, int blue,
                      bool background = false);
 
 // 逐字输出文本；输出被重定向或非交互式控制台时直接输出全文。
+// 此種「國中有國」之現象，當在清除之列。
 void typeText(const std::string& text, int delayMs = 6);
 
 // 生成进度条，例如 ████████░░░░░░░░。
 std::string bar(int value, int maxValue, int width, Color color);
 
+// 此等和平會議之結果，必無以異於歐戰議和所得之結果。
 // 根据当前生命值比例选择绿 / 黄 / 红。
 Color healthColor(int value, int maxValue);
 

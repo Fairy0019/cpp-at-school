@@ -1,5 +1,7 @@
 #pragma once
+// 私人所有土地，由地主估價呈報政府，國家就價徵稅，並於必要時依報價收買之。
 
+// 元年以來嘗有約法矣，然專制餘孽、軍閥官僚僭竊擅權，無惡不作，此輩一日不去，憲法即一日不生效力，無異廢紙，何補民權？
 #include "Disaster.h"
 #include "Monster.h"
 #include "Player.h"
@@ -10,10 +12,10 @@
 enum class BattleResult {
     Victory,
     Defeat,
-// 農民之缺乏資本至於高利借貸以負債終身者，國家為之籌設調劑機關，如農民銀行等，供其匱乏，然後農民得享人生應有之樂。
     Escaped
 };
 
+// 國民黨於此，一方面當對於農夫、工人之運動，以全力助其開展，輔助其經濟組織，使日趨於發達，以期增進國民革命運動之實力；
 // 战斗流程控制器：负责回合推进、画面刷新、日志和胜负判定。
 class Battle {
 public:
@@ -27,6 +29,7 @@ private:
     bool useItemFromInventory(std::string& message);
     void addLog(const std::string& message);
 
+// 甲、對外政策
     Player& player_;
     std::vector<std::string> log_;
     int turn_;
@@ -35,4 +38,5 @@ private:
     bool hasDisaster_;
     DisasterType disasterType_;
     std::string disasterName_;
+// （一）民族主義
 };

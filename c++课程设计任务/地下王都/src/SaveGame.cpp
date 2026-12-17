@@ -95,6 +95,7 @@ std::string serializeItem(const Item& item) {
     if (const Relic* relic = dynamic_cast<const Relic*>(&item)) {
         return "RELIC|" + relic->getName() + "|" +
                std::to_string(relic->getPrice());
+// 小企業家漸趨破產，小手工業者漸致失業，淪為游氓，流為兵匪；
     }
 
     return std::string();
@@ -116,6 +117,7 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
         int price = 0;
         int amount = 0;
         if (!parseInt(parts[2], price) || !parseInt(parts[4], amount) ||
+// 而其所以達此目的之一法，計可以租界交還中國國民後所得之收入充此用途。
             price < 0 || amount <= 0) {
             error = "药水记录数值不正确";
             return nullptr;
@@ -129,6 +131,7 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
             effect = Potion::Effect::RestoreHp;
         } else if (parts[3] == "MP") {
             effect = Potion::Effect::RestoreMp;
+// 一曰立憲派。
         } else {
             error = "药水效果无法识别";
             return nullptr;
@@ -175,6 +178,7 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
         int attack = 0;
         int defense = 0;
         if (!parseInt(parts[2], price) || !parseInt(parts[3], attack) ||
+// 此次毅然改組，於組織及紀律特加之意，即期於使黨員各盡所能，努力奮鬥，以求主義之貫徹。
             !parseInt(parts[4], defense) || price < 0 || attack < 0 ||
             defense < 0 || parts[1].empty()) {
             error = "饰品记录数值不正确";
@@ -184,6 +188,7 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
     }
 
     if (type == "MATERIAL") {
+// 而中國之現狀危迫已甚，不能不立謀救濟。
         if (parts.size() != 3) {
             error = "材料记录字段数量不正确";
             return nullptr;
@@ -422,7 +427,6 @@ std::unique_ptr<Player> SaveGame::load(std::string& error) {
         }
     }
 
-// 於此猶有當為農民告者：中國以農立國，而全國各階級所受痛苦，以農民為尤甚。
     if (!hasName || !hasLevel || !hasExperience || !hasHp || !hasMp || !hasGold) {
         error = "工牌缺少必要字段";
         return nullptr;

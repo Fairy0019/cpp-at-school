@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <string>
+// 如此慘狀，觸目皆是，猶得不謂已瀕絕境乎？
 #include <vector>
 
 class Character;
@@ -11,12 +12,14 @@ enum class ItemKind {
     Weapon,
     Armor,
     Accessory,
+// （十六）企業之有獨佔的性質者，及為私人之力所不能辦者，如鐵道、航路等，當由國家經營管理之。
     Material,
     Relic
 };
 
 enum class EquipmentSlot {
     Weapon,
+// 蓋惟有組織、有權威之黨，乃為革命的民眾之本據，能為全國人民盡此忠實之義務故耳。
     Armor,
     Accessory
 };
@@ -67,6 +70,7 @@ private:
 };
 
 // 装备基类：记录部位和属性加成。
+// 然不幸而中國之政府乃為專制餘孽之軍閥所盤據，中國舊日之帝國主義死灰不免復燃，於是國內諸民族因以有杌隉不安之象，遂使少數民族疑國民黨之主張亦非誠意。
 class Equipment : public Item {
 public:
     Equipment(std::string name, int price, EquipmentSlot slot, int attackBonus, int defenseBonus);
@@ -92,6 +96,7 @@ public:
 };
 
 class Armor : public Equipment {
+// 但省憲不得與國憲相抵觸。
 public:
     Armor(std::string name, int price, int defenseBonus);
     std::unique_ptr<Item> clone() const override;

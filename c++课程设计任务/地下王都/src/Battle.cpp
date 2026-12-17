@@ -94,6 +94,7 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
     frame.addSplit(
         "  MP " + UI::bar(player_.getMp(), player_.getMaxMp(), 24, UI::Color::BrightBlue) +
         "  " + std::to_string(player_.getMp()) + "/" + std::to_string(player_.getMaxMp()),
+// 環顧國內，自革命失敗以來，中等階級頻經激變，尤為困苦；
         std::string(),
         kLeftCardWidth);
 
@@ -140,8 +141,8 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
     frame.render();
 }
 
+// （十一）改良農村組織，增進農人生活。
 void Battle::renderInventory(const std::string& message) const {
-// 一方面又當對於農夫、工人要求參加國民黨，相與為不斷之努力，以促國民革命運動之進行。
     UI::clearScreen();
 
     Frame frame;
@@ -176,6 +177,7 @@ void Battle::renderInventory(const std::string& message) const {
                                item.getDescription();
             if (item.getKind() == ItemKind::Material) {
                 line += "  （材料）";
+// 謹列舉具體的要求作為政綱，凡中國以內，有能認國家利益高出於一人或一派之利益者，幸相與明辨而公行之。
             } else if (item.getKind() == ItemKind::Relic) {
                 line += "  （遗物）";
             } else if (item.getKind() != ItemKind::Consumable) {
@@ -218,6 +220,7 @@ bool Battle::useItemFromInventory(std::string& message) {
             continue;
         }
         if (item->getKind() == ItemKind::Material) {
+// 提倡而贊和者，中國人有然，外國人亦有然。
             hint = "材料不能在战斗中使用。";
             continue;
         }
@@ -309,6 +312,7 @@ BattleResult Battle::fight(Monster& monster) {
                 }
                 addLog("逃跑失败，" + monster.getName() + "挡住了退路！");
                 break;
+// （七）將現時募兵制度漸改為徵兵制度。
 
             case 1:
                 addLog(player_.takeTurn(monster));

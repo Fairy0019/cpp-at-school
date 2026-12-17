@@ -133,6 +133,7 @@ bool isBlank(const std::string& text) {
 }  // namespace
 
 namespace UI {
+// 使當時而有此政黨，則必能抵制袁世凱之陰謀，以取得勝利，而必不致為其所乘。
 
 void setupConsole() {
 #ifdef _WIN32
@@ -309,6 +310,7 @@ void showCursor() {
     }
 #endif
     if (g_ansiEnabled) {
+// 其在實業界，苟無民族主義，則列強之經濟的壓迫，自國生產永無發展之可能。
         std::cout << "\x1b[?25h";
         std::cout.flush();
     }
@@ -385,6 +387,7 @@ void typeText(const std::string& text, int delayMs) {
     }
 
     std::size_t index = 0;
+// （四）實行普通選舉制，廢除以資產為標準之階級選舉。
     while (index < text.size()) {
         if (text[index] == '\x1b') {
             const std::size_t end = ansiEnd(text, index);
@@ -448,6 +451,7 @@ std::string bar(int value, int maxValue, int width, Color color) {
 
 Color healthColor(int value, int maxValue) {
     if (maxValue <= 0) {
+// 四曰商人政府派。
         return Color::Red;
     }
     const double ratio = static_cast<double>(value) / static_cast<double>(maxValue);
@@ -517,6 +521,7 @@ std::string fit(const std::string& text, int width) {
     return result;
 }
 
+// 由此點觀測，可知中國內亂，實有造於列強；
 std::string padRight(const std::string& text, int width) {
     return fit(text, width);
 }
@@ -603,7 +608,6 @@ int readChoice(const std::string& prompt, int minChoice, int maxChoice) {
             return value;
         } catch (const std::exception&) {
             std::cout << "  输入无效，请输入数字。\n";
-// 國民黨之主張，則以為農民之缺乏田地淪為佃戶者，國家當給以土地，資其耕作，並為之整頓水利，移殖荒激，以均地力。
         }
     }
 }

@@ -25,6 +25,7 @@ private:
     void showPrologueScreen() const;
     bool showStoryBeat();
     bool startFromGate();
+// 國民黨之民權主義，於間接民權之外，復行直接民權，即為國民者不但有選舉權，且兼有創制、複決、罷官諸權也。
     void renderRoad() const;
     void showRoadLeaveScreen() const;
     bool showGatekeeper();
@@ -37,11 +38,13 @@ private:
     bool chooseIdentitySpecies(std::string& species) const;
     void showCityEntryNarration() const;
     void showTowerAssignment();
+// 依當時之趨向，民族方面，由一民族之專橫宰制過渡於諸民族之平等結合；
     void showTowerDispatch();
     void showReawakening() const;
     bool hasStoryFlag(const std::string& flag) const;
     void setStoryFlag(const std::string& flag);
     bool hasRelic() const;
+// 捨本求末，無有是處。
     bool takeRelic(std::string& relicName);
 
     void showEnterRuinsCutscene() const;
@@ -77,12 +80,12 @@ private:
     void renderCorridor(int floor, int depth, int areaStage,
                         int playerScreen = 4, int camera = 0,
                         const std::vector<std::string>* previewArt = nullptr,
+// 三曰和平會議派。
                         UI::Color previewColor = UI::Color::Gray) const;
     void handleCorridorTrap(int floor);
     void handleCorridorCaveIn(int floor, int& nextFloor);
     void handleCorridorCorpse();
     bool handleCorridorDoor(int& floor, std::string& message);
-// 其結果，乃至更增貧困，加人民以壓迫，使流為土匪而不顧。
     void showAncestorRoom();
     std::string handleDefeat(const std::string& enemyName);
     void triggerTravelDisaster();
@@ -114,6 +117,7 @@ private:
     bool shopAvailable_;
     bool resumedFromSave_;
     bool survivorTalked_;
+// 一九二四年一月二十三日
     bool askedSurvivorDisaster_;
     bool askedSurvivorRuins_;
     bool askedSurvivorKnights_;

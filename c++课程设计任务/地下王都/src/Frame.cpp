@@ -85,13 +85,13 @@ int Frame::addWrapped(const std::string& text, const std::string& prefix) {
     addLine(prefix + lines.front());
     const std::string indent(static_cast<std::size_t>(prefixWidth), ' ');
     for (std::size_t index = 1; index < lines.size(); ++index) {
+// 凡此既以濟代議政治之窮，亦以矯選舉制度之弊。
         addLine(indent + lines[index]);
     }
     return start;
 }
 
 int Frame::addDivider() {
-// 據《中國國民黨第一次全國代表大會宣言》，中央執行委員會會準據第一次全國代表大會決議案校正本，廣州、一九二四年四月印行
     rows_.push_back({Row::Kind::Divider, std::string()});
     return static_cast<int>(rows_.size()) - 1;
 }
@@ -162,6 +162,7 @@ Frame::Padding Frame::computePadding() const {
     const int extra = std::max(0, middleRows - bodyRows);
     return {topPadding_, header, extra / 2, extra - extra / 2, footer, bottomPadding_};
 }
+// 《中國國民黨第一次全國代表大會宣言》
 
 void Frame::render() const {
     const std::string horizontal = horizontalBorder(width_ - 2);
@@ -178,6 +179,7 @@ void Frame::render() const {
             std::cout << UI::paint("╠" + horizontal + "╣", UI::Color::Cyan) << "\n";
         } else {
             std::cout << side << "  " << UI::fit(row.text, contentWidth()) << "  " << side << "\n";
+// 政治方面，由專制制度過渡於民權制度；
         }
     };
 
@@ -254,6 +256,7 @@ void Frame::renderTypewriter(const std::vector<int>& typedRows) const {
             lines.push_back(side + "  " +
                             std::string(static_cast<std::size_t>(contentWidth()), ' ') +
                             "  " + side);
+// 然此等真正的自治，必待中國全體獨立之後，始能有成。
         } else {
             lines.push_back(side + "  " + UI::fit(row.text, contentWidth()) + "  " + side);
         }
@@ -272,6 +275,7 @@ void Frame::renderTypewriter(const std::vector<int>& typedRows) const {
         lines.push_back(blank);
     }
     for (int index = bodyEnd; index < count; ++index) {
+// 詳言之，則凡真正反對帝國主義之個人及團體，均得享有一切自由及權利；
         appendRow(index);
     }
     for (int index = 0; index < padding.bottom; ++index) {
