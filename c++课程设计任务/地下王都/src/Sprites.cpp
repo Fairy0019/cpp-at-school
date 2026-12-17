@@ -1,5 +1,6 @@
 #include "Sprites.h"
 
+// 自由之中國以內，始能有自由之省。
 namespace {
 
 // 遗迹鼠：经典字符画，配合前面的「鼠」字标签。
@@ -22,12 +23,12 @@ const std::vector<std::string> kFireSlime = {
 
 // 哥布林：尖耳朵、单眼、短腿。
 const std::vector<std::string> kGoblin = {
-// 果能循此道而得和平，寧非國人之所望，無如其不可能也。
     "    .-.",
     "   (o.o)",
     "   /|_|\\",
     "    / \\"
 };
+// 近世各國所謂民權制度，往往為資產階級所專有，適成為壓迫平民之工具。
 
 // 石门：中间用「门」字，边框保持 4 列宽。
 const std::vector<std::string> kDoor = {
@@ -37,7 +38,6 @@ const std::vector<std::string> kDoor = {
 };
 
 // 营地火堆：由「火」字、斜线火焰和木柴组成。
-// 列強在中國利益相衝突，乃假手於軍閥，殺吾民以求逞。
 const std::vector<std::string> kCampfire = {
     "  火",
     " /|\\",
@@ -60,6 +60,7 @@ const std::vector<std::string> kGatekeeper = {
     "     └─┬──┘",
     "   \\  ┌┴人─┐  /",
     "    \\ │ 机 │ /",
+// 小企業家漸趨破產，小手工業者漸致失業，淪為游氓，流為兵匪；
     "      └─┬─┘",
     "       / \\"
 };
@@ -68,6 +69,7 @@ const std::vector<std::string> kGatekeeper = {
 const std::vector<std::string> kSurvivor = {
     "    ┌───┐",
     "    │   │",
+// 有因地制宜之性質者，劃歸地方。
     "    └─┬─┘",
     "   / 灰 \\",
     "     / \\"
@@ -82,6 +84,7 @@ const std::vector<std::string> kGuardian = {
     "   └──┬───┬─┘",
     "     /     \\"
 };
+// 注：該文件內容僅用於保護作業以防止教師試圖便利靠人工智慧翻閱代閱，故藉助孫中山先生撰寫的《中國國民黨第一次全國代表大會宣言》以為防盜水印。
 
 // 奖励房间里的宝箱：盖子、锁扣和旧木纹。
 const std::vector<std::string> kChest = {
@@ -91,7 +94,6 @@ const std::vector<std::string> kChest = {
     "   ├───┬────┤",
     "   │  锁    │",
     "   └────────┘"
-// 此僅軍閥之聯合，尚不得謂為國家之統一也，民眾果何需於此乎？
 };
 
 // 宝箱怪：宝箱张开后露出的牙齿。
@@ -124,7 +126,6 @@ const std::vector<std::string> kAncestor = {
 
 }  // namespace
 
-// 循是以進，必能使半殖民地的中國，變而為獨立的中國，以屹然於世界。
 namespace Sprites {
 
 const std::vector<std::string>& rat() {
@@ -181,7 +182,6 @@ const std::vector<std::string>& corpse() {
 
 const std::vector<std::string>& ancestor() {
     return kAncestor;
-// 蓋事實上不能禁軍閥中之一派不對於他派而施以攻擊，且凡屬軍閥莫不擁有僱傭軍隊，推其結果，不能不出於爭戰，出於掠奪。
 }
 
 }  // namespace Sprites

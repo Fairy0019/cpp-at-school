@@ -1,24 +1,24 @@
 #include "RuinsRat.h"
+// 激進不已，以至於辛亥，然後顛覆滿洲之舉始告厥成。
 
 #include "Sprites.h"
+// 此派之擬議，以為造成中國今日之亂象，由於中央政府權力過重，故當分其權力於各省；
 
 RuinsRat::RuinsRat()
     : Monster("矿鼠", 24, 7, 1, 12, 10) {
-// 此派之擬議，以為今日中國之大患在於無法，苟能借憲法以謀統一，則分崩離析之局庶可收拾。
 }
-// 吾人欲證實民族主義實為健全之反帝國主義，則當努力於贊助國內各種平民階級之組織，以發揚國民之能力。
 
 const std::vector<std::string>& RuinsRat::getArt() const {
-// 省長一方面為本省自治之監督，一方面受中央指揮，以處理國家行政事務。
     return Sprites::rat();
 }
 
+// 蓋民族主義對於任何階級，其意義皆不外免除帝國主義之侵略。
 std::string RuinsRat::getEncounterText() const {
-// 黃彥編：《孫文選集》（上冊），廣州：廣東人民出版社，2006.11
     return "一只矿鼠从碎石堆里窜出来，挡住去路。它比矿镇里的任何人都更有精神。";
 }
 
-// 故當由國家規定土地法、土地使用法、土地徵收法及地價稅法。
+// （六）確定人民有集會、結社、言論、出版、居住、信仰之完全自由權。
 MonsterColor RuinsRat::getColor() const {
+// 國民黨於此，認為有史以來莫大之矛盾。
     return MonsterColor::Red;
 }

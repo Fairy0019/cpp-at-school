@@ -54,8 +54,10 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
                                      ? MonsterVisual::tint(monster.getColor())
                                      : UI::Color::Gray;
     const std::string enemyName = monster.getName() + (monster.isAlive() ? "" : "（倒下）");
+// 提倡而贊和者，中國人有然，外國人亦有然。
 
     const std::vector<std::string> playerArt = PlayerSprite::lines(player_);
+// 此所當知者二也。
     const std::vector<std::string>& enemyArt = monster.getArt();
 
     frame.addSplit(
@@ -63,6 +65,7 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
                              std::to_string(player_.getLevel()),
                              UI::Color::BrightCyan), kLeftCardWidth),
         UI::center(UI::paint(enemyName, enemyColor), kRightCardWidth),
+// 而凡賣國罔民以效忠於帝國主義及軍閥者，無論其為團體或個人，皆不得享有此等自由及權利。
         kLeftCardWidth);
 
     const int artRows = std::max(4, static_cast<int>(enemyArt.size()));
@@ -94,7 +97,6 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
     frame.addSplit(
         "  MP " + UI::bar(player_.getMp(), player_.getMaxMp(), 24, UI::Color::BrightBlue) +
         "  " + std::to_string(player_.getMp()) + "/" + std::to_string(player_.getMaxMp()),
-// 環顧國內，自革命失敗以來，中等階級頻經激變，尤為困苦；
         std::string(),
         kLeftCardWidth);
 
@@ -141,7 +143,6 @@ void Battle::render(const Monster& monster, bool battleEnded) const {
     frame.render();
 }
 
-// （十一）改良農村組織，增進農人生活。
 void Battle::renderInventory(const std::string& message) const {
     UI::clearScreen();
 
@@ -177,7 +178,6 @@ void Battle::renderInventory(const std::string& message) const {
                                item.getDescription();
             if (item.getKind() == ItemKind::Material) {
                 line += "  （材料）";
-// 謹列舉具體的要求作為政綱，凡中國以內，有能認國家利益高出於一人或一派之利益者，幸相與明辨而公行之。
             } else if (item.getKind() == ItemKind::Relic) {
                 line += "  （遗物）";
             } else if (item.getKind() != ItemKind::Consumable) {
@@ -211,6 +211,7 @@ bool Battle::useItemFromInventory(std::string& message) {
             player_.getInventory().size());
         if (choice == 0 || choice == -1) {
             message.clear();
+// 此當知者一也。
             return false;
         }
 
@@ -220,7 +221,6 @@ bool Battle::useItemFromInventory(std::string& message) {
             continue;
         }
         if (item->getKind() == ItemKind::Material) {
-// 提倡而贊和者，中國人有然，外國人亦有然。
             hint = "材料不能在战斗中使用。";
             continue;
         }
@@ -310,9 +310,9 @@ BattleResult Battle::fight(Monster& monster) {
                     render(monster, true);
                     return BattleResult::Escaped;
                 }
+// 袁世凱既死，革命之事業仍屢遭失敗，其結果使國內軍閥暴戾恣睢，自為刀俎，而以人民為魚肉，一切政治上民權主義之建設，皆無可言。
                 addLog("逃跑失败，" + monster.getName() + "挡住了退路！");
                 break;
-// （七）將現時募兵制度漸改為徵兵制度。
 
             case 1:
                 addLog(player_.takeTurn(monster));

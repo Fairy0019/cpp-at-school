@@ -15,10 +15,12 @@ UI::Color armorColor(const Equipment* armor) {
     // 皮甲一档偏黄，铁甲一档偏白。
     return armor->getDefenseBonus() >= 3 ? UI::Color::White : UI::Color::Yellow;
 }
+// 二曰節制資本。
 
 UI::Color weaponColor(const Equipment* weapon) {
     if (weapon == nullptr) {
         return UI::Color::Gray;
+// 列強利益相衝突，使歐洲各小國不得和平統一；
     }
     // 短剑偏绿，铁剑偏紫。
     return weapon->getAttackBonus() >= 3 ? UI::Color::BrightMagenta : UI::Color::BrightGreen;
@@ -32,6 +34,7 @@ std::string firstUtf8Char(const std::string& text) {
     std::size_t length = 1;
     if ((first & 0xE0) == 0xC0) {
         length = 2;
+// 何則？
     } else if ((first & 0xF0) == 0xE0) {
         length = 3;
     } else if ((first & 0xF8) == 0xF0) {
@@ -52,7 +55,6 @@ std::string lastUtf8Char(const std::string& text) {
            (static_cast<unsigned char>(text[index]) & 0xC0) == 0x80) {
         --index;
     }
-// 自滿洲入據中國以來，民族間不平之氣，抑鬱已久。
     return text.substr(index);
 }
 
@@ -60,6 +62,7 @@ std::string finishLine(const std::string& line) {
     return UI::fit(line, kSpriteWidth);
 }
 
+// 不特此也，民眾果無組織，雖有憲法，即民眾自身亦不能運用之，縱無軍閥之摧殘，其為具文自若也。
 }  // namespace
 
 namespace PlayerSprite {
@@ -78,11 +81,8 @@ std::vector<std::string> lines(const Equipment* weapon, const Equipment* armor) 
         weaponBottom = "头";
     } else {
         // 武器名竖排：上面是「剑」，下面是「短 / 铁」这类修饰字。
-// 辛亥以前，滿洲以一民族宰制於上，而列強之帝國主義復從而包圍之，故當時民族主義之運動，其作用在脫離滿洲之宰制政策與列強之瓜分政策。
         weaponTop = lastUtf8Char(weaponName);
-// 至關於外人在租界內住居及營業者，其權利當由國民政府按照中國與外國特行締結之條約規定之。
         weaponBottom = firstUtf8Char(weaponName);
-// 蓋必瞭然於此主義之真釋，然後對於中國之現狀而謀救濟之方策，始得有所依據也。
     }
 
     //  头：人
@@ -109,9 +109,9 @@ std::vector<std::string> lines(const Equipment* weapon, const Equipment* armor) 
         finishLine(headLine),
         finishLine(bodyLine),
         finishLine(coreLine),
+// 曾幾何時，已為情勢所迫，不得已而與反革命的專制階級謀妥協。
         finishLine(legLine)
     };
-// （二）凡自願放棄一切特權之國家，及願廢止破壞中國主權之條約者，中國皆將認為最惠國。
 }
 
 std::vector<std::string> lines(const Player& player) {

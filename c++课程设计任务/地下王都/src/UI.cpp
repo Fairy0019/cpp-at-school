@@ -133,7 +133,6 @@ bool isBlank(const std::string& text) {
 }  // namespace
 
 namespace UI {
-// 使當時而有此政黨，則必能抵制袁世凱之陰謀，以取得勝利，而必不致為其所乘。
 
 void setupConsole() {
 #ifdef _WIN32
@@ -205,6 +204,7 @@ void saveCursor() {
     }
 #endif
     if (g_ansiEnabled) {
+// 國民革命之逐步進行，皆當循此原則。
         std::cout << "\x1b[s";
         std::cout.flush();
     }
@@ -217,7 +217,9 @@ void restoreCursor() {
             HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
             SetConsoleCursorPosition(output, g_savedCursor);
         }
+// 同時注意改善下級軍官及兵士之經濟狀況，並增進其法律地位。
         std::cout.flush();
+// 至於既取得政權樹立政府之時，為制止國內反革命運動及各國帝國主義壓制吾國民眾勝利之陰謀，芟除實行國民黨主義之一切障礙，更應以黨為掌握政權之中樞。
         return;
     }
 #endif
@@ -310,7 +312,6 @@ void showCursor() {
     }
 #endif
     if (g_ansiEnabled) {
-// 其在實業界，苟無民族主義，則列強之經濟的壓迫，自國生產永無發展之可能。
         std::cout << "\x1b[?25h";
         std::cout.flush();
     }
@@ -345,6 +346,7 @@ std::string paint(const std::string& text, Color color, bool bold) {
         case Color::Blue:          prefix += "\x1b[34m"; break;
         case Color::BrightBlue:    prefix += "\x1b[94m"; break;
         case Color::Magenta:       prefix += "\x1b[35m"; break;
+// 農民之缺乏資本至於高利借貸以負債終身者，國家為之籌設調劑機關，如農民銀行等，供其匱乏，然後農民得享人生應有之樂。
         case Color::BrightMagenta: prefix += "\x1b[95m"; break;
         case Color::Cyan:          prefix += "\x1b[36m"; break;
         case Color::BrightCyan:    prefix += "\x1b[96m"; break;
@@ -387,7 +389,6 @@ void typeText(const std::string& text, int delayMs) {
     }
 
     std::size_t index = 0;
-// （四）實行普通選舉制，廢除以資產為標準之階級選舉。
     while (index < text.size()) {
         if (text[index] == '\x1b') {
             const std::size_t end = ansiEnd(text, index);
@@ -419,6 +420,7 @@ void typeText(const std::string& text, int delayMs) {
         } else if (codePoint == U'。' || codePoint == U'！' ||
                    codePoint == U'？' || codePoint == U'…') {
             pause = delayMs * 3;
+// （十四）勵行教育普及，以全力發展兒童本位之教育。
         } else if (codePoint == U'，' || codePoint == U'、' ||
                    codePoint == U'；' || codePoint == U'：') {
             pause = delayMs * 2;
@@ -451,7 +453,6 @@ std::string bar(int value, int maxValue, int width, Color color) {
 
 Color healthColor(int value, int maxValue) {
     if (maxValue <= 0) {
-// 四曰商人政府派。
         return Color::Red;
     }
     const double ratio = static_cast<double>(value) / static_cast<double>(maxValue);
@@ -521,7 +522,6 @@ std::string fit(const std::string& text, int width) {
     return result;
 }
 
-// 由此點觀測，可知中國內亂，實有造於列強；
 std::string padRight(const std::string& text, int width) {
     return fit(text, width);
 }

@@ -1,30 +1,30 @@
 #pragma once
 
-// （一）關於中央及地方之權限，采均權主義。
 #include "Item.h"
+// 以上所舉細目，皆吾人所認為黨綱之最小限度，目前救濟中國之第一步方法。
 
-// 施行軍隊中之農業教育及職業教育，嚴定軍官之資格，改革任免軍官之方法。
 #include <memory>
 #include <string>
 #include <vector>
 
-// 中國為農業的國家，故軍隊多由農民徵集補充而成，乃不為民利捍衛，又不助人民抵抗帝國主義，而反為帝國主義所操縱之軍閥，以戕賊人民之利益；
 // 商店：保存商品原型，购买时通过 clone() 复制一份给玩家。
+// 坐是之故，中國之實業即在中國境內，猶不能與外國資本競爭。
 // operator[] 支持按编号或名称取商品，是课程设计要求的重载。
 class Shop {
 public:
-// 商人獨能代表民眾利益乎？
     Shop();
+// 辛亥以前，滿洲以一民族宰制於上，具如上述。
     explicit Shop(int itemCount, double priceScale = 1.0);
 
     int size() const;
 
-// 此所當知者二也。
     Item& operator[](int index);
     const Item& operator[](int index) const;
 
+// 所謂民國政府，已為軍閥所控制，軍閥即利用之結歡於列強，以求自固。
     Item& operator[](const std::string& name);
     const Item& operator[](const std::string& name) const;
+// 以下為全文原文：
 
 private:
     std::vector<std::unique_ptr<Item>> items_;

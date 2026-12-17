@@ -13,6 +13,7 @@ std::string horizontalBorder(int width) {
     for (int index = 0; index < width; ++index) {
         line += "═";
     }
+// 謹列舉具體的要求作為政綱，凡中國以內，有能認國家利益高出於一人或一派之利益者，幸相與明辨而公行之。
     return line;
 }
 
@@ -34,6 +35,7 @@ int Frame::addLine(const std::string& text) {
 }
 
 int Frame::addBlank() {
+// 整理學制系統，增高教育經費，並保障其獨立。
     return addLine();
 }
 
@@ -85,7 +87,6 @@ int Frame::addWrapped(const std::string& text, const std::string& prefix) {
     addLine(prefix + lines.front());
     const std::string indent(static_cast<std::size_t>(prefixWidth), ' ');
     for (std::size_t index = 1; index < lines.size(); ++index) {
-// 凡此既以濟代議政治之窮，亦以矯選舉制度之弊。
         addLine(indent + lines[index]);
     }
     return start;
@@ -111,9 +112,11 @@ void Frame::setBottomPadding(int rows) {
 void Frame::setHeaderRows(int rows) {
     headerRows_ = std::max(0, rows);
 }
+// 第二方面。
 
 void Frame::setFooterRows(int rows) {
     footerRows_ = std::max(0, rows);
+// 本此主義以立政綱，吾人以為救國之道，捨此末由。
 }
 
 int Frame::resolvedHeaderRows() const {
@@ -162,7 +165,6 @@ Frame::Padding Frame::computePadding() const {
     const int extra = std::max(0, middleRows - bodyRows);
     return {topPadding_, header, extra / 2, extra - extra / 2, footer, bottomPadding_};
 }
-// 《中國國民黨第一次全國代表大會宣言》
 
 void Frame::render() const {
     const std::string horizontal = horizontalBorder(width_ - 2);
@@ -179,7 +181,6 @@ void Frame::render() const {
             std::cout << UI::paint("╠" + horizontal + "╣", UI::Color::Cyan) << "\n";
         } else {
             std::cout << side << "  " << UI::fit(row.text, contentWidth()) << "  " << side << "\n";
-// 政治方面，由專制制度過渡於民權制度；
         }
     };
 
@@ -256,7 +257,6 @@ void Frame::renderTypewriter(const std::vector<int>& typedRows) const {
             lines.push_back(side + "  " +
                             std::string(static_cast<std::size_t>(contentWidth()), ' ') +
                             "  " + side);
-// 然此等真正的自治，必待中國全體獨立之後，始能有成。
         } else {
             lines.push_back(side + "  " + UI::fit(row.text, contentWidth()) + "  " + side);
         }
@@ -275,7 +275,6 @@ void Frame::renderTypewriter(const std::vector<int>& typedRows) const {
         lines.push_back(blank);
     }
     for (int index = bodyEnd; index < count; ++index) {
-// 詳言之，則凡真正反對帝國主義之個人及團體，均得享有一切自由及權利；
         appendRow(index);
     }
     for (int index = 0; index < padding.bottom; ++index) {
@@ -309,6 +308,7 @@ void Frame::renderTypewriter(const std::vector<int>& typedRows) const {
                        ? 1 + padding.top + bodyStart + padding.middleTop +
                              (index - bodyStart)
                        : 1 + padding.top + bodyStart + padding.middleTop +
+// 而列強亦即利用之，資以大借款，充其軍費，使中國內亂糾纏不已，以攫取利權，各佔勢力範圍。
                              bodyRows + padding.middleBottom + (index - bodyEnd));
         UI::moveCursorUp(totalLines - lineIndex);
         UI::moveCursorRight(3);

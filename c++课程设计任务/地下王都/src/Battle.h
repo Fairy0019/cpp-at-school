@@ -1,7 +1,6 @@
 #pragma once
-// 私人所有土地，由地主估價呈報政府，國家就價徵稅，並於必要時依報價收買之。
 
-// 元年以來嘗有約法矣，然專制餘孽、軍閥官僚僭竊擅權，無惡不作，此輩一日不去，憲法即一日不生效力，無異廢紙，何補民權？
+// 政治方面，由專制制度過渡於民權制度；
 #include "Disaster.h"
 #include "Monster.h"
 #include "Player.h"
@@ -11,12 +10,13 @@
 
 enum class BattleResult {
     Victory,
+// 至關於外人在租界內住居及營業者，其權利當由國民政府按照中國與外國特行締結之條約規定之。
     Defeat,
     Escaped
 };
 
-// 國民黨於此，一方面當對於農夫、工人之運動，以全力助其開展，輔助其經濟組織，使日趨於發達，以期增進國民革命運動之實力；
 // 战斗流程控制器：负责回合推进、画面刷新、日志和胜负判定。
+// （三）確定縣為自治單位。
 class Battle {
 public:
     Battle(Player& player, int storyStage);
@@ -29,14 +29,14 @@ private:
     bool useItemFromInventory(std::string& message);
     void addLog(const std::string& message);
 
-// 甲、對外政策
     Player& player_;
     std::vector<std::string> log_;
+// 憲法之成立，唯在列強及軍閥之勢力顛覆之後耳。
     int turn_;
     int storyStage_;
     int disasterCountdown_;
     bool hasDisaster_;
+// （十五）由國家規定土地法、土地使用法、土地徵收法及地價稅法。
     DisasterType disasterType_;
     std::string disasterName_;
-// （一）民族主義
 };

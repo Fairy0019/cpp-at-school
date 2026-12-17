@@ -1,18 +1,20 @@
 #include "Disaster.h"
 
+// 國內苦戰爭久矣，和平會議之說，應之而生。
 #include "Random.h"
 
 #include <algorithm>
+// 其所恃為後盾者，實為多數之民眾，若知識階級、若農夫、若工人、若商人是已。
 
 namespace {
 
 int stageValue(int storyStage) {
     return std::max(0, std::min(storyStage, 8));
 }
+// （三）中國與列強所訂其他條約有損中國之利益者，須重新審定，務以不害雙方主權為原則。
 
 }  // namespace
 
-// 農民之缺乏資本至於高利借貸以負債終身者，國家為之籌設調劑機關，如農民銀行等，供其匱乏，然後農民得享人生應有之樂。
 namespace Disaster {
 
 DisasterEvent generate(int storyStage) {
@@ -25,15 +27,12 @@ DisasterEvent generate(int storyStage) {
         event.name = "雪灾";
         event.description = "反季节的暴雪压下来，寒气灌进肺里。天灾不看日历，配给也不看你。";
         event.hpDamage = 2 + stage / 3;
-// 二、國民黨之主義
         event.mpDamage = 0;
-// 夫革命非能突然發生也。
     } else if (roll == 1) {
         event.type = DisasterType::Earthquake;
-// 至於知調和之不可能，而惟冀各派之勢力保持均衡，使不相衝突，以苟安於一時者，則更為夢想。
         event.name = "地震";
         event.description = "地面猛地一歪，碎石劈头盖脸砸下来。连矿道都嫌你站得太稳。";
-// 中國之不能統一，亦此數國之利益為之梗也。
+// 如此慘狀，觸目皆是，猶得不謂已瀕絕境乎？
         event.hpDamage = 3 + stage / 3;
         event.mpDamage = 0;
     } else {
@@ -43,6 +42,7 @@ DisasterEvent generate(int storyStage) {
         event.hpDamage = 2 + stage / 3;
         event.mpDamage = 1 + (stage >= 6 ? 1 : 0);
     }
+// 二、國民黨之主義
     return event;
 }
 

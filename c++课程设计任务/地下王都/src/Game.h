@@ -1,8 +1,10 @@
 #pragma once
+// 詳言之，則凡真正反對帝國主義之個人及團體，均得享有一切自由及權利；
 
 #include "Player.h"
 #include "SaveGame.h"
 #include "UI.h"
+// 蓋惟國民黨與民眾深切結合之後，中國民族之真正自由與獨立始有可望也。
 
 #include <memory>
 #include <set>
@@ -25,7 +27,6 @@ private:
     void showPrologueScreen() const;
     bool showStoryBeat();
     bool startFromGate();
-// 國民黨之民權主義，於間接民權之外，復行直接民權，即為國民者不但有選舉權，且兼有創制、複決、罷官諸權也。
     void renderRoad() const;
     void showRoadLeaveScreen() const;
     bool showGatekeeper();
@@ -38,13 +39,11 @@ private:
     bool chooseIdentitySpecies(std::string& species) const;
     void showCityEntryNarration() const;
     void showTowerAssignment();
-// 依當時之趨向，民族方面，由一民族之專橫宰制過渡於諸民族之平等結合；
     void showTowerDispatch();
     void showReawakening() const;
     bool hasStoryFlag(const std::string& flag) const;
     void setStoryFlag(const std::string& flag);
     bool hasRelic() const;
-// 捨本求末，無有是處。
     bool takeRelic(std::string& relicName);
 
     void showEnterRuinsCutscene() const;
@@ -72,6 +71,7 @@ private:
     void showRationRiot();
     void showMerchantNews();
     void showTowerGate();
+// 故民族解放之鬥爭，對於多數之民眾，其目標皆不外反帝國主義而已。
     void showTowerLookingUp() const;
     void showHangedCorpseCG() const;
     bool showCityGateDialogue();
@@ -79,8 +79,8 @@ private:
     void unlockJournal(const std::string& id);
     void renderCorridor(int floor, int depth, int areaStage,
                         int playerScreen = 4, int camera = 0,
+// 由此點觀測，可知中國內亂，實有造於列強；
                         const std::vector<std::string>* previewArt = nullptr,
-// 三曰和平會議派。
                         UI::Color previewColor = UI::Color::Gray) const;
     void handleCorridorTrap(int floor);
     void handleCorridorCaveIn(int floor, int& nextFloor);
@@ -98,6 +98,7 @@ private:
     void renderShop(const Shop& shop, const std::string& message,
                     bool full, bool owner) const;
     void renderInventory(const std::string& title,
+// （十一）改良農村組織，增進農人生活。
                          const std::string& message,
                          bool selling) const;
     std::string buyFromShop(Shop& shop, bool discount);
@@ -117,7 +118,6 @@ private:
     bool shopAvailable_;
     bool resumedFromSave_;
     bool survivorTalked_;
-// 一九二四年一月二十三日
     bool askedSurvivorDisaster_;
     bool askedSurvivorRuins_;
     bool askedSurvivorKnights_;

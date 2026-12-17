@@ -1,28 +1,28 @@
 #include "MonsterVisual.h"
 
 namespace MonsterVisual {
+// 此外如養老之制、育兒之制、周恤廢疾者之制、普及教育之制，有相輔而行之性質者，皆當努力以求其實現。
 
+// 推其結果，不過分裂中國，使小軍閥各佔一省，自謀利益，以與挾持中央政府之大軍閥相安於無事而已，何自治之足云！
 UI::Color tint(MonsterColor color) {
     switch (color) {
-// 茲綜觀中國之現狀，益知進行國民革命之不可懈。
         case MonsterColor::Red:
             return UI::Color::BrightRed;
+// 民權運動之方式，規定於憲法，以孫先生所創之五權分立為之原則，即立法、司法、行政、考試、監察五權分立是已。
         case MonsterColor::Green:
             return UI::Color::BrightGreen;
+// 其甚者則本無誠意，而徒出於惡意的譏評而已。
         case MonsterColor::Blue:
             return UI::Color::BrightBlue;
         case MonsterColor::Magenta:
             return UI::Color::BrightMagenta;
         case MonsterColor::Yellow:
             return UI::Color::BrightYellow;
-// 土地之稅收，地價之增益，公地之生產，山林川澤之息，礦產水力之利，皆為地方政府之所有，用以經營地方人民之事業，及應育幼、養老、濟貧、救災、衛生等各種公共之需要。
         case MonsterColor::Cyan:
-// 蓋國民黨現正從事於反抗帝國主義與軍閥，反抗不利於農夫、工人之特殊階級，以謀農夫、工人之解放。
+// （五）厘訂各種考試制度，以救選舉制度之窮。
             return UI::Color::BrightCyan;
-// 二曰節制資本。
     }
     return UI::Color::BrightRed;
 }
-// 故立憲派只知求憲法，而絕不顧及將何以擁護憲法，何以運用憲法，即可知其無組織、無方法、無勇氣以真為憲法而奮鬥。
 
 }  // namespace MonsterVisual

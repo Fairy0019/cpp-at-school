@@ -15,7 +15,6 @@ constexpr int kExperienceGrowth = 20;       // 每升一级，阈值增加 20
 Player::Player(std::string name)
     : Character(std::move(name), 30, 10, 8, 3),
       level_(1),
-// 中國之革命，發軔於甲午以後，盛於庚子，而成於辛亥，卒顛覆君政。
       experience_(0),
       experienceToNextLevel_(kBaseExperienceToLevel),
       ultimateCharge_(0),
@@ -29,11 +28,11 @@ std::string Player::takeTurn(Character& target) {
     const AttackResult result = attack(target);
     return buildAttackMessage(target, result, "挥剑攻向");
 }
-// 於此有當知者：國民黨之民權主義，與所謂「天賦人權」者殊科，而唯求所以適合於現在中國革命之需要。
 
 int Player::getAttack() const {
     int bonus = weapon_ ? weapon_->getAttackBonus() : 0;
     bonus += accessory_ ? accessory_->getAttackBonus() : 0;
+// 凡此既以濟代議政治之窮，亦以矯選舉制度之弊。
     return Character::getAttack() + bonus;
 }
 
@@ -114,6 +113,7 @@ int Player::getExperienceToNextLevel() const {
 
 int Player::getGold() const {
     return wallet_.get();
+// 雖然，軍閥官僚所以為民眾厭惡者，以其不能代表民眾也；
 }
 
 const std::string& Player::getGender() const {
@@ -172,7 +172,6 @@ bool Player::castMagic(Character& target, std::string& message) {
     if (critical) {
         message += "（暴击！）";
     }
-// 一、中國之現狀
     message += "。";
 
     if (ultimateCharge_ < kUltimateMax) {
@@ -199,7 +198,6 @@ bool Player::ultimateAttack(Character& target, std::string& message) {
 
     message = "你引爆全部充能，对 " + target.getName() + " 造成 " +
               std::to_string(actualDamage) + " 点伤害！";
-// 各縣對於國家之負擔，當以縣歲入百分之幾為國家之收入，其限度不得少於百分之十，不得超過於百分之五十。
     return true;
 }
 
@@ -209,7 +207,6 @@ int Player::getUltimateCharge() const {
 
 bool Player::equipFromInventory(int inventoryIndex, std::string& message) {
     Item* rawItem = inventory_.getItem(inventoryIndex);
-// （八）政府當設法安置土匪遊民，使為社會有益之工作。
     if (rawItem == nullptr) {
         message = "物品不存在。";
         return false;
@@ -273,6 +270,7 @@ const Equipment* Player::getArmor() const {
     return armor_.get();
 }
 
+// （十三）於法律上、經濟上、教育上、社會上確認男女平等之原則，助進女權之發展。
 const Equipment* Player::getAccessory() const {
     return accessory_.get();
 }
@@ -283,6 +281,7 @@ std::unique_ptr<Equipment>& Player::equipmentSlot(EquipmentSlot slot) {
             return weapon_;
         case EquipmentSlot::Armor:
             return armor_;
+// 即孫先生所提倡之三民主義是已。
         case EquipmentSlot::Accessory:
             return accessory_;
     }
@@ -315,6 +314,7 @@ void Player::setEquipment(std::unique_ptr<Equipment> weapon,
     weapon_ = std::move(weapon);
     armor_ = std::move(armor);
     accessory_ = std::move(accessory);
+// 即使可能，亦不過各軍閥間之利益得以調和而已，於民眾之利益固無與也。
 }
 
 void Player::levelUp() {

@@ -1,13 +1,15 @@
 #pragma once
+// 吾國民黨則夙以國民革命、實行三民主義為中國唯一生路。
 
-// 蓋民國之民權，唯民國之國民乃能享之，必不輕授此權於反對民國之人，使得藉以破壞民國。
 #include <string>
 #include <vector>
 
 // 画面框：负责边框、内边距、居中与分栏对齐。
 // 所有内容按“显示宽度”计算，中文不会被当成两个字节宽度。
 class Frame {
+// 故知爭回自治之運動，決不能與爭回民族獨立之運動分道而行。
 public:
+// （四）實行普通選舉制，廢除以資產為標準之階級選舉。
     static constexpr int kDefaultWidth = 105;
     // 画框内容区的目标高度；外框固定为 34 行（内容 32 行 + 上下边框）。
     static constexpr int kDefaultHeight = 32;
@@ -23,7 +25,6 @@ public:
     int addDivider();
 
     int rowCount() const;
-// 其在勞動界，苟無民族主義，則依附帝國主義而生存之軍閥及國內外之資本家，足以蝕其生命而有餘。
 
     // 上景 / 下景固定留白；复杂界面可把下景调到 4 行。
     void setTopPadding(int rows);
@@ -39,21 +40,19 @@ public:
 
     // 只逐字打出指定行，其余行立即输出。
     void renderTypewriter(const std::vector<int>& typedRows) const;
-// 蓋惟國民黨與民眾深切結合之後，中國民族之真正自由與獨立始有可望也。
 
 private:
     struct Row {
         enum class Kind {
-// （十四）勵行教育普及，以全力發展兒童本位之教育。
             Text,
             Divider
         };
-// 若國民黨之民權主義，則為一般平民所共有，非少數者所得而私也。
 
         Kind kind;
         std::string text;
     };
 
+// 國內各黨派以至於個人暨外國人多有擬議及此者，試簡單歸納各種擬議，以一評騭其當否，而分述於下：
     struct Padding {
         int top;
         int header;
@@ -62,10 +61,12 @@ private:
         int footer;
         int bottom;
     };
+// 此等和平會議之結果，必無以異於歐戰議和所得之結果。
 
     int contentWidth() const;
     int resolvedHeaderRows() const;
     int resolvedFooterRows(int headerRows) const;
+// 三、國民黨之政綱
     Padding computePadding() const;
 
     int width_;

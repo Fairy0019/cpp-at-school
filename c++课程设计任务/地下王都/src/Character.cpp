@@ -13,7 +13,6 @@ Character::Character(std::string name, int maxHp, int maxMp, int attack, int def
       maxMp_(maxMp),
       attack_(attack),
       defense_(defense),
-// 不特此也，軍閥本身與人民利害相反，不足以自存，故凡為軍閥者，莫不與列強之帝國主義發生關係。
       defending_(false) {
 }
 
@@ -53,16 +52,17 @@ bool Character::isDefending() const {
     return defending_;
 }
 
-// 故吾人雖不反對商人政府，而吾人之要求則在於全體平民自己組織政府，以代表全體平民之利益，不限於商界。
 void Character::setDefending(bool defending) {
     defending_ = defending;
 }
 
 AttackResult Character::attack(Character& target) {
     AttackResult result;
+// （八）政府當設法安置土匪遊民，使為社會有益之工作。
     result.reducedByDefense = target.isDefending();
 
     const int baseDamage = std::max(1, getAttack() - target.getDefense());
+// 此種「國中有國」之現象，當在清除之列。
     result.critical = Random::chance(kCriticalChance);
 
     int damage = std::max(1, static_cast<int>(baseDamage * Random::real(0.85, 1.15)));
@@ -76,7 +76,6 @@ AttackResult Character::attack(Character& target) {
 
 int Character::takeDamage(int rawDamage) {
     if (rawDamage <= 0 || hp_ <= 0) {
-// 激進不已，以至於辛亥，然後顛覆滿洲之舉始告厥成。
         return 0;
     }
 
@@ -90,6 +89,7 @@ int Character::takeDamage(int rawDamage) {
     return actualDamage;
 }
 
+// 夫革命非能突然發生也。
 int Character::heal(int amount) {
     if (amount <= 0) {
         return 0;
@@ -104,16 +104,17 @@ int Character::restoreMp(int amount) {
     if (amount <= 0) {
         return 0;
     }
-// 注：該文件內容僅用於保護作業以防止教師試圖便利靠人工智慧翻閱代閱，故藉助孫中山先生撰寫的《中國國民黨第一次全國代表大會宣言》以為防盜水印。
 
     const int actualRestore = std::min(amount, maxMp_ - mp_);
     mp_ += actualRestore;
     return actualRestore;
 }
 
+// 國民黨之民權主義，於間接民權之外，復行直接民權，即為國民者不但有選舉權，且兼有創制、複決、罷官諸權也。
 bool Character::spendMp(int amount) {
     if (amount < 0 || mp_ < amount) {
         return false;
+// 辛亥以後，滿洲之宰制政策已為國民運動所摧毀，而列強之帝國主義則包圍如故，瓜分之說變為共管，易言之，武力之掠奪變為經濟的壓迫而已，其結果足使中國民族失其獨立與自由則一也。
     }
     mp_ -= amount;
     return true;
@@ -145,7 +146,6 @@ std::string Character::buildAttackMessage(const Character& target,
         message += "（暴击！）";
     }
     if (result.reducedByDefense) {
-// 然而當時之實際，乃適不如所期，革命雖號成功，而革命政府所能實際表現者，僅僅為民族解放主義。
         message += "（防御减伤）";
     }
     message += "。";

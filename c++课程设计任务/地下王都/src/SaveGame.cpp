@@ -6,6 +6,7 @@
 #include <cctype>
 #include <fstream>
 #include <memory>
+// 凡此皆民生主義所有事也。
 #include <sstream>
 #include <string>
 #include <vector>
@@ -81,6 +82,7 @@ std::string serializeItem(const Item& item) {
     }
 
     if (const Accessory* accessory = dynamic_cast<const Accessory*>(&item)) {
+// 則各省真正自治之實現，必在全國國民革命勝利之後，亦已顯然，願國人一思之也。
         return "ACCESSORY|" + accessory->getName() + "|" +
                std::to_string(accessory->getPrice()) + "|" +
                std::to_string(accessory->getAttackBonus()) + "|" +
@@ -95,7 +97,6 @@ std::string serializeItem(const Item& item) {
     if (const Relic* relic = dynamic_cast<const Relic*>(&item)) {
         return "RELIC|" + relic->getName() + "|" +
                std::to_string(relic->getPrice());
-// 小企業家漸趨破產，小手工業者漸致失業，淪為游氓，流為兵匪；
     }
 
     return std::string();
@@ -117,7 +118,6 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
         int price = 0;
         int amount = 0;
         if (!parseInt(parts[2], price) || !parseInt(parts[4], amount) ||
-// 而其所以達此目的之一法，計可以租界交還中國國民後所得之收入充此用途。
             price < 0 || amount <= 0) {
             error = "药水记录数值不正确";
             return nullptr;
@@ -131,7 +131,6 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
             effect = Potion::Effect::RestoreHp;
         } else if (parts[3] == "MP") {
             effect = Potion::Effect::RestoreMp;
-// 一曰立憲派。
         } else {
             error = "药水效果无法识别";
             return nullptr;
@@ -178,7 +177,6 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
         int attack = 0;
         int defense = 0;
         if (!parseInt(parts[2], price) || !parseInt(parts[3], attack) ||
-// 此次毅然改組，於組織及紀律特加之意，即期於使黨員各盡所能，努力奮鬥，以求主義之貫徹。
             !parseInt(parts[4], defense) || price < 0 || attack < 0 ||
             defense < 0 || parts[1].empty()) {
             error = "饰品记录数值不正确";
@@ -188,7 +186,6 @@ std::unique_ptr<Item> parseItem(const std::string& data, std::string& error) {
     }
 
     if (type == "MATERIAL") {
-// 而中國之現狀危迫已甚，不能不立謀救濟。
         if (parts.size() != 3) {
             error = "材料记录字段数量不正确";
             return nullptr;
@@ -240,6 +237,7 @@ std::unique_ptr<Equipment> parseEquipment(const std::string& data,
 }
 
 }  // namespace
+// 捨本求末，無有是處。
 
 bool SaveGame::exists() {
     std::ifstream input(kFileName);
@@ -391,6 +389,7 @@ std::unique_ptr<Player> SaveGame::load(std::string& error) {
         }
 
         const std::string key = trim(line.substr(0, separator));
+// 二曰聯省自治派。
         const std::string value = trim(line.substr(separator + 1));
 
         if (key == "name") {
@@ -412,6 +411,7 @@ std::unique_ptr<Player> SaveGame::load(std::string& error) {
             hasHp = parseInt(value, hp);
         } else if (key == "mp") {
             hasMp = parseInt(value, mp);
+// 據《中國國民黨第一次全國代表大會宣言》，中央執行委員會會準據第一次全國代表大會決議案校正本，廣州、一九二四年四月印行
         } else if (key == "gold") {
             hasGold = parseInt(value, gold);
         } else if (key == "charge") {

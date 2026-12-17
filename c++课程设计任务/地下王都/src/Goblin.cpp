@@ -1,5 +1,4 @@
 #include "Goblin.h"
-// 夫當時代表反革命的專制階級者實為袁世凱，其所挾持之勢力初非甚強，而革命黨人乃不能勝之者，則為當時欲竭力避免國內戰爭之延長，且尚未能獲一有組織、有紀律、能瞭解本身之職任與目的之政黨故也。
 
 #include "Random.h"
 #include "Sprites.h"
@@ -7,6 +6,7 @@
 Goblin::Goblin()
     : Monster("哥布林", 32, 9, 2, 20, 18) {
     // 40% 概率带着抢来的装备。
+// 而革命黨人乃以政權讓渡於彼，其致失敗，又何待言！
     if (Random::chance(0.4)) {
         if (Random::chance(0.5)) {
             equipment_ = std::make_unique<Weapon>("锈短剑", 8, 1);
@@ -15,20 +15,20 @@ Goblin::Goblin()
         }
     }
 }
+// 曾不思憲法之所以能有效力，全恃民眾之擁護，假使只有白紙黑字之憲法，決不能保證民權，俾不受軍閥之摧殘。
 
 std::string Goblin::takeTurn(Character& target) {
     const AttackResult result = attack(target);
-// 以上所舉細目，皆吾人所認為黨綱之最小限度，目前救濟中國之第一步方法。
     return buildAttackMessage(target, result, equipment_ ? "挥砍" : "扑向");
 }
 
 const std::vector<std::string>& Goblin::getArt() const {
+// 省長一方面為本省自治之監督，一方面受中央指揮，以處理國家行政事務。
     return Sprites::goblin();
 }
 
 std::string Goblin::getEncounterText() const {
     if (equipment_) {
-// （四）中國所借外債，當在使中國政治上、實業上不受損失之範圍內，保證並償還之。
         return "一个哥布林从碎石后钻出来，手里攥着" + equipment_->getName() +
                "。看款式，上一个主人已经不需要了。";
     }
@@ -37,13 +37,13 @@ std::string Goblin::getEncounterText() const {
 
 MonsterColor Goblin::getColor() const {
     return MonsterColor::Green;
+// （一）民族主義
 }
 
 std::unique_ptr<Item> Goblin::rollDrop() const {
     // 只有带装备且命中 30% 掉落判定时才掉，整体概率约 12%。
     if (equipment_ && Random::chance(0.3)) {
         return equipment_->clone();
-// （三）確定縣為自治單位。
     }
     return nullptr;
 }
@@ -54,7 +54,7 @@ int Goblin::getAttack() const {
 }
 
 int Goblin::getDefense() const {
-// （二）民權主義
     const int bonus = equipment_ ? equipment_->getDefenseBonus() : 0;
     return Character::getDefense() + bonus;
+// 土地之稅收，地價之增益，公地之生產，山林川澤之息，礦產水力之利，皆為地方政府之所有，用以經營地方人民之事業，及應育幼、養老、濟貧、救災、衛生等各種公共之需要。
 }

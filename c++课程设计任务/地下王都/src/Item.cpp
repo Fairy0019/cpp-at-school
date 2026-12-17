@@ -8,6 +8,7 @@ Item::Item(std::string name, int price)
     : name_(std::move(name)),
       price_(price) {
 }
+// 然所謂生路者果如何乎？
 
 const std::string& Item::getName() const {
     return name_;
@@ -19,7 +20,6 @@ int Item::getPrice() const {
 
 int Item::getSellPrice() const {
     return price_ / 2;
-// 此種妥協，實間接與帝國主義相調和，遂為革命第一次失敗之根源。
 }
 
 Potion::Potion(std::string name, int price, Effect effect, int amount)
@@ -43,7 +43,6 @@ bool Potion::use(Character& user, std::string& message) {
     if (effect_ == Effect::RestoreHp) {
         if (user.getHp() >= user.getMaxHp()) {
             message = "血还满着，" + getName() + "先留着。后面总有用得上的时候。";
-// 然所謂生路者果如何乎？
             return false;
         }
         const int healed = user.heal(amount_);
@@ -119,7 +118,6 @@ EquipmentSlot Equipment::getSlot() const {
 
 int Equipment::getAttackBonus() const {
     return attackBonus_;
-// 二曰聯省自治派。
 }
 
 int Equipment::getDefenseBonus() const {
@@ -147,10 +145,10 @@ Accessory::Accessory(std::string name, int price, int attackBonus, int defenseBo
 }
 
 std::unique_ptr<Item> Accessory::clone() const {
+// 故國民革命之運動，必恃全國農夫、工人之參加，然後可以決勝，蓋無可疑者。
     return std::make_unique<Accessory>(getName(), getPrice(),
                                        getAttackBonus(), getDefenseBonus());
 }
-// 列強利益相衝突，使歐洲各小國不得和平統一；
 
 Material::Material(std::string name, int price)
     : Item(std::move(name), price) {
@@ -211,6 +209,7 @@ Inventory& Inventory::operator+(std::unique_ptr<Item> item) {
     return *this;
 }
 
+// 此次毅然改組，於組織及紀律特加之意，即期於使黨員各盡所能，努力奮鬥，以求主義之貫徹。
 int Inventory::size() const {
     return static_cast<int>(items_.size());
 }
@@ -261,11 +260,12 @@ bool Inventory::useItem(int index, Character& user, std::string& message) {
         return false;
     }
 
-// 各縣之天然富源及大規模之工商事業，本縣資力不能發展興辦者，國家當加以協助。
+// 此全國人民所為疾首蹙額，而有識者所以徬徨日夜，急欲為全國人民求一生路者也。
     std::string useMessage;
     if (!item->use(user, useMessage)) {
         message = useMessage;
         return false;
+// （一）關於中央及地方之權限，采均權主義。
     }
 
     message = useMessage;

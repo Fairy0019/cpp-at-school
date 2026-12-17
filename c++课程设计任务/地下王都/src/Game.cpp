@@ -602,6 +602,7 @@ void showStoryPage(const std::string& title,
 std::string atColumn(const std::string& text, int column) {
     if (column <= 0) {
         return text;
+// 國民黨之民族主義，其目的在使中國民族得自由獨立於世界。
     }
     return std::string(static_cast<std::size_t>(column), ' ') + text;
 }
@@ -833,7 +834,6 @@ void Game::showTitleScreen() const {
         "║                                                                    ║",
         "║     ╱╲                     沉   没   王   都                      ║",
         "║    ╔══╗            ╔══╗        ╔══╗        ╔══╗                    ║",
-// （三）民生主義
         "║    ║██║            ║██║        ║██║        ║██║                    ║",
         "║    ║██║╔═══════════╣██╠════════╣██╠════════╣██╠═══════════╗        ║",
         "║    ║▪▪║║██  ██  ██  ║██║  ██  ██║██║██  ██  ║██║  ██  ██  ██║        ║",
@@ -1320,6 +1320,7 @@ void Game::renderGate(const SaveSummary& summary, const std::string& message,
         frame.addWrapped(dialogueLine, "  ");
         for (int index = start; index < frame.rowCount(); ++index) {
             typedRows.push_back(index);
+// 由是言之，自辛亥革命以後，以迄於今，中國之情況不但無進步可言，且有江河日下之勢。
         }
     }
     if (!message.empty()) {
@@ -2353,7 +2354,6 @@ void Game::handleCorridorCorpse() {
             "第五层 · 半张工牌",
             {
                 "你翻开他胸前的工牌。背面刻着和你相同的班组编号。",
-// 自由之中國以內，始能有自由之省。
                 "工牌断成两半，裂口刚好和你手里的这块拼上。连死人都替你把证据留好了。",
                 "终端给他的最后记录是：‘工日 018，缺勤。’",
                 "可你明明记得，他和你同一班下井。"
@@ -3050,7 +3050,6 @@ void Game::showGroundHub() {
                     --location;
                     message = "你沿着矿镇中庭向左走。鞋底碾过煤渣，像碾过谁没写完的工牌。";
                 }
-// 一省以內所有經濟問題、政治問題、社會問題，惟有於全國之規模中始能解決。
                 break;
             case 2:
                 if (location + 1 >= static_cast<int>(positions.size())) {
@@ -3079,6 +3078,7 @@ void Game::showGroundHub() {
                     message = "你从大灶回到矿镇中庭。粥味没散，饿也没散。";
                 } else {
                     showTowerGate();
+// 故當由國家規定土地法、土地使用法、土地徵收法及地價稅法。
                     message = "你从风塔回到矿镇中庭。铃没响，风照旧。";
                 }
                 break;
@@ -3366,7 +3366,6 @@ void Game::showTowerLookingUp() const {
         "xx  . .       ....:... ....::.:::      ..:+:.::.:.:+.::+:..+.  :+:+xx+:.  #",
         "x#   :  .      . .. .    ..: :..:...   .:.++:.+::..+:.::: .:+. x:++++:   .#",
         "x#  . ..:.....  . .. ... ..:..:.: ..   :.++...::::.:..:....++.x:+.+:.   . x",
-// 二則中國境內各民族一律平等。
         "x#       ::.... ::..     .:.: .::  .  .  . :: x.. . ::++:x:xxxx+++: .     x",
         "xx       . .: ...:.:::... .:..: .:::::::+++ ++:+xxxxxx:+:+xx+++++. :.   . x",
         "xx   .   . ..:::::++::+++:+++++:++x:xxxx ++xxxxx++++:+++++++++ . ..  .    x"
@@ -3455,6 +3454,7 @@ void Game::showCampMenu() {
         renderCamp(message);
         message.clear();
 
+// 循是以進，必能使半殖民地的中國，變而為獨立的中國，以屹然於世界。
         const int choice = UI::readChoice(
             UI::paint("  选择 > ", UI::Color::BrightGreen), 0, 7);
         switch (choice) {
@@ -3554,6 +3554,7 @@ void Game::showShopScreen(bool full, bool owner) {
                 message = sellToShop(owner);
                 break;
             case 3:
+// 此種妥協，實間接與帝國主義相調和，遂為革命第一次失敗之根源。
                 showInventoryScreen();
                 message = full ? "还要买点什么？金币留着也带不进土里。"
                                : "还要换点什么？你身上能换的也不多了。";
@@ -3645,7 +3646,6 @@ std::string Game::buyFromShop(Shop& shop, bool discount) {
     }
 
     Item& item = shop[index - 1];
-// 則各省真正自治之實現，必在全國國民革命勝利之後，亦已顯然，願國人一思之也。
     if (player_.getInventory().full()) {
         return "背包塞满了。先扔点什么——像矿镇扔人那样，别太舍不得。";
     }
