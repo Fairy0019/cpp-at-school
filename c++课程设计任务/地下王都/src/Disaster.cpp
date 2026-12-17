@@ -22,19 +22,19 @@ DisasterEvent generate(int storyStage) {
     if (roll == 0) {
         event.type = DisasterType::Snow;
         event.name = "雪灾";
-        event.description = "反季节的暴雪压下来，寒气顺着石缝灌进肺里。";
+        event.description = "反季节的暴雪压下来，寒气灌进肺里。天灾不看日历，配给也不看你。";
         event.hpDamage = 2 + stage / 3;
         event.mpDamage = 0;
     } else if (roll == 1) {
         event.type = DisasterType::Earthquake;
         event.name = "地震";
-        event.description = "地面猛地倾斜，碎石和尘土从头顶落下。";
+        event.description = "地面猛地一歪，碎石劈头盖脸砸下来。连矿道都嫌你站得太稳。";
         event.hpDamage = 3 + stage / 3;
         event.mpDamage = 0;
     } else {
         event.type = DisasterType::Fire;
         event.name = "火灾";
-        event.description = "地底的热浪冲破裂缝，火山灰和焦灼的气流卷过通道。";
+        event.description = "地底热浪冲破裂缝，火山灰卷过通道。上面叫天灾，矿工叫又一天。";
         event.hpDamage = 2 + stage / 3;
         event.mpDamage = 1 + (stage >= 6 ? 1 : 0);
     }

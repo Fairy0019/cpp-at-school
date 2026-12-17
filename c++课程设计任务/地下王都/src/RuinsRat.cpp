@@ -11,7 +11,7 @@ const std::vector<std::string>& RuinsRat::getArt() const {
 }
 
 std::string RuinsRat::getEncounterText() const {
-    return "一只矿鼠从碎石堆里窜出，挡住了去路。";
+    return "一只矿鼠从碎石堆里窜出来，挡住去路。它比矿镇里的任何人都更有精神。";
 }
 
 MonsterColor RuinsRat::getColor() const {

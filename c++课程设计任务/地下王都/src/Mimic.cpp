@@ -43,7 +43,7 @@ const std::vector<std::string>& Mimic::getArt() const {
 }
 
 std::string Mimic::getEncounterText() const {
-    return "宝箱的盖子突然掀开，里面没有金币，只有一排牙。";
+    return "宝箱的盖子突然掀开，里面没有金币，只有一排牙。它大概是被饿太久了。";
 }
 
 MonsterColor Mimic::getColor() const {

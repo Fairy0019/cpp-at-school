@@ -41,20 +41,20 @@ std::string Potion::getDescription() const {
 bool Potion::use(Character& user, std::string& message) {
     if (effect_ == Effect::RestoreHp) {
         if (user.getHp() >= user.getMaxHp()) {
-            message = "HP 已满，无需使用" + getName() + "。";
+            message = "血还满着，" + getName() + "先留着。后面总有用得上的时候。";
             return false;
         }
         const int healed = user.heal(amount_);
-        message = "你使用" + getName() + "，回复了 " + std::to_string(healed) + " 点 HP。";
+        message = "你灌下" + getName() + "，回了 " + std::to_string(healed) + " 点 HP。苦，但比躺着等死强。";
         return true;
     }
 
     if (user.getMp() >= user.getMaxMp()) {
-        message = "MP 已满，无需使用" + getName() + "。";
+        message = "脑子还清醒，" + getName() + "先留着。清醒的时候可不多。";
         return false;
     }
     const int restored = user.restoreMp(amount_);
-    message = "你使用" + getName() + "，回复了 " + std::to_string(restored) + " 点 MP。";
+    message = "你灌下" + getName() + "，回了 " + std::to_string(restored) + " 点 MP。药水不便宜，脑子更贵。";
     return true;
 }
 
@@ -157,11 +157,11 @@ ItemKind Material::getKind() const {
 }
 
 std::string Material::getDescription() const {
-    return "可以在商店出售的材料。";
+    return "可以卖给配给站或老鸦，他们不问来路。";
 }
 
 bool Material::use(Character&, std::string& message) {
-    message = "材料不能直接使用，可以卖给商人。";
+    message = "材料不能直接使用。卖给配给站或老鸦，他们不问来路。";
     return false;
 }
 
@@ -178,11 +178,11 @@ ItemKind Relic::getKind() const {
 }
 
 std::string Relic::getDescription() const {
-    return "刻有古国文字的特殊遗物，普通商人不敢收。";
+    return "刻有古国文字，矿工不敢碰，配给员也许认得。";
 }
 
 bool Relic::use(Character&, std::string& message) {
-    message = "这是重要遗物，不能直接使用。拿去地面商店给老板看看。";
+    message = "这是旧刻纹石板，不能当干粮。拿去矿营商店给配给员看看。";
     return false;
 }
 

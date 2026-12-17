@@ -277,7 +277,7 @@ BattleResult Battle::fight(Monster& monster) {
             addLog(disasterLog);
 
             if (!player_.isAlive()) {
-                addLog("你在天灾中倒下了。");
+                addLog("你在天灾里倒下了。官修文书会替你记成一次普通缺勤。");
                 render(monster, true);
                 return BattleResult::Defeat;
             }
@@ -301,7 +301,7 @@ BattleResult Battle::fight(Monster& monster) {
             case 0:
                 if (Random::chance(0.7)) {
                     addLog(monster.isBoss()
-                               ? "你退回回廊。封存骑士没有追来，它只守住核心的门。"
+                               ? "你退回矿道。封存骑士没追来，它只守红门，没空管你。"
                                : "你趁乱退回了矿道。");
                     render(monster, true);
                     return BattleResult::Escaped;
@@ -315,7 +315,7 @@ BattleResult Battle::fight(Monster& monster) {
 
             case 2:
                 player_.setDefending(true);
-                addLog("你举起武器，摆出防御姿态。");
+                addLog("你举起武器，摆出防御姿态。至少这样能晚一点倒下。");
                 break;
 
             case 3: {
@@ -367,7 +367,7 @@ BattleResult Battle::fight(Monster& monster) {
 
         addLog(monster.takeTurn(player_));
         if (!player_.isAlive()) {
-            addLog("你倒下了。");
+            addLog("你倒下了。工牌会替你继续缺勤。");
             render(monster, true);
             return BattleResult::Defeat;
         }

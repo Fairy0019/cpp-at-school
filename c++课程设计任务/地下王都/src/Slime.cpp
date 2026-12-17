@@ -26,9 +26,9 @@ const std::vector<std::string>& Slime::getArt() const {
 
 std::string Slime::getEncounterText() const {
     if (element_ == SlimeElement::Water) {
-        return "一团水蓝色的黏液从地面鼓起，缓缓涌了过来。";
+        return "一团水蓝色的黏液从地上鼓起来，慢吞吞堵住路。它不急着吃你，反正你也跑不掉。";
     }
-    return "一团灼热的黏液在地面翻滚，空气被烤得扭曲。";
+    return "一团灼热的黏液在地上翻滚，空气被烤得发烫。连怪物都比矿灯舍得发热。";
 }
 
 MonsterColor Slime::getColor() const {

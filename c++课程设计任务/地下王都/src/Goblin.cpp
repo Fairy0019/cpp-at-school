@@ -26,9 +26,10 @@ const std::vector<std::string>& Goblin::getArt() const {
 
 std::string Goblin::getEncounterText() const {
     if (equipment_) {
-        return "一个哥布林从碎石后钻出，手里攥着" + equipment_->getName() + "。";
+        return "一个哥布林从碎石后钻出来，手里攥着" + equipment_->getName() +
+               "。看款式，上一个主人已经不需要了。";
     }
-    return "一个哥布林从碎石后探出头，咧嘴笑着。";
+    return "一个哥布林从碎石后探出头，咧着嘴笑。它大概觉得你比配给粥好对付。";
 }
 
 MonsterColor Goblin::getColor() const {

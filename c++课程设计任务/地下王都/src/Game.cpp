@@ -1382,19 +1382,19 @@ std::vector<std::string> Game::gateDialogue(const SaveSummary& summary) const {
 bool Game::registerNewIdentity(std::string& message) {
     const std::string name = readIdentityText("  登记工牌姓名（直接回车取消） > ", 10);
     if (name.empty()) {
-        message = "工牌登记取消。";
+        message = "工牌登记取消。连名字都不肯留，系统也没意见。";
         return false;
     }
 
     std::string gender;
     if (!chooseIdentityGender(gender)) {
-        message = "工牌登记取消。";
+        message = "工牌登记取消。反正填什么，工牌机也不信。";
         return false;
     }
 
     std::string species;
     if (!chooseIdentitySpecies(species)) {
-        message = "工牌登记取消。";
+        message = "工牌登记取消。自报物种这一栏，本来就没人当真。";
         return false;
     }
 
@@ -1953,8 +1953,8 @@ void Game::renderCamp(const std::string& message) const {
     }
     frame.addLine("矿层线索 " + std::to_string(std::min(storyStage_, kStoryClueCount)) +
                   "/" + std::to_string(kStoryClueCount) + "    " + objective);
-    frame.addLine(UI::paint(shopAvailable_ ? "今日：老鸦从风塔进来，带了货。"
-                                           : "今日：老鸦没来，只有配给站。",
+    frame.addLine(UI::paint(shopAvailable_ ? "今日：老鸦从风塔钻进来，带了货，也带了价。"
+                                           : "今日：老鸦没来。配给站照开，配给照少。",
                             UI::Color::Gray));
 
     frame.addDivider();
@@ -1964,13 +1964,13 @@ void Game::renderCamp(const std::string& message) const {
         if (storyStage_ >= kStoryClueCount + 1) {
             frame.addLine(endingCampLine(storyEnding_));
         } else if (storyStage_ == kStoryClueCount) {
-            frame.addLine("红门已经打开。你可以进去做出选择。");
+            frame.addLine("红门已经打开。里面那东西不急，它等了几百年，不差你这一会儿。");
         } else if (storyStage_ == kStoryClueCount - 1) {
-            frame.addLine("封存骑士守在红门前。它还在等。");
+            frame.addLine("封存骑士守在红门前。它等的是命令，不是你。");
         } else if (player_.getOreDisease() >= 60) {
-            frame.addLine("陆医官说：只能缓解，不能治。");
+            frame.addLine("陆医官说：只能缓解，不能治。说完他就把药收回了柜子里。");
         } else {
-            frame.addLine("矿灯噼啪作响，井口就在不远处。");
+            frame.addLine("矿灯噼啪响了一声。井口就在不远处，像一张没合上的嘴。");
         }
     } else {
         const int start = frame.rowCount();
@@ -2309,14 +2309,14 @@ void Game::handleCorridorCorpse() {
     if (roll < 40) {
         const int gold = Random::integer(10, 30);
         player_.gainGold(gold);
-        lines.push_back("尸体腰间的钱袋里还有 " + std::to_string(gold) + " 枚金币。");
+        lines.push_back("尸体腰间的钱袋里还有 " + std::to_string(gold) + " 枚金币。死人不需要钱，你正好需要。");
     } else if (roll < 62) {
         std::unique_ptr<Item> item =
             std::make_unique<Potion>("红药水", 8, Potion::Effect::RestoreHp, 15);
         const std::string name = item->getName();
         if (player_.getInventory().canAdd()) {
             player_ + std::move(item);
-            lines.push_back("你找到一瓶还没冻住的" + name + "。");
+            lines.push_back("你摸出一瓶还没冻住的" + name + "。他没能用上，你替他用了。");
         } else {
             const int gold = item->getSellPrice();
             player_.gainGold(gold);
@@ -2333,7 +2333,7 @@ void Game::handleCorridorCorpse() {
         const std::string name = item->getName();
         if (player_.getInventory().canAdd()) {
             player_ + std::move(item);
-            lines.push_back("你从他身下抽出一件" + name + "。");
+            lines.push_back("你从他身下抽出一件" + name + "。他压得很紧，像还指望用得上。");
         } else {
             const int gold = item->getSellPrice();
             player_.gainGold(gold);
@@ -2681,7 +2681,8 @@ void Game::showStatusScreen() const {
     frame.addLine("饰品   " + equipmentLabel(player_.getAccessory()));
 
     const int remaining = std::max(0, player_.getExperienceToNextLevel() - player_.getExperience());
-    frame.addWrapped("距离下一次升级还需要 " + std::to_string(remaining) + " 点经验。");
+    frame.addWrapped("距离下一次升级还差 " + std::to_string(remaining) +
+                     " 点经验。升了级，矿还是同一座矿，只是你更能扛一点。");
     frame.render();
 
     UI::waitForEnter(UI::paint("  按回车返回 > ", UI::Color::BrightGreen));
@@ -2852,7 +2853,7 @@ void Game::showJournal() {
         frame.addBlank();
 
         if (unlocked.empty()) {
-            frame.addLine("还没有见闻。去和工棚里的人聊聊，或者下井。");
+            frame.addLine("还没有见闻。矿镇不缺口号，缺的是肯听的人。去工棚聊聊，或者下井。");
         } else {
             for (int index = 0; index < static_cast<int>(unlocked.size()); ++index) {
                 const JournalEntry& entry = *unlocked[static_cast<std::size_t>(index)];
@@ -2987,7 +2988,7 @@ void Game::renderHub(int locationIndex, int playerScreen,
 
     frame.addBlank();
     frame.addWrapped(message.empty()
-                         ? "矿灯在头顶摇晃。井口、工棚、大灶和风塔都开着门。"
+                         ? "矿灯在头顶摇晃，像在替谁数你剩下的班。井口、工棚、大灶和风塔都开着门。"
                          : message,
                      "  ");
     frame.addDivider();
@@ -3003,7 +3004,7 @@ void Game::renderHub(int locationIndex, int playerScreen,
 void Game::showGroundHub() {
     const std::vector<int>& positions = hubLocationPositions();
     int location = 0;
-    std::string message = "矿灯在头顶摇晃。你回到矿镇中庭，灯光把影子照得比人还清楚。";
+    std::string message = "矿灯在头顶摇晃。你回到矿镇中庭，影子被照得比人还清楚。";
     bool running = true;
 
     if (checkDayLimit()) {
@@ -3041,20 +3042,20 @@ void Game::showGroundHub() {
         switch (choice) {
             case 1:
                 if (location == 0) {
-                    message = "已经到矿镇最左边了。";
+                    message = "已经到矿镇最左边了。再往左，只有墙和欠薪。";
                 } else {
                     animateMove(location, location - 1);
                     --location;
-                    message = "你沿着矿镇中庭向左走。";
+                    message = "你沿着矿镇中庭向左走。鞋底碾过煤渣，像碾过谁没写完的工牌。";
                 }
                 break;
             case 2:
                 if (location + 1 >= static_cast<int>(positions.size())) {
-                    message = "已经到矿镇最右边了。";
+                    message = "已经到矿镇最右边了。再往右，是风塔，和一条不保证通的路。";
                 } else {
                     animateMove(location, location + 1);
                     ++location;
-                    message = "你沿着矿镇中庭向右走。";
+                    message = "你沿着矿镇中庭向右走。矿灯一盏接一盏，没一盏是为你留的。";
                 }
                 break;
             case 3:
@@ -3062,25 +3063,25 @@ void Game::showGroundHub() {
                     if (showCityGateDialogue()) {
                         running = false;
                     } else {
-                        message = "你从井口登记处回到矿镇中庭。";
+                        message = "你从井口登记处回到矿镇中庭。工牌机没抬头，它本来也没脸。";
                     }
                 } else if (location == 1) {
                     showShop(true);
-                    message = "你从矿营商店回到矿镇中庭。";
+                    message = "你从矿营商店回到矿镇中庭。口袋轻了，手里多了点东西。";
                 } else if (location == 2) {
                     showCampMenu();
-                    message = "你从工棚回到矿镇中庭。";
+                    message = "你从工棚回到矿镇中庭。矿灯还亮着，铺位还空着。";
                 } else if (location == 3) {
                     showTavern();
-                    message = "你从大灶回到矿镇中庭。";
+                    message = "你从大灶回到矿镇中庭。粥味没散，饿也没散。";
                 } else {
                     showTowerGate();
-                    message = "你从风塔回到矿镇中庭。";
+                    message = "你从风塔回到矿镇中庭。铃没响，风照旧。";
                 }
                 break;
             case 4:
                 showJournal();
-                message = "你合上见闻记录。";
+                message = "你合上见闻记录。纸页记住了，矿镇未必记得。";
                 break;
             case 0:
             case -1:
@@ -3241,10 +3242,10 @@ void Game::showTavern() {
         }
         if (choice == 1) {
             if (!player_.spendGold(5)) {
-                message = "金币不够。管事说：‘先下井挣一班吧。’";
+                message = "金币不够。管事把勺子一收：‘先下井挣一班。别在这儿装饿死鬼。’";
             } else {
                 player_.restoreAll();
-                message = "你喝了一碗热粥。HP 与 MP 已恢复，灰肺没有变化。";
+                message = "你喝了一碗热粥。HP 与 MP 已恢复，灰肺照旧——它可从不算折扣。";
             }
         } else if (choice == 2) {
             unlockJournal("tavern.ash");
@@ -3258,10 +3259,10 @@ void Game::showTavern() {
                 },
                 UI::Color::BrightYellow,
                 "  按回车继续 > ");
-            message = "管事压低了声音，又舀起一勺稀粥。";
+            message = "管事压低声音，又舀起一勺稀粥：‘听完了？听完了就吃。别指望它管用。’";
         } else if (choice == 3) {
             showJournal();
-            message = "你合上见闻记录。";
+            message = "你合上见闻记录。管事没问你在里面看到了什么。";
         }
     }
 }
@@ -3418,11 +3419,11 @@ void Game::showTowerGate() {
     showStoryPage(
         "风塔 · 升降索",
         {
-            "风塔是矿场唯一还能通地面的竖井。",
-            "升降索停在半空，铃绳上积了灰。",
-            "队长每天同一时间站在这里，等一声不会响的铃。",
-            "行商老鸦从检修道钻进来，带来粮、药和地面消息。",
-            "塔顶偶尔有金属反光。新国的旗已经不见了。"
+            "风塔是矿场唯一还能通地面的竖井。能不能通到‘上面’，没人敢打包票。",
+            "升降索停在半空。铃绳上积了一层灰，厚得像矿镇对救援的耐心。",
+            "队长每天同一时间站在这里，等一声不会响的铃。守时在这地方像一种毛病。",
+            "行商老鸦从检修道钻进来，带着粮、药、地面消息，还有账本。",
+            "塔顶偶尔有金属反光。新国连旗都懒得挂了，大概是知道挂上也体面不到哪儿去。"
         },
         UI::Color::Gray,
         "  按回车返回中庭 > ");
@@ -3433,9 +3434,9 @@ void Game::showCampMenu() {
     if (storyStage_ >= kStoryClueCount + 1) {
         message = endingCampLine(storyEnding_);
     } else if (storyStage_ == kStoryClueCount) {
-        message = "红门已经打开。最深处传来缓慢的脉动。";
+        message = "红门已经打开。里面那东西不急，它等了几百年，不差你这一会儿。";
     } else {
-        message = "你在工棚的矿灯旁坐下。";
+        message = "你在工棚的矿灯旁坐下。铺位硬得像账本，至少它不催你上工。";
     }
 
     if (player_.getOreDisease() >= 30) {
@@ -3479,7 +3480,7 @@ void Game::showCampMenu() {
             case 7:
                 player_.restoreAll();
                 advanceDay(1);
-                message = "你在工棚里歇了一班。HP 与 MP 已恢复，灰肺不会好。";
+                message = "你在工棚里歇了一班。HP 与 MP 已恢复，灰肺照旧，工牌照记。";
                 refreshCampShop();
                 if (checkDayLimit()) {
                     return;
@@ -3531,9 +3532,9 @@ void Game::showShopScreen(bool full, bool owner) {
                                       Random::real(0.75, 1.4));
     }
 
-    std::string message = full ? (owner ? "粮、药、工具。价格按工日涨。"
-                                        : "粮、药、盐，还有地面的消息。消息另算钱。")
-                               : "就这些了。价格看你顺不顺眼。";
+    std::string message = full ? (owner ? "粮、药、工具，价格按工日涨。别问为什么，问就是规矩——虽然定规矩的人早死光了。"
+                                        : "粮、药、盐，还有地面的消息。消息另算钱，假消息也一个价。")
+                               : "就这些了。价格看我顺不顺眼，你的脸色不值钱。";
 
     while (true) {
         renderShop(*shop, message, full, owner);
@@ -3550,7 +3551,8 @@ void Game::showShopScreen(bool full, bool owner) {
                 break;
             case 3:
                 showInventoryScreen();
-                message = full ? "还要买点什么吗？" : "还要换点什么吗？";
+                message = full ? "还要买点什么？金币留着也带不进土里。"
+                               : "还要换点什么？你身上能换的也不多了。";
                 break;
             case 4:
                 message = tradeRelicWithOwner();
@@ -3635,17 +3637,17 @@ void Game::renderShop(const Shop& shop, const std::string& message,
 std::string Game::buyFromShop(Shop& shop, bool discount) {
     const int index = UI::readChoice("  商品编号（0 取消） > ", 0, shop.size());
     if (index == 0 || index == -1) {
-        return "慢慢挑。";
+        return "慢慢挑。挑完了照样得付钱。";
     }
 
     Item& item = shop[index - 1];
     if (player_.getInventory().full()) {
-        return "你的背包满了，先整理一下吧。";
+        return "背包塞满了。先扔点什么——像矿镇扔人那样，别太舍不得。";
     }
 
     const int price = priceForDay(item.getPrice(), day_, discount);
     if (!player_.getWallet().canAfford(price)) {
-        return "金币不够，先下井挣一班吧。";
+        return "金币不够。先下井挣一班，记得别把命也一起搭进去。";
     }
 
     const std::string name = item.getName();
@@ -3654,31 +3656,31 @@ std::string Game::buyFromShop(Shop& shop, bool discount) {
     player_.getWallet() -= price;
     player_ + std::move(copy);
 
-    return "成交，" + name + " 归你了。";
+    return "成交。" + name + " 归你了，金币可不归你。";
 }
 
 std::string Game::sellToShop(bool owner) {
     Inventory& inventory = player_.getInventory();
     if (inventory.empty()) {
-        return "背包是空的，没什么可卖的。";
+        return "背包空得像这个月的配给，没什么可卖的。";
     }
 
     renderInventory("出售物品", "选择要出售的物品。", true);
     const int index = UI::readChoice("  物品编号（0 取消） > ", 0, inventory.size());
     if (index == 0 || index == -1) {
-        return "再看看货吧。";
+        return "不卖就算了。留着你的宝贝一起落灰吧。";
     }
 
     Item* item = inventory.getItem(index - 1);
     if (item == nullptr) {
-        return "这件东西不在了。";
+        return "这件东西不在了。你刚才是不是已经把它卖了？";
     }
 
     if (item->getKind() == ItemKind::Relic) {
         if (!owner) {
-            return "这个我不收。你拿去配给站给配给员看看，他懂旧刻纹。";
+            return "这个我不收。拿去矿营配给站，配给员识几个旧字——识得不多，够压你的价。";
         }
-        return "这块石板不按普通货收。点 [4] 旧刻纹，让配给员亲自看看。";
+        return "石板不按废料收。点 [4] 旧刻纹，让配给员亲自验验货。";
     }
 
     const std::string name = item->getName();
@@ -3687,20 +3689,20 @@ std::string Game::sellToShop(bool owner) {
     inventory.takeItem(index - 1);
     player_.getWallet() += price;
 
-    return "这件" + name + "，我出 " + std::to_string(price) + " 金币。";
+    return "这件" + name + "，我出 " + std::to_string(price) + " 金币。嫌少？下井再找个肯出价的死人。";
 }
 
 std::string Game::tradeRelicWithOwner() {
     if (hasStoryFlag("relic.interpreted")) {
-        return "配给员已经把石板收进柜台下面的木匣里了。";
+        return "配给员早把石板锁进柜台底下的木匣了。死人的东西，他收得比谁都快。";
     }
     if (!hasRelic()) {
-        return "配给员看了看你的背包：‘旧刻纹呢？没有就别逗我。’";
+        return "配给员瞥了眼你的背包：‘旧刻纹呢？没有别耽误我做账。’";
     }
 
     std::string relicName;
     if (!takeRelic(relicName)) {
-        return "配给员皱了皱眉：‘这块石板有点不对劲。’";
+        return "配给员皱起眉：‘这石板不对劲。你想拿假货糊弄谁？’";
     }
 
     player_.gainGold(40);
@@ -3711,20 +3713,20 @@ std::string Game::tradeRelicWithOwner() {
     showStoryPage(
         "矿营商店 · 旧刻纹",
         {
-            "配给员放下账本，把石板翻了过来。",
-            "‘这不是普通石头。上面是古国文字，讲的是第五层的一条旧矿道。’",
-            "‘还有一段被钉死的休息室。有人在那里藏过东西，也死过。’",
-            "他抬头看了你一眼：‘我下井前读过几年旧文字。这块石板，我收了。’",
-            "配给员给了你 40 金币。以后在这里买东西，算九折。"
+            "配给员放下账本，把石板翻过来，像翻一笔旧账。",
+            "‘古国字。第五层，一条旧矿道。’他顿了顿，‘也是条死路。’",
+            "‘还有一间钉死的休息室。有人在那儿藏东西，也有人死在那儿。’",
+            "他抬眼看你：‘我下井前读过几年旧字。知识没让我发财，只让我认得什么值钱。’",
+            "配给员给了你 40 金币。以后在这儿买东西九折——他没说是照顾，只说算价方便。"
         },
         UI::Color::BrightCyan,
         "  按回车继续 > ");
 
-    return "配给员收下了" + relicName + "，给了你 40 金币。以后在这里买东西打九折。";
+    return "配给员收下" + relicName + "，给了你 40 金币。以后在这儿买东西九折。别谢，谢了他也不会少算你。";
 }
 
 void Game::showInventoryScreen() {
-    std::string message = "选择物品进行使用或装备。";
+    std::string message = "挑一样用上。反正大多数东西只能让你晚点倒下。";
 
     while (true) {
         renderInventory("背包", message, false);
@@ -3737,20 +3739,20 @@ void Game::showInventoryScreen() {
         switch (choice) {
             case 1: {
                 if (player_.getInventory().empty()) {
-                    message = "背包是空的。";
+                    message = "背包空得像你的胃。";
                     break;
                 }
 
                 const int itemIndex = UI::readChoice(
                     "  物品编号（0 取消） > ", 0, player_.getInventory().size());
                 if (itemIndex == 0 || itemIndex == -1) {
-                    message = "选择物品进行使用或装备。";
+                    message = "挑一样用上。多数东西只能让你晚点倒下。";
                     break;
                 }
 
                 Item* item = player_.getInventory().getItem(itemIndex - 1);
                 if (item == nullptr) {
-                    message = "物品不存在。";
+                    message = "东西不在了。矿道吃起东西来，比配给站还快。";
                     break;
                 }
 
@@ -3759,9 +3761,9 @@ void Game::showInventoryScreen() {
                     player_.getInventory().useItem(itemIndex - 1, player_, useMessage);
                     message = useMessage;
                 } else if (item->getKind() == ItemKind::Material) {
-                    message = "材料不能直接使用，可以卖给商人。";
+                    message = "材料不能直接使用。卖给配给站或老鸦，他们不问来路。";
                 } else if (item->getKind() == ItemKind::Relic) {
-                    message = "这是重要遗物，不能直接使用。拿去地面商店给老板看看。";
+                    message = "这是旧刻纹石板，不能当干粮。拿去矿营商店给配给员看看。";
                 } else {
                     std::string equipMessage;
                     player_.equipFromInventory(itemIndex - 1, equipMessage);
@@ -3832,7 +3834,7 @@ void Game::renderInventory(const std::string& title,
 
     const std::vector<std::unique_ptr<Item>>& items = player_.getInventory().getItems();
     if (items.empty()) {
-        frame.addLine("背包是空的。");
+        frame.addLine("背包空得像个好兆头，可惜不是。");
     } else {
         for (int index = 0; index < static_cast<int>(items.size()); ++index) {
             frame.addLine(inventoryItemLine(
@@ -3920,14 +3922,14 @@ void Game::grantChestLoot(std::vector<std::string>& lines) {
     if (!hasRelic() && !hasStoryFlag("relic.interpreted") &&
         player_.getInventory().canAdd() && roll < 8) {
         player_ + std::make_unique<Relic>("刻纹石板", 80);
-        lines.push_back("宝箱底层压着一块刻满古国文字的" + std::string("刻纹石板") + "。");
+        lines.push_back("宝箱底下压着一块刻满古国文字的刻纹石板。死人的随葬品，比活人的配给大方。");
         return;
     }
 
     if (roll < 45) {
         const int gold = Random::integer(15, 40);
         player_.gainGold(gold);
-        lines.push_back("宝箱里有 " + std::to_string(gold) + " 枚金币。");
+        lines.push_back("宝箱里有 " + std::to_string(gold) + " 枚金币。大概是某个没回来的人攒下的。");
         return;
     }
 
@@ -3945,12 +3947,12 @@ void Game::grantChestLoot(std::vector<std::string>& lines) {
     const std::string name = item->getName();
     if (player_.getInventory().canAdd()) {
         player_ + std::move(item);
-        lines.push_back("宝箱里有：" + name + "。");
+        lines.push_back("宝箱里有：" + name + "。能用就行，别问原来是谁的。");
     } else {
         const int gold = item->getSellPrice();
         player_.gainGold(gold);
-        lines.push_back("背包已满，你把" + name + "折成了 " +
-                        std::to_string(gold) + " 枚金币。");
+        lines.push_back("背包塞满了。你把" + name + "折成 " +
+                        std::to_string(gold) + " 枚金币，价钱当然由对方说了算。");
     }
 }
 
@@ -3972,8 +3974,8 @@ std::string Game::showRewardRoom(bool& defeated) {
 
     frame.addBlank();
     const int messageStart = frame.rowCount();
-    frame.addWrapped("房间中央放着一只旧木箱。锁扣上没有灰，像刚被人擦过。", "  ");
-    frame.addWrapped("箱盖轻轻动了一下。也可能只是风。", "  ");
+    frame.addWrapped("房间中央摆着一只旧木箱。锁扣亮得反常，像刚被谁擦过——这地方可没人有闲心擦箱子。", "  ");
+    frame.addWrapped("箱盖轻轻动了一下。也许是风。也许风没这么饿。", "  ");
     std::vector<int> typedRows;
     for (int index = messageStart; index < frame.rowCount(); ++index) {
         typedRows.push_back(index);
@@ -3988,15 +3990,15 @@ std::string Game::showRewardRoom(bool& defeated) {
     const int choice = UI::readChoice(
         UI::paint("  选择 > ", UI::Color::BrightGreen), 0, 1);
     if (choice == 0 || choice == -1) {
-        return "你没有打开宝箱，退回通道。";
+        return "你没开箱，退回矿道。谨慎有时候叫胆小，有时候叫还没饿够。";
     }
 
     if (!Random::chance(0.3)) {
         std::vector<std::string> lines;
-        lines.push_back("锁扣弹开。箱子里没有机关。");
+        lines.push_back("锁扣弹开。箱子里没有机关，只有点上一任主人的遗物。");
         grantChestLoot(lines);
         showResult("宝  箱", lines, UI::Color::BrightYellow);
-        return "你从奖励房间带回了一些东西。";
+        return "你从奖励房间带走了点东西。屋子没留你。";
     }
 
     std::unique_ptr<Monster> mimic = createMimic();
@@ -4025,14 +4027,14 @@ std::string Game::showRewardRoom(bool& defeated) {
             }
         }
 
-        lines.push_back("它的肚子里还塞着上一批冒险者的东西。");
+        lines.push_back("它肚子里还塞着上一批冒险者的东西。看来它不挑食。");
         grantChestLoot(lines);
 
         if (levelsGained > 0) {
             lines.push_back("升级！你现在是 Lv." + std::to_string(player_.getLevel()) + "。");
         }
         showResult("宝箱怪 · 胜利", lines, UI::Color::BrightYellow);
-        return "你从宝箱怪的残骸里捡回了一些东西。";
+        return "你从宝箱怪残骸里捡回点东西。它到死都没学会挑食。";
     }
 
     if (result == BattleResult::Defeat) {
@@ -4040,8 +4042,8 @@ std::string Game::showRewardRoom(bool& defeated) {
         return handleDefeat(mimic->getName());
     }
 
-    showResult("逃  离", {"你退出了奖励房间。"}, UI::Color::Gray);
-    return "你退出了奖励房间。";
+    showResult("逃  离", {"你退出奖励房间。箱子没追出来，算它今天心情好。"}, UI::Color::Gray);
+    return "你退出奖励房间。箱子没追出来，算它今天心情好。";
 }
 
 void Game::showReturnCutscene() const {
@@ -4049,7 +4051,7 @@ void Game::showReturnCutscene() const {
 
     Frame frame;
     frame.addBlank();
-    frame.addCentered(UI::paint("你沿着原路返回工棚。", UI::Color::BrightCyan));
+    frame.addCentered(UI::paint("你沿着原路往工棚走。至少这条路认得你，虽然它也不在乎。", UI::Color::BrightCyan));
     frame.addBlank();
 
     for (const std::string& line : PlayerSprite::lines(player_)) {
@@ -4058,7 +4060,7 @@ void Game::showReturnCutscene() const {
     frame.addCentered(UI::paint(player_.getName(), UI::Color::BrightCyan));
 
     frame.addBlank();
-    frame.addCentered("矿灯的光从工棚那头照了过来。");
+    frame.addCentered("矿灯的光从工棚那头漏出来，像在提醒你：班还没下完。");
     frame.addBlank();
     frame.render();
 
@@ -4086,14 +4088,14 @@ void Game::showResult(const std::string& title,
 std::string Game::explore() {
     if (storyStage_ >= kStoryClueCount + 1) {
         showCoreSealedScene();
-        return "你回到工棚。红门没有再打开。";
+        return "你回到工棚。红门没再打开，它大概也懒得见你。";
     }
 
     if (storyStage_ == kStoryClueCount) {
         if (enterCore()) {
-            return "红门在身后合拢。你回到工棚。";
+            return "红门在身后合拢。你回到工棚，带着一身热灰和一份没人签收的账。";
         }
-        return "你暂时离开核心。炉心仍在下面跳动。";
+        return "你暂时离开核心。炉心还在下面跳，它有的是时间，你没有。";
     }
 
     advanceDay(1);
@@ -4113,7 +4115,7 @@ std::string Game::explore() {
         player_.gainGold(monster.getGoldReward());
 
         std::vector<std::string> lines;
-        lines.push_back("你击败了" + monster.getName() + "。");
+        lines.push_back("你击败了" + monster.getName() + "。它倒下的样子，比工牌上的‘离岗’诚实。");
         lines.push_back("获得 " + std::to_string(monster.getGoldReward()) + " 金币、" +
                         std::to_string(monster.getExpReward()) + " 经验。");
 
@@ -4129,7 +4131,8 @@ std::string Game::explore() {
         }
 
         if (levelsGained > 0) {
-            lines.push_back("升级！你现在是 Lv." + std::to_string(player_.getLevel()) + "。");
+            lines.push_back("升级！你现在是 Lv." + std::to_string(player_.getLevel()) +
+                            "。矿还是同一座矿，你只是更能扛一点。");
             lines.push_back("HP/MP 已恢复，属性提升。");
         }
         showResult("胜  利", lines, UI::Color::BrightYellow);
@@ -4281,7 +4284,7 @@ std::string Game::explore() {
         }
         if (choice == 4 || choice == -1) {
             showReturnCutscene();
-            return "你沿着矿道退回工棚。";
+            return "你沿着矿道退回工棚。没带回答案，至少带回一条命。";
         }
 
         ++depth;
@@ -4318,16 +4321,16 @@ std::string Game::explore() {
                 }
 
                 showReturnCutscene();
-                return "你退回矿道，决定先回工棚。";
+                return "你退回矿道，决定先回工棚。逃跑不体面，死在这儿更不体面。";
             }
 
             case PendingEvent::Boss: {
                 showStoryPage(
                     "核心门前",
                     {
-            "通道在尽头收窄。一扇没有把手的门嵌进岩壁，像是从里面就没打算让人出来。",
-                        "锁链已经松开，门后传来沉重而缓慢的呼吸声。",
-            "封存骑士从黑暗里驶出。几百年过去，它仍守着旧王朝最后一道命令。"
+                        "通道在尽头收窄。一扇没有把手的门嵌进岩壁，像是从里面就没打算让人出来。",
+                        "锁链已经松开，门后传来沉重而缓慢的呼吸声。它不像在等你，更像在等下班。",
+                        "封存骑士从黑暗里驶出。几百年过去，它仍守着旧王朝最后一道命令——王朝没了，命令还在。"
                     },
                     UI::Color::BrightMagenta,
                     "  按回车迎战 > ");
@@ -4360,7 +4363,7 @@ std::string Game::explore() {
                 }
 
                 showReturnCutscene();
-                return "你退回通道。封存骑士仍守在核心门前。";
+                return "你退回矿道。封存骑士仍守在红门前，它不急，它有的是年头。";
             }
 
             case PendingEvent::Door: {

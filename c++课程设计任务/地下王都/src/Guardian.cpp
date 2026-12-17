@@ -43,7 +43,7 @@ const std::vector<std::string>& Guardian::getArt() const {
 }
 
 std::string Guardian::getEncounterText() const {
-    return "第四骑士·封存从回廊尽头驶出。它没有马，只有一副仍在执行旧命令的甲胄。";
+    return "第四骑士·封存从回廊尽头驶出。它没有马，只有一副还在执行旧命令的甲胄。撤令的人一直没来。";
 }
 
 MonsterColor Guardian::getColor() const {
