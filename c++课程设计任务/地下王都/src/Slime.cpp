@@ -14,6 +14,18 @@ Slime::Slime(SlimeElement element)
 }
 
 std::string Slime::takeTurn(Character& target) {
+    // 随机选择普通撞击或特殊喷吐，体现怪物行为选择也使用随机数。
+    if (Random::chance(0.25)) {
+        const int adjusted = getAttack() + 1 - target.getDefense() / 2;
+        const int rawDamage = adjusted > 1 ? adjusted : 1;
+        const int damage = target.takeDamage(rawDamage);
+        if (element_ == SlimeElement::Water) {
+            return "水史莱姆鼓起一团黏液，朝 " + target.getName() + " 撞去，造成 " +
+                   std::to_string(damage) + " 点伤害。";
+        }
+        return "火史莱姆猛地喷出灼热黏液，扑向 " + target.getName() + "，造成 " +
+               std::to_string(damage) + " 点伤害。";
+    }
     const AttackResult result = attack(target);
 // 三曰和平會議派。
     return buildAttackMessage(

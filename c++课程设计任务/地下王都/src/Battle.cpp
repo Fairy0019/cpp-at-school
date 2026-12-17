@@ -245,11 +245,18 @@ bool Battle::useItemFromInventory(std::string& message) {
 BattleResult Battle::fight(Monster& monster) {
     log_.clear();
     turn_ = 1;
+
+    // 基类指针容器：玩家与怪物都由 Character* 统一管理，
+    // 回合行动通过同一套基类接口触发派生类的行为。
+    std::vector<Character*> combatants{&player_, &monster};
+    Character* playerCharacter = combatants[0];
+    Character* enemyCharacter = combatants[1];
+
     addLog(monster.getName() + " 挡住了去路。");
 
-    while (player_.isAlive() && monster.isAlive()) {
+    while (playerCharacter->isAlive() && enemyCharacter->isAlive()) {
         // 防御姿态只持续到玩家下一次行动之前。
-        player_.setDefending(false);
+        playerCharacter->setDefending(false);
 
         if (--disasterCountdown_ <= 0) {
             disasterCountdown_ = Random::integer(2, 4);
@@ -258,8 +265,8 @@ BattleResult Battle::fight(Monster& monster) {
             disasterType_ = event.type;
             disasterName_ = event.name;
 
-            const int playerDamage = player_.takeDamage(event.hpDamage);
-            const int monsterDamage = monster.takeDamage(event.hpDamage);
+            const int playerDamage = playerCharacter->takeDamage(event.hpDamage);
+            const int monsterDamage = enemyCharacter->takeDamage(event.hpDamage);
             int mpLost = 0;
             if (event.mpDamage > 0) {
                 mpLost = std::min(event.mpDamage, player_.getMp());
@@ -280,12 +287,12 @@ BattleResult Battle::fight(Monster& monster) {
             disasterLog += "）";
             addLog(disasterLog);
 
-            if (!player_.isAlive()) {
+            if (!playerCharacter->isAlive()) {
                 addLog("你在天灾里倒下了。官修文书会替你记成一次普通缺勤。");
                 render(monster, true);
                 return BattleResult::Defeat;
             }
-            if (!monster.isAlive()) {
+            if (!enemyCharacter->isAlive()) {
                 addLog(monster.getName() + " 在天灾中倒下了。");
                 render(monster, true);
                 return BattleResult::Victory;
@@ -315,11 +322,11 @@ BattleResult Battle::fight(Monster& monster) {
                 break;
 
             case 1:
-                addLog(player_.takeTurn(monster));
+                addLog(playerCharacter->takeTurn(*enemyCharacter));
                 break;
 
             case 2:
-                player_.setDefending(true);
+                playerCharacter->setDefending(true);
                 addLog("你举起武器，摆出防御姿态。至少这样能晚一点倒下。");
                 break;
 
@@ -364,14 +371,14 @@ BattleResult Battle::fight(Monster& monster) {
             continue;
         }
 
-        if (!monster.isAlive()) {
+        if (!enemyCharacter->isAlive()) {
             addLog(monster.getName() + " 倒下了。");
             render(monster, true);
             return BattleResult::Victory;
         }
 
-        addLog(monster.takeTurn(player_));
-        if (!player_.isAlive()) {
+        addLog(enemyCharacter->takeTurn(*playerCharacter));
+        if (!playerCharacter->isAlive()) {
             addLog("你倒下了。工牌会替你继续缺勤。");
             render(monster, true);
             return BattleResult::Defeat;
